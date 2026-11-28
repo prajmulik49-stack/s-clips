@@ -16,7 +16,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from engine.geom.text import font_paths, has_glyph  # noqa: E402
+from engine.geom.legibility import legible_fonts  # noqa: E402
 from engine.render.gl import GL  # noqa: E402
 from engine.render.letters3d import LetterLook, Placed, Stage, build_letter_parts, release_parts, stage_scene  # noqa: E402
 from engine.render.toy import Lights, ToyRenderer  # noqa: E402
@@ -27,7 +27,7 @@ def hsv(h: float, s: float, v: float) -> tuple[float, float, float]:
 
 
 def random_look(rng: np.random.Generator, char: str) -> LetterLook:
-    fonts = [f for f in font_paths() if has_glyph(f, char)]
+    fonts = legible_fonts(char)                      # only fonts whose glyph still reads as the letter (OCR gate)
     font = fonts[int(rng.integers(0, len(fonts)))]
     h = float(rng.random())
     patterns = ["solid", "gradient", "stripes", "dots", "speckle", "rainbow"]

@@ -57,3 +57,12 @@ Tests: `pytest` (+ `ABC_E2E=1 pytest tests/test_make_e2e.py`). Open items: igloo
 ## Round 6 - variety
 variety.py (colours/plates/objects/ledger), per-block hue-rotated plates and objects, model variants (tools/build_variants.py),
 extra fonts (tools/more_fonts.py). Tests: tests/test_variety.py. Libraries grow in the background; the planner uses whatever is built.
+
+## v3 (procedural, moderngl) - status
+| milestone | state | proof |
+|---|---|---|
+| M0 machine check + GL smoke + retire Blender | done | `tools/check_machine.py`, `tools/gl_smoke.py` |
+| M1 geometry + toy shader + 3D letters | done | `.work/m1_B_variants.jpg`, `tests/test_geom.py` (35) |
+| M2 genome/maximin/registry + fruit/animal/vehicle | done | `.work/m2_{apple,cat,bus}_40.jpg`, `tests/test_unique.py` (18) |
+| M3 stage genome + director + live block | done | `.work/m3_block_apple_1080p.mp4`, `.work/m3_sheet_*.jpg`, `tests/test_block3d.py` (7) |
+| M4-M7 | not started (stop for review after M3) | |

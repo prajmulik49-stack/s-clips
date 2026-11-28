@@ -85,17 +85,68 @@ void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); v_uv = p; g
 SKY_FS = """
 #version 330
 uniform vec3 u_top; uniform vec3 u_mid; uniform vec3 u_bot; uniform float u_horizon; uniform vec2 u_glow; uniform vec3 u_glow_col;
-uniform vec2 u_aspect;
+uniform vec2 u_aspect; uniform float u_t;
+uniform int u_ltype[3]; uniform vec3 u_lcol[3]; uniform vec4 u_lp[3];
 in vec2 v_uv; out vec4 o;
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * vn(p); p *= 2.03; a *= 0.5; } return s; }
+vec3 layer(int type, vec3 c, vec3 col, vec4 p, vec2 uv){
+  vec2 q = vec2(uv.x * u_aspect.x, uv.y);
+  if (type == 1) { float n = fbm(vec2(q.x * p.x + u_t * p.z, q.y * p.x * 1.7)); float band = smoothstep(p.y - 0.18, p.y, uv.y) * smoothstep(p.y + 0.30, p.y, uv.y);
+                   return mix(c, col, smoothstep(0.42, 0.72, n) * band * p.w); }
+  if (type == 2) { float h = p.y + 0.05 * sin(q.x * p.x + u_t * p.z) + 0.03 * sin(q.x * p.x * 2.3 + 1.3) + 0.015 * sin(q.x * p.x * 5.1);
+                   return mix(c, col, smoothstep(h + 0.004, h - 0.004, uv.y) * p.w); }
+  if (type == 3) { vec2 cell = floor(q * p.x * 40.0); float r = h2(cell); float tw = 0.5 + 0.5 * sin(u_t * 3.0 + r * 40.0);
+                   vec2 f = fract(q * p.x * 40.0) - 0.5; float d = smoothstep(0.28, 0.0, length(f));
+                   return mix(c, col, step(0.97, r) * tw * d * smoothstep(0.25, 0.7, uv.y) * p.w); }
+  if (type == 4) { float s = step(0.5, fract((q.x + q.y * 0.6) * p.x + u_t * p.z)); return mix(c, col, s * p.w * 0.35); }
+  if (type == 5) { vec2 g = q * p.x * 8.0; g.y += u_t * p.z; vec2 cell = floor(g); vec2 f = fract(g) - 0.5; float rad = 0.12 + 0.22 * h2(cell);
+                   float a = smoothstep(rad, rad - 0.05, length(f)) * step(0.55, h2(cell + 7.0)); return mix(c, col, a * p.w * 0.6); }
+  return c;
+}
 void main(){
   float y = v_uv.y;
   vec3 c = y > u_horizon ? mix(u_mid, u_top, smoothstep(u_horizon, 1.0, y)) : mix(u_bot, u_mid, smoothstep(0.0, u_horizon, y));
   float g = exp(-pow(length((v_uv - u_glow) * u_aspect) * 2.2, 2.0));
   c += u_glow_col * g * 0.35;
+  for (int i = 0; i < 3; i++) c = layer(u_ltype[i], c, u_lcol[i], u_lp[i], v_uv);
   vec2 d = (v_uv - 0.5) * u_aspect;
-  c *= 1.0 - 0.18 * dot(d, d);                              // vignette
-  c += (h2(gl_FragCoord.xy) - 0.5) / 255.0;                 // dither: no banding in gradients
+  c *= 1.0 - 0.18 * dot(d, d);
+  c += (h2(gl_FragCoord.xy) - 0.5) / 255.0;
+  o = vec4(c, 1.0);
+}
+"""
+
+OVERLAY_VS = """
+#version 330
+uniform vec4 u_rect;            // x, y, w, h in NDC (-1..1)
+in vec2 in_uv; out vec2 v_uv;
+void main(){ v_uv = in_uv; vec2 p = u_rect.xy + in_uv * u_rect.zw; gl_Position = vec4(p, 0.0, 1.0); }
+"""
+OVERLAY_FS = """
+#version 330
+uniform sampler2D u_tex; uniform float u_alpha;
+in vec2 v_uv; out vec4 o;
+void main(){ vec4 t = texture(u_tex, vec2(v_uv.x, 1.0 - v_uv.y)); o = vec4(t.rgb, t.a * u_alpha); }
+"""
+COMP_VS = """
+#version 330
+out vec2 v_uv;
+void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); v_uv = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }
+"""
+COMP_FS = """
+#version 330
+uniform sampler2D u_a; uniform sampler2D u_b; uniform float u_t; uniform int u_kind; uniform vec2 u_aspect; uniform float u_flash;
+in vec2 v_uv; out vec4 o;
+void main(){
+  vec3 a = texture(u_a, v_uv).rgb, b = texture(u_b, v_uv).rgb;
+  float m;                                                    // 0 -> scene A, 1 -> scene B
+  if (u_kind == 0) m = step(v_uv.x, u_t);
+  else if (u_kind == 1) m = step(length((v_uv - 0.5) * u_aspect), u_t * 1.2);
+  else m = step(v_uv.y, u_t);
+  vec3 c = mix(a, b, m) + vec3(u_flash) * (1.0 - abs(2.0 * u_t - 1.0)) * step(0.001, u_t) * step(u_t, 0.999);
   o = vec4(c, 1.0);
 }
 """
@@ -160,6 +211,13 @@ class ToyRenderer:
         self.sky = ctx.program(vertex_shader=SKY_VS, fragment_shader=SKY_FS)
         self.floor = ctx.program(vertex_shader=FLOOR_VS, fragment_shader=FLOOR_FS)
         self._sky_vao = ctx.vertex_array(self.sky, [])
+        self.overlay = ctx.program(vertex_shader=OVERLAY_VS, fragment_shader=OVERLAY_FS)
+        self.comp = ctx.program(vertex_shader=COMP_VS, fragment_shader=COMP_FS)
+        self._comp_vao = ctx.vertex_array(self.comp, [])
+        uv = np.array([[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]], np.float32)
+        self._quad_vbo = ctx.buffer(uv.tobytes())
+        self._quad_vao = ctx.vertex_array(self.overlay, [(self._quad_vbo, "2f", "in_uv")])
+        self._unit_sphere: GPUMesh | None = None
         quad = np.array([[-60, 0, -60], [60, 0, -60], [60, 0, 60], [-60, 0, -60], [60, 0, 60], [-60, 0, 60]], np.float32)
         self._floor_vbo = ctx.buffer(quad.tobytes())
         self._floor_vao = ctx.vertex_array(self.floor, [(self._floor_vbo, "3f", "in_pos")])
@@ -223,7 +281,15 @@ class ToyRenderer:
         gm.vao.render()
         self.ctx.front_face = "ccw"
 
-    def draw_sky(self, top, mid, bot, horizon: float = 0.42, glow=(0.5, 0.75), glow_col=(1.0, 0.95, 0.85)) -> None:
+    def unit_sphere(self) -> GPUMesh:
+        """One shared unit sphere (eyes and other tiny parts are this mesh with a local transform)."""
+        if self._unit_sphere is None:
+            from engine.geom import primitives as P
+            self._unit_sphere = self.upload(P.sphere(1.0, 14, 22).colored((1, 1, 1)))
+        return self._unit_sphere
+
+    def draw_sky(self, top, mid, bot, horizon: float = 0.42, glow=(0.5, 0.75), glow_col=(1.0, 0.95, 0.85),
+                 layers=None, t: float = 0.0) -> None:
         self.ctx.disable(moderngl.DEPTH_TEST)
         s = self.sky
         s["u_top"].value, s["u_mid"].value, s["u_bot"].value = (tuple(map(float, c)) for c in (top, mid, bot))
@@ -231,6 +297,13 @@ class ToyRenderer:
         s["u_glow"].value = glow
         s["u_glow_col"].value = tuple(map(float, glow_col))
         s["u_aspect"].value = (self.gl.W / self.gl.H, 1.0)
+        s["u_t"].value = float(t)
+        ls = list(layers or [])[:3]
+        while len(ls) < 3:
+            ls.append((0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0)))
+        s["u_ltype"].value = tuple(int(x[0]) for x in ls)
+        s["u_lcol"].value = tuple(tuple(float(c) for c in x[1]) for x in ls)
+        s["u_lp"].value = tuple(tuple(float(c) for c in x[2]) for x in ls)
         self._sky_vao.render(moderngl.TRIANGLES, vertices=3)
         self.ctx.enable(moderngl.DEPTH_TEST)
 
@@ -258,3 +331,31 @@ class ToyRenderer:
         self.ctx.enable(moderngl.CULL_FACE)
         self.ctx.disable(moderngl.BLEND)
         self.floor_col = tuple(map(float, col))
+
+    # ── 2-D overlay + two-scene composite ───────────────────────────────────
+    def draw_overlay(self, tex: moderngl.Texture, cx: float, cy: float, w: float, h: float, alpha: float = 1.0) -> None:
+        """Textured RGBA quad centred at (cx, cy) with size (w, h), all in NDC (-1..1)."""
+        self.ctx.disable(moderngl.DEPTH_TEST | moderngl.CULL_FACE)
+        self.ctx.enable(moderngl.BLEND)
+        self.ctx.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA
+        tex.use(0)
+        self.overlay["u_tex"].value = 0
+        self.overlay["u_alpha"].value = float(alpha)
+        self.overlay["u_rect"].value = (cx - w / 2, cy - h / 2, w, h)
+        self._quad_vao.render()
+        self.ctx.disable(moderngl.BLEND)
+        self.ctx.enable(moderngl.DEPTH_TEST | moderngl.CULL_FACE)
+
+    def composite(self, tex_a: moderngl.Texture, tex_b: moderngl.Texture, t: float, kind: int, target, flash: float = 0.0) -> None:
+        """Blend two resolved scenes with a wipe (kind 0 horizontal, 1 circle, 2 vertical) into ``target`` (a framebuffer)."""
+        target.use()
+        self.ctx.disable(moderngl.DEPTH_TEST | moderngl.CULL_FACE | moderngl.BLEND)
+        tex_a.use(0)
+        tex_b.use(1)
+        c = self.comp
+        c["u_a"].value, c["u_b"].value = 0, 1
+        c["u_t"].value, c["u_kind"].value = float(t), int(kind)
+        c["u_aspect"].value = (self.gl.W / self.gl.H, 1.0)
+        c["u_flash"].value = float(flash)
+        self._comp_vao.render(moderngl.TRIANGLES, vertices=3)
+        self.ctx.enable(moderngl.DEPTH_TEST | moderngl.CULL_FACE)

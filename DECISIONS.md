@@ -150,3 +150,23 @@ Layers (engine/make/variety.py), all drawn from the run seed, none from a short 
   110-137 fps with readback, 720p 212-440 fps. Readback method matters: `fbo.read_into(preallocated RGBA array)` ~5 ms; `fbo.read()`
   RGB 20 ms; PBO + `buffer.read()` 90 ms (slow driver path - not used). GL -> ffmpeg pipe end to end (trivial scene): h264_qsv 31.9 fps,
   libx264 28.6 fps; ffmpeg's CPU rgba->yuv + vflip is the cost, a GPU RGB->YUV420 pack pass is the planned fix (measure in M3).
+
+### v3 M1-M3 results (2026-11-28)
+- **M1** geometry kernel: closed, outward-wound primitives (lathe, superellipsoid, capsule, rounded box, tube, noise displacement),
+  extrusion with a quarter-round bevel (earcut caps; the bevel shrinks per glyph until the inset outline is a valid polygon),
+  font outlines -> shapely (overlap-free, holes) -> 3D letters. All 520 glyph meshes (10 fonts x 52) are closed manifolds.
+  Pitfalls found and fixed: earcut drops exactly-collinear vertices (jitter 2e-6), inset rings self-intersect on thin strokes
+  (validity-driven bevel), pole vertices must be indexed by vertex count not array count.
+- **OCR legibility gate** (tesseract CLI, cached `.cache/legibility.json`): accept when any variant reads the letter, reject only when OCR
+  positively reads *something else* (Sniglet "B" reads "6") - heavy fonts OCR cannot read at all are not contradicted. Sniglet 32/52, others 48-52/52.
+- **M2** genomes + Gower distance + maximin (K=8) + `registry.sqlite` genome store + dHash on a tight-cropped flat-background render.
+  Maximin raises the minimum pairwise distance (apple 0.24 vs 0.15 with plain random draws; cat 0.24 vs 0.16; bus 0.29 vs 0.18).
+  Grammars: `fruit_round`, `animal_toy` (12 species with identity rules), `vehicle` (5 kinds). Colour genes are stored as actual hues
+  restricted to the word's families (apple red/green/yellow).
+- **M3** stage genome (harmony schemes, 3 shader layers, floor, light rig), `engine/block3d.py` (director + live frame renderer),
+  eyes with spring pupils + blinks, caption quad, wipe to a macro "studio" shot (footage rung 5 placeholder), GPU NV12 packing.
+- **Measured (Intel UHD, shared with the user's other jobs - numbers swing 2x with their load):** one 4.13 s block (124 frames) at 1080p
+  MSAA4: render+pack 14.9 ms/frame quiet (67 fps), 22-25 ms loaded; MSAA0 11 ms (66+ fps); 720p MSAA4 11.4 ms; 540p 9-12 ms.
+  End to end with encoding 35 fps quiet, 13-17 fps loaded (h264_qsv and libx264 alike). Peak RSS 345-374 MB at 1080p, ~200 MB at 540p.
+- **Known gaps (next):** object-vs-stage contrast gate (a white cat on a pale sky), object scale/layout to fill the frame like the
+  reference, music timeline + dance kids (M4), footage pool (M5), remaining grammars (M6), `abc make` wiring + batch (M7).

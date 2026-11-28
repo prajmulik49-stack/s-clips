@@ -61,6 +61,28 @@ def build_letter_parts(tr: ToyRenderer, look: LetterLook) -> list[Part] | None:
 
 
 @dataclass
+class LetterBody:
+    """A letter without its eyes (the eyes are animated per frame by ``eyes3d``)."""
+    part: Part
+    eye_xy: tuple[float, float]
+    eye_radius: float
+    eye_z: float
+    depth: float
+
+
+def build_letter_body(tr: ToyRenderer, look: LetterLook) -> LetterBody | None:
+    m = letter_mesh(look.font, look.char, look.depth, look.bevel)
+    if m is None:
+        return None
+    ex, ey, esize = (float(m.anchors["eye"][0]), float(m.anchors["eye"][1]), float(m.anchors["eye_size"][0]))
+    r = float(np.clip(0.40 * esize * look.eye_scale, 0.05, 0.16))
+    part = Part(tr.upload(m.colored((1, 1, 1))),
+                Material(tint=look.tint, col2=look.col2, pattern=look.pattern, pscale=look.pscale, pphase=look.pphase,
+                         spec=look.spec, shin=look.shin, rim=look.rim))
+    return LetterBody(part, (ex, ey), r, look.depth / 2 + r * 0.30, look.depth)
+
+
+@dataclass
 class Placed:
     parts: list[Part]
     pos: tuple[float, float, float] = (0.0, 0.0, 0.0)
@@ -68,9 +90,12 @@ class Placed:
     scale_: float = 1.0
     squash: float = 1.0
     shadow: float = 0.55
+    roll: float = 0.0
+    sx: float = 1.0
 
     def model(self) -> np.ndarray:
-        return compose(translate(*self.pos), rot("y", self.yaw), scale(self.scale_, self.scale_ * self.squash, self.scale_))
+        return compose(translate(*self.pos), rot("y", self.yaw), rot("z", self.roll),
+                       scale(self.scale_ * self.sx, self.scale_ * self.squash, self.scale_ * self.sx))
 
 
 @dataclass
@@ -90,6 +115,8 @@ class Stage:
     eye: tuple[float, float, float] = (0.0, 0.8, 3.4)
     target: tuple[float, float, float] = (0.0, 0.5, 0.0)
     fov: float = 34.0
+    layers: list = field(default_factory=list)          # [(type, rgb, (a, b, c, alpha))]; see SKY_FS
+    t: float = 0.0                                       # seconds, for drifting layers
 
 
 def stage_scene(tr: ToyRenderer, stage: Stage, items: list[Placed]) -> None:
@@ -98,7 +125,7 @@ def stage_scene(tr: ToyRenderer, stage: Stage, items: list[Placed]) -> None:
     tr.set_camera(look_at(stage.eye, stage.target), perspective(stage.fov, gl.W / gl.H, 0.05, 120.0), stage.eye)
     tr.set_lights(stage.lights)
     tr.floor_col = tuple(map(float, stage.floor))
-    tr.draw_sky(stage.top, stage.mid, stage.bot, stage.horizon, stage.glow, stage.glow_col)
+    tr.draw_sky(stage.top, stage.mid, stage.bot, stage.horizon, stage.glow, stage.glow_col, stage.layers, stage.t)
     mirror = scale(1.0, -1.0, 1.0)
     for it in items:                                          # reflections first (they sit below the floor plane)
         base = it.model()
