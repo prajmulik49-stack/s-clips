@@ -32,6 +32,7 @@ class GenomeStore:
             id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, kind TEXT, word TEXT, grammar TEXT,
             genome TEXT, vec BLOB, dhash TEXT)""")
         self.con.execute("CREATE INDEX IF NOT EXISTS genomes_word ON genomes(kind, word, grammar)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS videos (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, fingerprint TEXT)")
         self._cache: dict[tuple, np.ndarray] = {}
 
     def close(self) -> None:
@@ -75,6 +76,14 @@ class GenomeStore:
         key = (kind, word, grammar, spec.dim)
         if key in self._cache:
             self._cache[key] = np.vstack([self._cache[key], v.astype(np.float64)[None, :]])
+
+    def add_video(self, video: str, fingerprint_json: str) -> None:
+        self.con.execute("INSERT INTO videos (ts, video, fingerprint) VALUES (?,?,?)", (time.time(), video, fingerprint_json))
+        self.con.commit()
+
+    def videos(self, last: int = 400) -> list[str]:
+        """Fingerprint JSON strings of the most recent videos."""
+        return [r[0] for r in self.con.execute("SELECT fingerprint FROM videos ORDER BY id DESC LIMIT ?", (last,)).fetchall()]
 
     def add_memory(self, kind: str, word: str, grammar: str, spec: G.Spec, genome: G.Genome) -> None:
         """Remember a genome for this process only (planner simulations, tests) - no disk write."""

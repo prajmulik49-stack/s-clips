@@ -14,35 +14,9 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from engine.core.params import P, Param  # noqa: F401  (P / Param are the single way to declare parameters)
+
 Genome = dict
-
-
-@dataclass(frozen=True)
-class Param:
-    name: str
-    kind: str                                   # f | c | h | b
-    lo: float = 0.0
-    hi: float = 1.0
-    choices: tuple = ()
-    arcs: tuple = ((0.0, 1.0),)                 # hue families as (start, end) in turns; end may exceed 1 (wraps)
-    w: float = 1.0
-    identity: bool = False                      # identity parameters keep the object recognisable (documentation + tests)
-
-
-def F(name: str, lo: float, hi: float, w: float = 1.0) -> Param:
-    return Param(name, "f", lo, hi, w=w)
-
-
-def C(name: str, choices, w: float = 1.0) -> Param:
-    return Param(name, "c", choices=tuple(choices), w=w)
-
-
-def H(name: str, arcs=((0.0, 1.0),), w: float = 1.5) -> Param:
-    return Param(name, "h", arcs=tuple(arcs), w=w)
-
-
-def B(name: str, w: float = 0.7) -> Param:
-    return Param(name, "b", w=w)
 
 
 @dataclass
@@ -70,37 +44,11 @@ class Spec:
 
 
 # ───────────────────────── sampling ─────────────────────────
-def _hue_from_arcs(rng: np.random.Generator, arcs) -> float:
-    """Arcs are (start, end) or (start, end, weight); without a weight the arc's width is its weight, so a small
-    'natural colour' arc can be given a big weight next to a full-circle 'toy colour' arc."""
-    w = np.array([(a[2] if len(a) > 2 else max(a[1] - a[0], 1e-6)) for a in arcs], np.float64)
-    a = arcs[int(rng.choice(len(arcs), p=w / w.sum()))]
-    return float(rng.uniform(a[0], a[1]) % 1.0)
-
-
 def sample(spec: Spec, rng: np.random.Generator, restrict: dict | None = None) -> Genome:
-    """Draw a genome. ``restrict`` narrows parameters (identity / word constraints): name -> (lo, hi) for f,
-    a list of allowed choices for c, a list of (start, end) arcs for h."""
+    """Draw a genome. ``restrict`` narrows parameters (identity / word constraints): name -> (lo, hi) for f/i, a list of
+    allowed choices for c, a list of (start, end[, weight]) arcs for h, a bool or list of bools for b."""
     restrict = restrict or {}
-    g: Genome = {}
-    for p in spec.params:                       # fixed draw order = deterministic
-        r = restrict.get(p.name)
-        if p.kind == "f":
-            lo, hi = (r if r is not None else (p.lo, p.hi))
-            g[p.name] = float(rng.uniform(lo, hi))
-        elif p.kind == "c":
-            ch = list(r) if r is not None else list(p.choices)
-            g[p.name] = ch[int(rng.integers(0, len(ch)))]
-        elif p.kind == "h":
-            g[p.name] = _hue_from_arcs(rng, r if r is not None else p.arcs)
-        else:
-            if r is None:
-                g[p.name] = bool(rng.random() < 0.5)
-            elif isinstance(r, (list, tuple)):
-                g[p.name] = bool(r[int(rng.integers(0, len(r)))])
-            else:
-                g[p.name] = bool(r)
-    return g
+    return {p.name: p.sample(rng, restrict.get(p.name)) for p in spec.params}      # fixed draw order = deterministic
 
 
 # ───────────────────────── vectors + distance ─────────────────────────
@@ -108,7 +56,7 @@ def encode(spec: Spec, g: Genome) -> np.ndarray:
     v = np.empty(spec.dim, np.float64)
     for i, p in enumerate(spec.params):
         x = g[p.name]
-        if p.kind == "f":
+        if p.kind in ("f", "i"):
             v[i] = (float(x) - p.lo) / (p.hi - p.lo if p.hi > p.lo else 1.0)
         elif p.kind == "c":
             v[i] = p.choices.index(x)
@@ -124,6 +72,8 @@ def decode(spec: Spec, v: np.ndarray) -> Genome:
     for i, p in enumerate(spec.params):
         if p.kind == "f":
             g[p.name] = float(v[i]) * (p.hi - p.lo) + p.lo
+        elif p.kind == "i":
+            g[p.name] = int(round(float(v[i]) * (p.hi - p.lo) + p.lo))
         elif p.kind == "c":
             g[p.name] = p.choices[int(round(v[i]))]
         elif p.kind == "h":
@@ -152,8 +102,8 @@ def describe(spec: Spec, g: Genome) -> str:
     parts = []
     for p in spec.params:
         x = g[p.name]
-        if p.kind == "f":
-            parts.append(f"{p.name}={x:.2f}")
+        if p.kind in ("f", "i"):
+            parts.append(f"{p.name}={float(x):.2f}")
         elif p.kind == "h":
             parts.append(f"{p.name}={x * 360:.0f}deg")
         else:

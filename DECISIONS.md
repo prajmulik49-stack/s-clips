@@ -170,3 +170,47 @@ Layers (engine/make/variety.py), all drawn from the run seed, none from a short 
   End to end with encoding 35 fps quiet, 13-17 fps loaded (h264_qsv and libx264 alike). Peak RSS 345-374 MB at 1080p, ~200 MB at 540p.
 - **Known gaps (next):** object-vs-stage contrast gate (a white cat on a pale sky), object scale/layout to fill the frame like the
   reference, music timeline + dance kids (M4), footage pool (M5), remaining grammars (M6), `abc make` wiring + batch (M7).
+
+### v3 section 0 retrofit - the Infinite-Variation Principle (2026-11-28)
+- **No creative constants.** Every number a viewer can see or feel is `P((lo, hi), "name")` (`engine/core/params.py`). Outside a
+  `build_context` it is a *descriptor* (declares a genome gene for maximin selection); inside one it *samples and logs* a fresh value
+  (micro variation). `tools/lint_creative_constants.py` fails on numeric literals in `engine/creative/**` and `catalog/grammars/**` unless
+  inside `P(...)`; structural constants (tessellation, thresholds, FPS) live in `engine/core/consts.py`. Tests run the lint.
+- **Seed tree** (`engine/core/seedtree.py`): `video_seed -> SeedSequence(spawn_key = stable hash of each path part)`, one PCG64 per node
+  (`video/block/3/object`), one independent stream per parameter name. Adding a draw to one entity can never shift another. The global
+  `random` module is never used.
+- **Three levels:** macro (genome genes picked by maximin against the registry), meso (grammar structure: parts, counts, proportions,
+  operator recipe), micro (per-vertex noise seeds, part jitter, colour shifts, bevel radii - fresh on every build, never stored).
+- **Compositional operators** (`engine/geom/ops.py`: bend, twist, taper, inflate, squash, radial_repeat, plus lathe/sweep/extrude/noise
+  displacement in the kernel). `engine/creative/recipe.py` draws a chain of 2-6, validates it (finite, bounded extent/volume, closed manifold)
+  and retries; letters additionally need silhouette IoU >= 0.82 or an OCR read.
+- **Animation is parameterised** (`engine/creative/motion.py`): amplitude, beat-quantised duration, delay, anticipation, overshoot,
+  stiffness, damping, easing control points. Each of up / lo / obj gets its own motion genome; tests assert no two share parameters.
+- **`variation_report.json`**: every logged parameter of a video (one 4-second block logs 800-2,200; a 24-letter M1 sheet 5,400).
+  Whole-video count target (>= 5,000) is met by any video of 3+ blocks.
+- **`abc audit-variation A B`** (`cli.py`, `engine/core/variation.py`). Judged on *continuous* parameters only: booleans, enums and beat-quantised
+  integers collide by pure chance in two honest videos (measured 25-32 discrete coincidences of ~1,000, all small-domain), so they are reported
+  (`discrete_collisions`) but not counted toward the 1 % limit. Music-derived keys (`music/`, `timeline/`) are excluded. Measured between two
+  seeds: 0 / 1,037 continuous parameters identical.
+- **Video-level novelty gate** (`engine/unique/novelty.py`, `videos` table in `registry.sqlite`): fingerprint = saturation-weighted hue
+  histogram, stage genome vector, per-block object genome ids, mean motion vector, dHashes of 12 sampled frames. A new plan is "too close" when
+  it shares an object genome, its sampled frames are within 0.16 mean normalised Hamming, or palette (<0.10) and stage genome (<0.12) both
+  match. Thresholds in `consts.py`. Wiring into the re-plan loop happens with `abc make` in M7 (needs rendered frames).
+- **Removed:** `engine/block3d.py`, `engine/render/stage3d.py` (superseded by `engine/creative/*`).
+
+### §0 measurements (200 genomes per set, `tools/variation_stats.py`; maximin K=8 vs plain random)
+| set | maximin min / mean pairwise distance | random min / mean |
+|---|---|---|
+| object:apple | 0.211 / 0.353 | 0.160 / 0.339 |
+| object:cat | 0.209 / 0.323 | 0.137 / 0.307 |
+| object:bus | 0.246 / 0.420 | 0.172 / 0.411 |
+| object:ball | 0.188 / 0.359 | 0.134 / 0.352 |
+| object:banana | 0.154 / 0.270 | 0.104 / 0.260 |
+| object:elephant | 0.219 / 0.350 | 0.150 / 0.331 |
+| letter:B | 0.242 / 0.497 | 0.103 / 0.480 |
+| stage | 0.292 / 0.498 | 0.174 / 0.482 |
+| motion | 0.251 / 0.378 | 0.185 / 0.358 |
+| camera | 0.214 / 0.386 | 0.136 / 0.361 |
+
+M2 sheets (40 each, with 50-micro-seed test on one genome): apple pair min 0.253 / mean 0.352, cat 0.237 / 0.328, bus 0.293 / 0.418; micro test 50/50 distinct meshes and 0 identity failures for all three; sampled micro+meso parameters per object 151 (apple), 436 (cat), 894 (bus).
+M3 at 1080p MSAA4 (h264_qsv, user's jobs running): 124 frames, 28.8-31.6 fps end to end (render 18-20 ms/frame, pipe 5-11 ms), peak RSS 375-381 MB.

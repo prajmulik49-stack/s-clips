@@ -6,12 +6,16 @@ import catalog.grammars.animal_toy  # noqa: F401
 import catalog.grammars.fruit_round  # noqa: F401
 import catalog.grammars.vehicle  # noqa: F401
 from catalog.grammars.fruit_round import PALETTES
+from engine.core.hashing import array_hash
+from engine.core.params import P
+from engine.core.seedtree import SeedTree
+from engine.core.variation import ParamLog
 from engine.geom.grammar import GRAMMARS
 from engine.unique import genome as G
 from engine.unique.fingerprint import dhash64, hamming, too_similar
 from engine.unique.store import GenomeStore, choose
 
-SPEC = G.Spec([G.F("x", 0.0, 10.0), G.C("c", ["a", "b", "c"]), G.H("hue"), G.B("flag")])
+SPEC = G.Spec([P((0.0, 10.0), "x"), P(["a", "b", "c"], "c"), P.hue([(0.0, 1.0)], "hue"), P.flag("flag")])
 
 
 def rng(n=1):
@@ -122,16 +126,32 @@ def test_grammar_objects_are_closed_normalised_and_deterministic(grammar, word):
     gr = GRAMMARS[grammar]
     for i in range(8):
         g = G.sample(gr.spec, rng(i), gr.restrict(word))
-        b = gr.build(g, word)
+        b = gr.build(g, word, SeedTree(i).node("t/obj"))
         for p in b.parts:
             assert p.mesh.is_closed_manifold(), (word, p.name)
+        assert gr.verify(b) == []                                            # identity checks pass
         m = b.merged()
         lo, hi = m.bbox()
         assert abs(lo[1]) < 1e-3 and hi[1] <= 1.0 + 1e-3                  # standing on y=0, fits the slot
         assert max(hi[1], 0.6 * (hi[2] - lo[2]), 0.9 * (hi[0] - lo[0])) == pytest.approx(1.0, abs=0.02)
         assert lo[1] - 1e-3 <= b.eye_pos[1] <= hi[1] + 1e-3 and b.eye_radius > 0.01
-        again = gr.build(g, word).merged()
+        again = gr.build(g, word, SeedTree(i).node("t/obj")).merged()      # same genome + same micro node -> identical mesh
         assert np.array_equal(m.pos, again.pos) and np.array_equal(m.idx, again.idx)
+
+
+@pytest.mark.parametrize(("grammar", "word"), [("fruit_round", "apple"), ("animal_toy", "cat"), ("vehicle", "bus"), ("fruit_round", "banana")])
+def test_micro_test_same_genome_gives_different_meshes_that_all_stay_the_object(grammar, word):
+    """Spec section 6 micro test: one genome built with 50 micro seeds -> 50 different meshes, identity checks all pass."""
+    gr = GRAMMARS[grammar]
+    g = G.sample(gr.spec, rng(7), gr.restrict(word))
+    tree, log = SeedTree(11), ParamLog()
+    sigs = set()
+    for m in range(50):
+        b = gr.build(g, word, tree.node(f"micro/{word}/{m}"), log)
+        assert gr.verify(b) == [], (word, m)
+        sigs.add(array_hash(b.merged().pos))
+    assert len(sigs) == 50
+    assert len(log) / 50 > 30                                              # plenty of micro parameters per object
 
 
 def test_identity_constraints_hold():
@@ -149,7 +169,7 @@ def test_identity_constraints_hold():
         g = G.sample(bus.spec, rng(i), bus.restrict("bus"))
         assert g["kind"] == "bus" and g["win_n"] >= 5 and g["wheel_n"] in (4, 6) and g["cab_len"] >= 0.88
     apple = GRAMMARS["fruit_round"]
-    arcs = PALETTES["apple"]["arcs"]
+    arcs = PALETTES["apple"]["hue"].arcs
     for i in range(80):
         g = G.sample(apple.spec, rng(i), apple.restrict("apple"))
         h = g["hue1"]
@@ -169,3 +189,34 @@ def test_same_word_objects_differ_and_genomes_are_spread():
     assert len(sizes) > 6                                                  # different geometry, not recoloured copies
     vs = hist
     assert min(float(G.distances(gr.spec, vs[i], vs[i + 1:]).min()) for i in range(len(vs) - 1)) > 0.15
+
+
+# ───────────────────────── video-level novelty gate ─────────────────────────
+def _frames(seed: int, hue: float) -> list[np.ndarray]:
+    import cv2
+    r = np.random.default_rng(seed)
+    out = []
+    for _ in range(12):
+        v = cv2.resize((r.random((6, 8)) * 255).astype(np.uint8), (160, 90), interpolation=cv2.INTER_CUBIC)
+        hsv = np.stack([np.full_like(v, int(hue * 255) % 256), np.full_like(v, 200), np.clip(v, 40, 255)], -1)
+        out.append(cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB_FULL))
+    return out
+
+
+def test_novelty_gate_flags_a_repeat_and_accepts_a_different_video(tmp_path):
+    from engine.creative.stage import STAGE_SPEC
+    from engine.unique import novelty as N
+    r = rng(3)
+    sg1, sg2 = G.sample(STAGE_SPEC, r), G.sample(STAGE_SPEC, r)
+    a = N.make_fingerprint(_frames(1, 0.1), G.encode(STAGE_SPEC, sg1), [N.genome_id("apple", {"a": 1})], [np.zeros(3)])
+    same = N.make_fingerprint(_frames(1, 0.1), G.encode(STAGE_SPEC, sg1), [N.genome_id("apple", {"a": 2})], [np.zeros(3)])
+    other = N.make_fingerprint(_frames(9, 0.6), G.encode(STAGE_SPEC, sg2), [N.genome_id("apple", {"a": 3})], [np.ones(3)])
+    reused_obj = N.make_fingerprint(_frames(9, 0.6), G.encode(STAGE_SPEC, sg2), [N.genome_id("apple", {"a": 1})], [np.ones(3)])
+    assert N.too_close(same, [a], STAGE_SPEC) is not None
+    assert N.too_close(other, [a], STAGE_SPEC) is None
+    assert "object" in N.too_close(reused_obj, [a], STAGE_SPEC)
+    st = GenomeStore(tmp_path / "r.sqlite")
+    st.add_video("v1", a.to_json())
+    back = [N.VideoFingerprint.from_json(s) for s in st.videos()]
+    assert back[0].hashes == a.hashes and back[0].objects == a.objects
+    st.close()

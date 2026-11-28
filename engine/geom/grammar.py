@@ -11,6 +11,10 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from engine.core.consts import IDENTITY_ASPECT, IDENTITY_MIN_PARTS
+from engine.core.params import build_context
+from engine.core.seedtree import Node, SeedTree
+from engine.core.variation import ParamLog
 from engine.geom.material import Material
 from engine.geom.mesh import Mesh, merge, transform
 from engine.geom.xform import compose, rot, scale, translate
@@ -35,20 +39,55 @@ class Built:
     eye_normal: np.ndarray = field(default_factory=lambda: np.array([0.0, 0.0, 1.0]))
     pupil: tuple[float, float] = (0.0, 0.0)
     meta: dict = field(default_factory=dict)
+    eye_style: object = None
 
     def merged(self) -> Mesh:
         return merge([p.mesh for p in self.parts])
 
 
 class Grammar:
+    """Base class. Subclasses define ``spec`` (meso genome as P descriptors), ``restrict(word)`` (identity / colour anchoring,
+    values may be P descriptors or lists), ``required_parts`` and ``_build``. ``build`` runs ``_build`` inside a micro-variation
+    context: every ``P(...)`` inside draws from ``node``'s per-name streams and is logged, so two builds of the same genome with
+    different micro seeds differ in every part."""
     name = "grammar"
     spec: Spec
+    required_parts: tuple[str, ...] = ()
 
-    def restrict(self, word: str) -> dict:           # identity / colour anchoring per word
+    def restrict(self, word: str) -> dict:
         return {}
 
-    def build(self, g: Genome, word: str) -> Built:  # pragma: no cover - interface
+    def _build(self, g: Genome, word: str) -> Built:  # pragma: no cover - interface
         raise NotImplementedError
+
+    def build(self, g: Genome, word: str, node: Node | None = None, log: ParamLog | None = None) -> Built:
+        from engine.creative.eyes import draw_eye_style
+        node = node or SeedTree(0).node(f"build/{self.name}/{word}")
+        with build_context(node, log):
+            built = self._build(g, word)
+            built.eye_style = draw_eye_style("eyes")
+            es = built.eye_style
+            built.eye_radius *= es.size_mul
+            built.eye_gap *= es.gap_mul
+        return built
+
+    def verify(self, built: Built) -> list[str]:
+        """Identity / sanity failures of a build (empty = fine): closed parts, required parts present, plausible footprint."""
+        bad = []
+        names = {p.name for p in built.parts}
+        bad += [f"missing part {n}" for n in self.required_parts if n not in names]
+        if len(built.parts) < IDENTITY_MIN_PARTS:
+            bad.append("too few parts")
+        for p in built.parts:
+            if p.mesh.n_triangles and not p.mesh.is_closed_manifold():
+                bad.append(f"open mesh {p.name}")
+        m = built.merged()
+        ext = m.size()
+        if not np.isfinite(m.pos).all():
+            bad.append("non-finite vertices")
+        elif not IDENTITY_ASPECT[0] <= max(ext[0], ext[2]) / max(ext[1], 1e-9) <= IDENTITY_ASPECT[1]:
+            bad.append("implausible aspect")
+        return bad
 
 
 def register(grammar: Grammar) -> Grammar:

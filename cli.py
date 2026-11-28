@@ -265,6 +265,16 @@ def qa(video: Path) -> None:
         raise typer.Exit(1)
 
 
+@app.command("audit-variation")
+def audit_variation(a: Path, b: Path, limit: float = typer.Option(0.01, help="max fraction of identical creative parameters")) -> None:
+    """Compare two videos' variation reports (v3 spec §0.7): fails when more than 1 % of continuous creative parameters match."""
+    from engine.core.variation import audit
+    res = audit(a, b, limit)
+    typer.echo(json.dumps(res, indent=2))
+    if not res["ok"]:
+        raise typer.Exit(1)
+
+
 @app.command("plan")
 def plan() -> None:
     """Seeded manifest planner (spec §8) — M6."""

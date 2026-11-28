@@ -62,7 +62,8 @@ extra fonts (tools/more_fonts.py). Tests: tests/test_variety.py. Libraries grow 
 | milestone | state | proof |
 |---|---|---|
 | M0 machine check + GL smoke + retire Blender | done | `tools/check_machine.py`, `tools/gl_smoke.py` |
-| M1 geometry + toy shader + 3D letters | done | `.work/m1_B_variants.jpg`, `tests/test_geom.py` (35) |
-| M2 genome/maximin/registry + fruit/animal/vehicle | done | `.work/m2_{apple,cat,bus}_40.jpg`, `tests/test_unique.py` (18) |
-| M3 stage genome + director + live block | done | `.work/m3_block_apple_1080p.mp4`, `.work/m3_sheet_*.jpg`, `tests/test_block3d.py` (7) |
+| M1 geometry + toy shader + 3D letters (+ operators/recipes) | done | `.work/m1_B_variants.jpg` (24 B, 21 with operator recipes), `tests/test_geom.py` |
+| M2 genome/maximin/registry + fruit/animal/vehicle | done | `.work/m2_{apple,cat,bus}_40.jpg`, `.work/m2_*_micro.jpg`, `tests/test_unique.py` (23 incl. micro test + novelty gate) |
+| M3 stage genome + director + live block | done | `.work/m3_block_final{7,8}.mp4` + sheets, `variation_report_final{7,8}.json`, `tests/test_block3d.py` (9) |
 | M4-M7 | not started (stop for review after M3) | |
+| section 0 (no constants, seed tree, audit, novelty gate) | done | `tests/test_core.py` (7), lint clean, `abc audit-variation` |

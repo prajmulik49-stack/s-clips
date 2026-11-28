@@ -108,6 +108,33 @@ def is_legible(font: Path, ch: str) -> bool:
     return mem[key]
 
 
+OPS_CACHE = ROOT / ".cache" / "legibility_ops.json"
+_ops_mem: dict[str, bool] | None = None
+
+
+def reads_mask(font: Path, ch: str, bucket: str, mask) -> bool:
+    """OCR verdict for an operator-reshaped letter silhouette, cached per (font, glyph, operator bucket)."""
+    global _ops_mem
+    if _ops_mem is None:
+        _ops_mem = json.loads(OPS_CACHE.read_text("utf-8")) if OPS_CACHE.exists() else {}
+    key = f"{font.stem}|{ch}|{bucket}"
+    if key not in _ops_mem:
+        img = Image.fromarray((~np.asarray(mask)).astype(np.uint8) * 255)          # black letter on white
+        seen = []
+        for variant, size, psm in ((img, 120, 8), (img.filter(ImageFilter.MaxFilter(5)), 120, 8), (img.filter(ImageFilter.MaxFilter(5)), 72, 10)):
+            out = ocr_char(variant, size, psm)
+            if reads_as(out, ch):
+                _ops_mem[key] = True
+                break
+            if out:
+                seen.append(out)
+        else:
+            _ops_mem[key] = not seen                                               # contradicted -> illegible; unreadable -> pass
+        OPS_CACHE.parent.mkdir(exist_ok=True)
+        OPS_CACHE.write_text(json.dumps(_ops_mem, sort_keys=True), encoding="utf-8")
+    return _ops_mem[key]
+
+
 def legible_fonts(ch: str) -> list[Path]:
     """Fonts that have the glyph and pass the OCR gate for it."""
     return [f for f in font_paths() if has_glyph(f, ch) and is_legible(f, ch)]

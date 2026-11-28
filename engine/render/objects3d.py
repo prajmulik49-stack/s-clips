@@ -18,7 +18,7 @@ def object_parts(tr: ToyRenderer, built: Built, eyes: bool = True, pupil=None, l
     parts = [Part(tr.upload(p.mesh.copy()), p.material) for p in built.parts if p.mesh.n_triangles]
     if eyes:
         pl = pupil if pupil is not None else built.pupil
-        for kind, em in face.eye_pair(built.eye_radius, built.eye_gap, pl, pl, lid):
+        for kind, em in face.eye_pair(built.eye_radius, built.eye_gap, built.eye_style, pl, pl, lid):
             parts.append(Part(tr.upload(em), EYE_MATS[kind], translate(*built.eye_pos)))
     return parts
 
@@ -50,4 +50,14 @@ def fingerprint_image(gl, tr: ToyRenderer, parts: list[Part], yaw: float = 22.0,
     return cv2.resize(crop, (size, size), interpolation=cv2.INTER_AREA)
 
 
-__all__ = ["EYE_MATS", "fingerprint_image", "np", "object_parts"]
+def fingerprint_object(gl, tr: ToyRenderer, grammar, genome: dict, word: str) -> int:
+    """Perceptual hash of a genome's canonical look (default micro seed): build, render alone on flat grey, dHash."""
+    from engine.render.letters3d import release_parts
+    from engine.unique.fingerprint import dhash64
+    parts = object_parts(tr, grammar.build(genome, word))
+    h = dhash64(fingerprint_image(gl, tr, parts))
+    release_parts(parts)
+    return h
+
+
+__all__ = ["EYE_MATS", "fingerprint_image", "fingerprint_object", "np", "object_parts"]

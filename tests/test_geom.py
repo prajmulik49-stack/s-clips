@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 from shapely.geometry import Polygon
 
-from engine.geom import face
+from engine.geom import face, ops
 from engine.geom import primitives as P
 from engine.geom.legibility import reads_as
 from engine.geom.mesh import Mesh, merge, mirror_x, transform
@@ -96,11 +96,63 @@ def test_extruded_square_with_a_hole_is_closed_with_the_expected_volume():
 
 
 def test_googly_eye_parts_are_closed_and_the_pupil_stays_inside_the_eye():
-    for off in ((0, 0), (1, 1), (-1, 0.5)):
-        white, pupil, hl = face.googly_eye(0.1, off)
-        for m in (white, pupil, hl):
-            assert m.is_closed_manifold() and m.signed_volume() > 0
-        assert abs(pupil.pos[:, 0].max()) <= 0.1 + 1e-6 and abs(pupil.pos[:, 0].min()) <= 0.1 + 1e-6
+    from engine.core.params import build_context
+    from engine.core.seedtree import SeedTree
+    from engine.creative.eyes import draw_eye_style
+    for seed in range(6):
+        with build_context(SeedTree(seed).node("t/eye")):
+            style = draw_eye_style("eyes")
+        for off in ((0, 0), (1, 1), (-1, 0.5)):
+            white, pupil, hl = face.googly_eye(0.1, style, off)
+            for m in (white, pupil, hl):
+                assert m.is_closed_manifold() and m.signed_volume() > 0
+            assert abs(pupil.pos[:, 0].max()) <= 0.1 + 1e-6 and abs(pupil.pos[:, 0].min()) <= 0.1 + 1e-6
+
+
+# ───────────────────────── operators (spec v3 section 0: compositional recipes) ─────────────────────────
+OPS_CASES = {
+    "bend": lambda m: ops.bend(m, 1, 40.0, 0), "twist": lambda m: ops.twist(m, 1, 60.0), "taper": lambda m: ops.taper(m, 1, 0.4),
+    "inflate": lambda m: ops.inflate(m, 0.08), "squash": lambda m: ops.squash(m, 1, 0.7),
+}
+
+
+@pytest.mark.parametrize("name", list(OPS_CASES))
+def test_operators_keep_topology_closure_and_move_anchors(name):
+    base = P.superellipsoid(0.6, 1.0, 0.5, 1, 1, 24, 36)
+    base.anchors["side"] = np.array([0.5, 0.8, 0.2], np.float32)
+    out = OPS_CASES[name](base)
+    assert (out.idx == base.idx).all() and out.is_closed_manifold() and out.signed_volume() > 0
+    assert np.isfinite(out.pos).all() and not np.allclose(out.pos, base.pos)
+    assert not np.allclose(out.anchors["side"], base.anchors["side"])        # anchors follow the deformation
+
+
+def test_radial_repeat_makes_n_copies():
+    petal = transform(P.sphere(0.3, 10, 16), translate(0.8, 0, 0))
+    ring = ops.radial_repeat(petal, 5, 1)
+    assert ring.n_triangles == 5 * petal.n_triangles and ring.is_closed_manifold()
+
+
+def test_recipes_are_deterministic_per_node_and_validated():
+    from engine.core.params import build_context
+    from engine.core.seedtree import SeedTree
+    from engine.core.variation import ParamLog
+    from engine.creative.recipe import apply_recipe, draw_recipe, sane, shape_with_recipe
+    base = P.superellipsoid(0.6, 1.0, 0.5, 1, 1, 24, 36)
+
+    def make(seed):
+        log = ParamLog()
+        with build_context(SeedTree(seed).node("t/r"), log):
+            m, rec = shape_with_recipe(base, ["bend", "twist", "taper", "inflate", "squash"], "r", 0.8, [0, 1, 2])
+        return m, rec, log
+    a, ra, la = make(4)
+    b, rb, lb = make(4)
+    c, rc, _ = make(5)
+    assert np.array_equal(a.pos, b.pos) and ra == rb and la.values == lb.values
+    assert not np.array_equal(a.pos, c.pos)
+    assert sane(base, a) and a.is_closed_manifold()
+    with build_context(SeedTree(1).node("t/r2")):
+        rec = draw_recipe(["bend", "twist"], "r2", 1.0, [1])
+    assert 2 <= len(rec) <= 6 and np.isfinite(apply_recipe(base, rec).pos).all()
 
 
 # ───────────────────────── letters ─────────────────────────

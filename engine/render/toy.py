@@ -41,6 +41,7 @@ uniform vec3 u_sky; uniform vec3 u_ground;
 uniform vec3 u_tint; uniform vec3 u_col2; uniform int u_pattern; uniform float u_pscale; uniform float u_pphase;
 uniform float u_spec; uniform float u_shin; uniform vec3 u_rim_col; uniform float u_rim; uniform float u_emit;
 uniform float u_reflect; uniform float u_floor_y; uniform vec3 u_floor_col; uniform float u_fade;
+uniform float u_wrap; uniform float u_rim_pow; uniform float u_fill; uniform float u_expo; uniform float u_spec_gain;
 in vec3 v_n; in vec4 v_c; in vec3 v_w; in vec3 v_o; out vec4 o;
 
 float hash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -59,14 +60,14 @@ void main(){
   else if (u_pattern == 5) albedo = mix(albedo, hue(fract(t * 0.5)) * 0.9 + 0.1, 0.85);
   else if (u_pattern == 6) { vec3 q = floor(v_o * u_pscale * 2.0); albedo = mix(albedo, u_col2, mod(q.x + q.y + q.z, 2.0)); }
   vec3 L = normalize(u_key_dir);
-  float wrap = clamp((dot(n, L) + 0.45) / 1.45, 0.0, 1.0);
+  float wrap = clamp((dot(n, L) + u_wrap) / (1.0 + u_wrap), 0.0, 1.0);
   float fillw = clamp(dot(n, normalize(vec3(-L.x, 0.2, L.z * 0.5 + 0.5))) * 0.5 + 0.5, 0.0, 1.0);
   vec3 amb = mix(u_ground, u_sky, n.y * 0.5 + 0.5);
-  vec3 col = albedo * (amb + u_key_col * wrap + u_fill_col * fillw * 0.45);
+  vec3 col = albedo * (amb + u_key_col * wrap + u_fill_col * fillw * u_fill) * u_expo;
   vec3 V = normalize(u_eye - v_w);
   vec3 H = normalize(L + V);
-  float spec = pow(max(dot(n, H), 0.0), u_shin) * u_spec * (0.35 + 0.65 * wrap);
-  float rim = pow(1.0 - max(dot(n, V), 0.0), 3.0) * u_rim;
+  float spec = pow(max(dot(n, H), 0.0), u_shin) * u_spec * u_spec_gain * (0.35 + 0.65 * wrap);
+  float rim = pow(1.0 - max(dot(n, V), 0.0), u_rim_pow) * u_rim;
   col += spec + u_rim_col * rim + albedo * u_emit;
   float a = 1.0;
   if (u_reflect > 0.5) {                                   // mirrored copy: fade towards the floor tint with height
@@ -85,7 +86,7 @@ void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); v_uv = p; g
 SKY_FS = """
 #version 330
 uniform vec3 u_top; uniform vec3 u_mid; uniform vec3 u_bot; uniform float u_horizon; uniform vec2 u_glow; uniform vec3 u_glow_col;
-uniform vec2 u_aspect; uniform float u_t;
+uniform vec2 u_aspect; uniform float u_t; uniform float u_vig; uniform float u_grain;
 uniform int u_ltype[3]; uniform vec3 u_lcol[3]; uniform vec4 u_lp[3];
 in vec2 v_uv; out vec4 o;
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -113,8 +114,8 @@ void main(){
   c += u_glow_col * g * 0.35;
   for (int i = 0; i < 3; i++) c = layer(u_ltype[i], c, u_lcol[i], u_lp[i], v_uv);
   vec2 d = (v_uv - 0.5) * u_aspect;
-  c *= 1.0 - 0.18 * dot(d, d);
-  c += (h2(gl_FragCoord.xy) - 0.5) / 255.0;
+  c *= 1.0 - u_vig * dot(d, d);
+  c += (h2(gl_FragCoord.xy + u_t) - 0.5) * u_grain;
   o = vec4(c, 1.0);
 }
 """
@@ -122,8 +123,10 @@ void main(){
 OVERLAY_VS = """
 #version 330
 uniform vec4 u_rect;            // x, y, w, h in NDC (-1..1)
+uniform float u_rot; uniform float u_asp;
 in vec2 in_uv; out vec2 v_uv;
-void main(){ v_uv = in_uv; vec2 p = u_rect.xy + in_uv * u_rect.zw; gl_Position = vec4(p, 0.0, 1.0); }
+void main(){ v_uv = in_uv; vec2 c = u_rect.xy + u_rect.zw * 0.5; vec2 d = (in_uv - 0.5) * u_rect.zw; d.x *= u_asp;
+  float cs = cos(u_rot), sn = sin(u_rot); d = vec2(cs * d.x - sn * d.y, sn * d.x + cs * d.y); d.x /= u_asp; gl_Position = vec4(c + d, 0.0, 1.0); }
 """
 OVERLAY_FS = """
 #version 330
@@ -159,7 +162,7 @@ void main(){ v_w = in_pos; gl_Position = u_vp * vec4(in_pos, 1.0); }
 FLOOR_FS = """
 #version 330
 uniform vec3 u_eye; uniform vec3 u_col; uniform vec3 u_col2; uniform int u_kind; uniform float u_scale;
-uniform float u_refl; uniform vec3 u_haze; uniform vec4 u_shadow[8]; uniform int u_nshadow;
+uniform float u_refl; uniform vec3 u_haze; uniform vec4 u_shadow[8]; uniform int u_nshadow; uniform float u_fog;
 in vec3 v_w; out vec4 o;
 void main(){
   vec3 c = u_col;
@@ -174,7 +177,7 @@ void main(){
   for (int i = 0; i < 8; i++) { if (i >= u_nshadow) break;                    // soft contact shadows (x, z, radius, strength)
     float d = length((v_w.xz - u_shadow[i].xy) / u_shadow[i].z);
     shade *= 1.0 - u_shadow[i].w * exp(-d * d * 1.6); }
-  c = mix(c, u_haze, clamp(dist * 0.012, 0.0, 0.5));
+  c = mix(c, u_haze, clamp(dist * 0.012 * (0.3 + 1.7 * u_fog), 0.0, 0.5));
   o = vec4(c * shade, 1.0 - refl);
 }
 """
@@ -227,6 +230,8 @@ class ToyRenderer:
         self.lights = Lights()
         self.floor_y = 0.0
         self.floor_col = (0.80, 0.82, 0.88)
+        self.look = None
+        self.set_look(None)
         self._set_lights()
 
     # ── setup ───────────────────────────────────────────────────────────────
@@ -240,6 +245,17 @@ class ToyRenderer:
 
     def set_camera(self, view: np.ndarray, proj: np.ndarray, eye) -> None:
         self.view, self.proj, self.eye = view, proj, np.asarray(eye, np.float32)
+
+    def set_look(self, look) -> None:
+        """Shader-wide look uniforms (wrap, rim power, fill, exposure, specular gain, vignette, grain) - sampled per video / scene."""
+        self.look = look
+        v = {"wrap": 0.45, "rim_pow": 3.0, "fill": 0.45, "expo": 1.0, "spec_gain": 1.0, "vig": 0.18, "grain": 0.004}
+        if look is not None:
+            v.update({k: getattr(look, k) for k in v})
+        p = self.prog
+        p["u_wrap"].value, p["u_rim_pow"].value, p["u_fill"].value = v["wrap"], v["rim_pow"], v["fill"]
+        p["u_expo"].value, p["u_spec_gain"].value = v["expo"], v["spec_gain"]
+        self._vig, self._grain = v["vig"], v["grain"]
 
     def set_lights(self, lights: Lights) -> None:
         self.lights = lights
@@ -298,6 +314,7 @@ class ToyRenderer:
         s["u_glow_col"].value = tuple(map(float, glow_col))
         s["u_aspect"].value = (self.gl.W / self.gl.H, 1.0)
         s["u_t"].value = float(t)
+        s["u_vig"].value, s["u_grain"].value = self._vig, self._grain
         ls = list(layers or [])[:3]
         while len(ls) < 3:
             ls.append((0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 0.0)))
@@ -308,7 +325,7 @@ class ToyRenderer:
         self.ctx.enable(moderngl.DEPTH_TEST)
 
     def draw_floor(self, col, col2=None, kind: str = "plain", scale: float = 1.0, reflectivity: float = 0.55,
-                   haze=(0.85, 0.88, 0.95), shadows: list[tuple[float, float, float, float]] | None = None) -> None:
+                   haze=(0.85, 0.88, 0.95), shadows: list[tuple[float, float, float, float]] | None = None, fog: float = 0.5) -> None:
         f = self.floor
         f["u_vp"].write(to_gl(self.proj @ self.view))
         f["u_eye"].value = tuple(float(x) for x in self.eye)
@@ -318,6 +335,7 @@ class ToyRenderer:
         f["u_scale"].value = scale
         f["u_refl"].value = reflectivity
         f["u_haze"].value = tuple(map(float, haze))
+        f["u_fog"].value = float(fog)
         sh = (shadows or [])[:8]
         arr = np.zeros((8, 4), np.float32)
         for i, s in enumerate(sh):
@@ -333,7 +351,7 @@ class ToyRenderer:
         self.floor_col = tuple(map(float, col))
 
     # ── 2-D overlay + two-scene composite ───────────────────────────────────
-    def draw_overlay(self, tex: moderngl.Texture, cx: float, cy: float, w: float, h: float, alpha: float = 1.0) -> None:
+    def draw_overlay(self, tex: moderngl.Texture, cx: float, cy: float, w: float, h: float, alpha: float = 1.0, rot_deg: float = 0.0) -> None:
         """Textured RGBA quad centred at (cx, cy) with size (w, h), all in NDC (-1..1)."""
         self.ctx.disable(moderngl.DEPTH_TEST | moderngl.CULL_FACE)
         self.ctx.enable(moderngl.BLEND)
@@ -342,6 +360,8 @@ class ToyRenderer:
         self.overlay["u_tex"].value = 0
         self.overlay["u_alpha"].value = float(alpha)
         self.overlay["u_rect"].value = (cx - w / 2, cy - h / 2, w, h)
+        self.overlay["u_rot"].value = float(np.radians(rot_deg))
+        self.overlay["u_asp"].value = self.gl.W / self.gl.H
         self._quad_vao.render()
         self.ctx.disable(moderngl.BLEND)
         self.ctx.enable(moderngl.DEPTH_TEST | moderngl.CULL_FACE)

@@ -1,169 +1,161 @@
 """vehicle: car, bus, truck, van, jeep ... (spec v3 section 3).
 
-Identity (kept per kind): a bus is long with a full-length cabin, many windows and four or six wheels; a car has a
-short cabin on a longer chassis, a truck a cab plus a cargo box, a jeep is boxy and tall. Free (varied): proportions,
-roundness, wheel size/style/count, window style/count, lights, bumpers, stripes, roof accessories, colours.
+Identity (kept per kind): a bus is long with a full-length cabin, many windows and four or six wheels; a car has a short cabin on
+a longer chassis, a truck a cab plus a cargo box, a jeep is boxy and tall. Macro: wheel / window / roof recipes. Meso: proportions,
+roundness, wheel size, window count, colours (genome). Micro: recipes on chassis and cabin, per-part jitter, colour shifts.
 Orientation: length along z, front at +z (the eyes sit on the windshield and look at the camera in a 3/4 view).
 """
 from __future__ import annotations
 
 import numpy as np
 
-from engine.geom import primitives as P
-from engine.geom.grammar import Built, Grammar, Part, hsv, normalise, place, register
-from engine.geom.material import Material
-from engine.unique.genome import B, C, F, H, Spec
+from engine.core.consts import EPS, FOUR_WHEELS, HALF_TURN, RING_XS, SEG_S
+from engine.core.params import P
+from engine.creative import kit, parts
+from engine.creative.recipe import shape_with_recipe
+from engine.geom import primitives as prim
+from engine.geom.grammar import Built, Grammar, Part, hsv, lerp3, normalise, register
+from engine.unique.genome import Spec
 
 KINDS: dict[str, dict] = {
-    "car": {"len": (1.4, 1.9), "ch_h": (0.28, 0.4), "width": (0.62, 0.8), "cab_len": (0.42, 0.6), "cab_h": (0.24, 0.36),
-            "cab_pos": (-0.18, 0.02), "cargo": [False], "win_n": [2, 3, 4], "wheel_n": [4]},
-    "bus": {"len": (2.1, 2.7), "ch_h": (0.42, 0.55), "width": (0.7, 0.88), "cab_len": (0.88, 0.98), "cab_h": (0.3, 0.42),
-            "cab_pos": (-0.02, 0.02), "cargo": [False], "win_n": [5, 6, 7, 8], "wheel_n": [4, 4, 6], "win_style": ["square", "arch", "strip"]},
-    "truck": {"len": (1.7, 2.3), "ch_h": (0.3, 0.42), "width": (0.7, 0.86), "cab_len": (0.25, 0.34), "cab_h": (0.3, 0.42),
-              "cab_pos": (0.3, 0.4), "cargo": [True], "win_n": [1, 2], "wheel_n": [4, 6]},
-    "van": {"len": (1.5, 1.9), "ch_h": (0.38, 0.5), "width": (0.7, 0.85), "cab_len": (0.7, 0.9), "cab_h": (0.28, 0.4),
-            "cab_pos": (-0.05, 0.05), "cargo": [False], "win_n": [2, 3, 4], "wheel_n": [4]},
-    "jeep": {"len": (1.3, 1.7), "ch_h": (0.3, 0.42), "width": (0.7, 0.85), "cab_len": (0.5, 0.7), "cab_h": (0.3, 0.42),
-             "cab_pos": (-0.1, 0.05), "cargo": [False], "win_n": [2, 3], "wheel_n": [4], "wheel_r": (0.19, 0.27)},
+    "car": {"len": P((1.4, 1.9), "x"), "ch_h": P((0.28, 0.4), "x"), "width": P((0.62, 0.8), "x"), "cab_len": P((0.42, 0.6), "x"),
+            "cab_h": P((0.24, 0.36), "x"), "cab_pos": P((-0.18, 0.02), "x"), "cargo": [False], "win_n": P([2, 3, 4], "x"), "wheel_n": P([4], "x")},
+    "bus": {"len": P((2.1, 2.7), "x"), "ch_h": P((0.42, 0.55), "x"), "width": P((0.7, 0.88), "x"), "cab_len": P((0.88, 0.98), "x"),
+            "cab_h": P((0.3, 0.42), "x"), "cab_pos": P((-0.02, 0.02), "x"), "cargo": [False], "win_n": P([5, 6, 7, 8], "x"),
+            "wheel_n": P([4, 4, 6], "x"), "win_style": ["square", "arch", "strip"]},
+    "truck": {"len": P((1.7, 2.3), "x"), "ch_h": P((0.3, 0.42), "x"), "width": P((0.7, 0.86), "x"), "cab_len": P((0.25, 0.34), "x"),
+              "cab_h": P((0.3, 0.42), "x"), "cab_pos": P((0.3, 0.4), "x"), "cargo": [True], "win_n": P([1, 2], "x"), "wheel_n": P([4, 6], "x")},
+    "van": {"len": P((1.5, 1.9), "x"), "ch_h": P((0.38, 0.5), "x"), "width": P((0.7, 0.85), "x"), "cab_len": P((0.7, 0.9), "x"),
+            "cab_h": P((0.28, 0.4), "x"), "cab_pos": P((-0.05, 0.05), "x"), "cargo": [False], "win_n": P([2, 3, 4], "x"), "wheel_n": P([4], "x")},
+    "jeep": {"len": P((1.3, 1.7), "x"), "ch_h": P((0.3, 0.42), "x"), "width": P((0.7, 0.85), "x"), "cab_len": P((0.5, 0.7), "x"),
+             "cab_h": P((0.3, 0.42), "x"), "cab_pos": P((-0.1, 0.05), "x"), "cargo": [False], "win_n": P([2, 3], "x"), "wheel_n": P([4], "x"),
+             "wheel_r": P((0.19, 0.27), "x")},
 }
-GLASS = (0.16, 0.28, 0.40)
-
-
-def wheel_parts(r: float, w: float, style: str, body_rgb, rim_rgb) -> list[Part]:
-    tyre = place(P.lathe(np.array([[0, -w / 2], [r * 0.82, -w / 2], [r, -w * 0.32], [r, w * 0.32], [r * 0.82, w / 2], [0, w / 2]]), 28,
-                         cap_ends=False), rot_deg=(0, 0, 90))
-    parts = [Part(tyre.colored((0.12, 0.12, 0.14)), Material(spec=0.25, shin=20, rim=0.1), "tyre")]
-    if style != "plain":
-        rim = place(P.lathe(np.array([[0, -w * 0.52], [r * 0.58, -w * 0.52], [r * 0.58, w * 0.52], [0, w * 0.52]]), 24, cap_ends=False),
-                    rot_deg=(0, 0, 90))
-        parts.append(Part(rim.colored(rim_rgb), Material(spec=0.8, shin=80), "rim"))
-    if style in ("hub", "star"):
-        hub = place(P.sphere(1.0, 8, 12), (0, 0, 0), scl=(w * 0.62, r * 0.22, r * 0.22))
-        parts.append(Part(hub.colored((0.9, 0.9, 0.92)), Material(spec=0.9, shin=90), "hub"))
-    if style == "star":
-        for i in range(5):
-            spoke = place(P.rounded_box(w * 1.08, r * 0.13, r * 0.52, 0.5, 10), (0, 0, 0), (i * 72, 0, 0))
-            spoke = place(spoke, (0, 0, 0))
-            parts.append(Part(spoke.colored((0.85, 0.86, 0.9)), Material(spec=0.8, shin=70), "spoke"))
-    return parts
 
 
 class Vehicle(Grammar):
     name = "vehicle"
+    required_parts = ("chassis", "cabin", "tyre")
     spec = Spec([
-        C("kind", list(KINDS), w=0.0001),
-        F("len", 1.2, 2.8), F("ch_h", 0.26, 0.56), F("width", 0.6, 0.9, w=0.6), F("round", 0.12, 0.7),
-        F("cab_len", 0.25, 0.98), F("cab_h", 0.22, 0.44), F("cab_pos", -0.2, 0.42, w=0.7), F("cab_round", 0.2, 0.9, w=0.6),
-        B("cargo", 0.5),
-        F("wheel_r", 0.13, 0.28), F("wheel_w", 0.08, 0.16, w=0.5), C("wheel_n", [4, 6], w=0.6),
-        C("wheel_style", ["plain", "rim", "hub", "star"]),
-        C("win_style", ["round", "square", "strip", "arch"]), C("win_n", [1, 2, 3, 4, 5, 6, 7, 8]),
-        C("lights", ["round", "square", "none"], w=0.7), C("bumper", ["none", "front", "both"], w=0.6),
-        C("stripe", ["none", "side", "roof", "double"]), C("roof", ["none", "rack", "siren", "sign", "antenna"]),
-        H("hue1"), F("sat", 0.55, 1.0, w=0.5), F("val", 0.7, 1.0, w=0.5), H("hue2"), F("gloss", 0.4, 1.0, w=0.6),
-        F("eye_scale", 0.85, 1.3, w=0.5), F("eye_gap", 0.85, 1.25, w=0.4), F("pupil_x", -0.7, 0.7, w=0.2), F("pupil_y", -0.6, 0.5, w=0.2),
+        P(list(KINDS), "kind", w=0.0001),
+        P((1.2, 2.8), "len"), P((0.26, 0.56), "ch_h"), P((0.6, 0.9), "width", w=0.6), P((0.12, 0.7), "round"),
+        P((0.25, 0.98), "cab_len"), P((0.22, 0.44), "cab_h"), P((-0.2, 0.42), "cab_pos", w=0.7), P((0.2, 0.9), "cab_round", w=0.6),
+        P.flag("cargo", w=0.5), P((0.13, 0.28), "wheel_r"), P((0.08, 0.16), "wheel_w", w=0.5), P([4, 6], "wheel_n", w=0.6),
+        P(["plain", "rim", "hub", "star"], "wheel_style"), P(["round", "square", "strip", "arch"], "win_style"),
+        P([1, 2, 3, 4, 5, 6, 7, 8], "win_n"), P(["round", "square", "none"], "lights", w=0.7), P(["none", "front", "both"], "bumper", w=0.6),
+        P(["none", "side", "roof", "double"], "stripe"), P(["none", "rack", "siren", "sign", "antenna"], "roof"),
+        P.hue([(0.0, 1.0)], "hue1"), P((0.55, 1.0), "sat", w=0.5), P((0.7, 1.0), "val", w=0.5), P.hue([(0.0, 1.0)], "hue2"),
+        P((0.0, 1.0), "recipe_strength", w=0.6), P((0.4, 1.0), "gloss", w=0.6),
+        P((0.85, 1.3), "eye_scale", w=0.5), P((0.85, 1.25), "eye_gap", w=0.4), P((-0.7, 0.7), "pupil_x", w=0.2), P((-0.6, 0.5), "pupil_y", w=0.2),
     ])
 
     def restrict(self, word: str) -> dict:
-        k = KINDS.get(word, KINDS["car"])
-        r = {kk: v for kk, v in k.items()}
+        r = dict(KINDS.get(word, KINDS["car"]))
         r["kind"] = [word if word in KINDS else "car"]
         return r
 
-    def build(self, g: dict, word: str) -> Built:
-        body_rgb = hsv(g["hue1"], g["sat"], g["val"])
-        acc_rgb = hsv(g["hue2"], 0.8, 0.95)
-        paint = Material(spec=g["gloss"], shin=70, rim=0.25)
+    def _build(self, g: dict, word: str) -> Built:
+        body_rgb = kit.tint(hsv(g["hue1"], g["sat"], g["val"]), "body")
+        acc_rgb = kit.tint(hsv(g["hue2"], P((0.7, 0.9), "acc.s"), P((0.88, 1.0), "acc.v")), "acc")
+        paint = kit.glossy("paint") if g["gloss"] > 0.5 else kit.matte("paint")
+        glass_rgb = (P((0.12, 0.2), "gl.r"), P((0.24, 0.32), "gl.g"), P((0.34, 0.46), "gl.b"))
         L, ch, W = g["len"], g["ch_h"], g["width"]
         wr, ww = g["wheel_r"], g["wheel_w"]
-        clear = wr * 0.55
+        clear = wr * P((0.48, 0.62), "clear")
         y_ch = clear + ch / 2
-        parts: list[Part] = []
-        chassis = place(P.rounded_box(W, ch, L, g["round"], 26), (0, y_ch, 0))
-        parts.append(Part(chassis.colored(body_rgb), paint, "chassis"))
-        # cargo box (truck) or cabin
-        cab_len = g["cab_len"] * L
-        cab_z = g["cab_pos"] * L
-        cab_h = g["cab_h"]
-        cab_w = W * 0.92
+        out: list[Part] = []
+        chassis = prim.rounded_box(W, ch, L, g["round"], SEG_S * 2)
+        chassis, _rc = shape_with_recipe(chassis, ["taper", "inflate", "squash"], "chassis.recipe", g["recipe_strength"] * P((0.1, 0.3), "recipe.k"), [2])
+        chassis = kit.put(chassis, (0, y_ch, 0), (0, 0, 0), (1, 1, 1), "chassis", P((0.0, 1.0), "chassis.jam"))
+        out.append(Part(kit.painted(chassis, body_rgb, "chassis.c"), paint, "chassis"))
+        cab_len, cab_z, cab_h = g["cab_len"] * L, g["cab_pos"] * L, g["cab_h"]
+        cab_w = W * P((0.88, 0.96), "cab.w")
         top_y = clear + ch
-        cab_c = np.array([0.0, top_y + cab_h / 2 - 0.02, cab_z])
-        cab = place(P.rounded_box(cab_w, cab_h, cab_len, g["cab_round"], 24), cab_c)
-        parts.append(Part(cab.colored(body_rgb), paint, "cabin"))
+        cab_c = np.array([0.0, top_y + cab_h / 2 - P((0.01, 0.03), "cab.sink"), cab_z])
+        cab = prim.rounded_box(cab_w, cab_h, cab_len, g["cab_round"], SEG_S * 2)
+        cab, _rk = shape_with_recipe(cab, ["taper", "inflate", "squash"], "cab.recipe", g["recipe_strength"] * P((0.1, 0.3), "recipe.ck"), [1])
+        cab = kit.put(cab, cab_c, (0, 0, 0), (1, 1, 1), "cab", P((0.0, 1.0), "cab.jam"))
+        out.append(Part(kit.painted(cab, body_rgb, "cab.c"), paint, "cabin"))
         if g["cargo"]:
-            cz = cab_z - cab_len / 2 - L * 0.27
-            box = place(P.rounded_box(W * 0.98, cab_h * 1.25, L * 0.5, 0.2, 20), (0, top_y + cab_h * 0.62, cz))
-            parts.append(Part(box.colored(lerp(body_rgb, acc_rgb, 0.45)), paint, "cargo"))
+            cz = cab_z - cab_len / 2 - L * P((0.24, 0.3), "cargo.z")
+            box = kit.put(prim.rounded_box(W * P((0.94, 1.0), "cargo.w"), cab_h * P((1.1, 1.4), "cargo.h"), L * P((0.44, 0.56), "cargo.l"), P((0.12, 0.3), "cargo.r"), SEG_S * 2),
+                          (0, top_y + cab_h * P((0.55, 0.7), "cargo.y"), cz), (0, 0, 0), (1, 1, 1), "cargo")
+            out.append(Part(kit.painted(box, lerp3(body_rgb, acc_rgb, P((0.35, 0.55), "cargo.mix")), "cargo.c"), paint, "cargo"))
         # windows on both sides + windshield
         n = int(g["win_n"]) if not g["cargo"] else min(int(g["win_n"]), 2)
         ws = g["win_style"]
-        wh = cab_h * (0.55 if ws != "strip" else 0.4)
-        span = cab_len * 0.86
-        wl = span / max(n, 1) * (0.78 if ws != "strip" else 1.0)
+        wh = cab_h * (P((0.5, 0.6), "win.h") if ws != "strip" else P((0.36, 0.44), "win.hs"))
+        span = cab_len * P((0.82, 0.9), "win.span")
+        wl = span / max(n, 1) * (P((0.72, 0.84), "win.fill") if ws != "strip" else 1.0)
         if ws == "strip":
             n, wl = 1, span
+        depth = P((0.011, 0.016), "win.depth")
         for i in range(n):
             zc = cab_z - span / 2 + (i + 0.5) * span / n
             for sx in (-1.0, 1.0):
-                if ws == "round":
-                    win = place(P.sphere(1.0, 10, 16), (sx * cab_w / 2, cab_c[1] + 0.01, zc), scl=(0.012, min(wh, wl) * 0.5, min(wh, wl) * 0.5))
-                elif ws == "arch":
-                    win = place(P.rounded_box(0.026, wh, wl, 0.9, 12), (sx * cab_w / 2, cab_c[1] + 0.01, zc))
-                else:
-                    win = place(P.rounded_box(0.026, wh, wl, 0.35, 12), (sx * cab_w / 2, cab_c[1] + 0.01, zc))
-                parts.append(Part(win.colored(GLASS), Material(spec=0.95, shin=100, rim=0.35), "window"))
+                w_mesh = parts.window(ws, (sx * cab_w / 2, cab_c[1] + P((0.005, 0.015), "win.y"), zc), wh, wl, depth, "win")
+                out.append(Part(w_mesh.colored(kit.tint(glass_rgb, "win.c")), kit.glass("win.mat"), "window"))
         front_z = cab_z + cab_len / 2
-        shield = place(P.rounded_box(cab_w * 0.78, cab_h * 0.6, 0.03, 0.4, 12), (0, cab_c[1] + 0.0, front_z))
-        parts.append(Part(shield.colored(GLASS), Material(spec=0.95, shin=100, rim=0.3), "windshield"))
+        shield = kit.put(prim.rounded_box(cab_w * P((0.74, 0.82), "sh.w"), cab_h * P((0.55, 0.66), "sh.h"), P((0.025, 0.04), "sh.d"), P((0.3, 0.5), "sh.r"), SEG_S),
+                         (0, cab_c[1], front_z), (0, 0, 0), (1, 1, 1), "shield", 0.0)
+        out.append(Part(shield.colored(kit.tint(glass_rgb, "sh.c")), kit.glass("sh.mat"), "windshield"))
         # wheels
-        zs = {4: (L * 0.3, -L * 0.3), 6: (L * 0.34, -L * 0.1, -L * 0.34)}[int(g["wheel_n"])]
+        axles = (L * P((0.27, 0.33), "wz.a"), -L * P((0.27, 0.33), "wz.b"))
+        zs = axles if int(g["wheel_n"]) == FOUR_WHEELS else (L * P((0.31, 0.37), "wz.c"), -L * P((0.08, 0.14), "wz.d"), -L * P((0.31, 0.37), "wz.e"))
         for z in zs:
             for sx in (-1.0, 1.0):
-                for p in wheel_parts(wr, ww, g["wheel_style"], body_rgb, acc_rgb):
-                    parts.append(Part(place(p.mesh, (sx * (W / 2 - ww * 0.12), wr, z), (0, 0 if sx > 0 else 180, 0)), p.material, p.name))
-        # lights, bumpers
+                for wp in parts.wheel(g["wheel_style"], wr * P((0.95, 1.05), "wheel.k"), ww, acc_rgb, "wheel"):
+                    out.append(Part(kit.put(wp.mesh, (sx * (W / 2 - ww * P((0.08, 0.16), "wheel.in")), wr, z), (0, 0 if sx > 0 else HALF_TURN, 0), (1, 1, 1), "wheel.p", 0.0), wp.material, wp.name))
+        # lights and bumpers
+        light_rgb = (P((0.95, 1.0), "lt.r"), P((0.9, 0.98), "lt.g"), P((0.62, 0.8), "lt.b"))
+        tail_rgb = (P((0.85, 0.95), "tl.r"), P((0.06, 0.16), "tl.g"), P((0.06, 0.16), "tl.b"))
         if g["lights"] != "none":
             for sx in (-1.0, 1.0):
-                hl = (P.sphere(1.0, 8, 12) if g["lights"] == "round" else P.rounded_box(1.0, 0.7, 0.5, 0.4, 8))
-                hl = place(hl, (sx * W * 0.32, y_ch + ch * 0.1, L / 2 - 0.01), scl=(ch * 0.12, ch * 0.12, ch * 0.08))
-                parts.append(Part(hl.colored((1.0, 0.95, 0.7)), Material(spec=0.9, shin=90, emit=0.6), "headlight"))
-                tl = place(P.sphere(1.0, 8, 12), (sx * W * 0.33, y_ch + ch * 0.1, -L / 2 + 0.01), scl=(ch * 0.16, ch * 0.16, ch * 0.1))
-                parts.append(Part(tl.colored((0.9, 0.1, 0.1)), Material(spec=0.7, emit=0.3), "taillight"))
-        if g["bumper"] in ("front", "both"):
-            parts.append(Part(place(P.rounded_box(W * 1.02, ch * 0.22, 0.07, 0.8, 10), (0, clear + ch * 0.12, L / 2)).colored((0.82, 0.83, 0.86)),
-                               Material(spec=0.9, shin=80), "bumper"))
-        if g["bumper"] == "both":
-            parts.append(Part(place(P.rounded_box(W * 1.02, ch * 0.22, 0.07, 0.8, 10), (0, clear + ch * 0.12, -L / 2)).colored((0.82, 0.83, 0.86)),
-                               Material(spec=0.9, shin=80), "bumper"))
+                out.append(parts.light(g["lights"], (sx * W * P((0.28, 0.36), "lt.x"), y_ch + ch * P((0.05, 0.15), "lt.y"), L / 2 - P((0.005, 0.015), "lt.z")), ch * P((0.1, 0.15), "lt.s"), "light", light_rgb))
+                out.append(parts.light("round", (sx * W * P((0.29, 0.37), "tl.x"), y_ch + ch * P((0.05, 0.15), "tl.y"), -L / 2 + P((0.005, 0.015), "tl.z")), ch * P((0.1, 0.14), "tl.s"), "tail", tail_rgb))
+        chrome = (P((0.78, 0.86), "ch.r"), P((0.8, 0.88), "ch.g"), P((0.82, 0.9), "ch.b"))
+        for zz, on in ((L / 2, g["bumper"] in ("front", "both")), (-L / 2, g["bumper"] == "both")):
+            if on:
+                bm = kit.put(prim.rounded_box(W * P((1.0, 1.05), "bp.w"), ch * P((0.18, 0.27), "bp.h"), P((0.05, 0.09), "bp.d"), P((0.6, 0.9), "bp.r"), SEG_S),
+                             (0, clear + ch * P((0.1, 0.16), "bp.y"), zz), (0, 0, 0), (1, 1, 1), "bumper", 0.0)
+                out.append(Part(bm.colored(kit.tint(chrome, "bp.c")), kit.metal("bp.mat"), "bumper"))
         # stripes
         if g["stripe"] in ("side", "double"):
-            for off in ((0.0,) if g["stripe"] == "side" else (-ch * 0.18, ch * 0.18)):
+            offs = (0.0,) if g["stripe"] == "side" else (-ch * P((0.15, 0.21), "st.off"), ch * P((0.15, 0.21), "st.off2"))
+            for off in offs:
                 for sx in (-1.0, 1.0):
-                    st = place(P.rounded_box(0.02, ch * 0.14, L * 1.0, 0.3, 8), (sx * (W / 2 + 0.002), y_ch + off, 0))
-                    parts.append(Part(st.colored(acc_rgb), paint, "stripe"))
+                    st = kit.put(prim.rounded_box(P((0.016, 0.026), "st.t"), ch * P((0.11, 0.17), "st.h"), L * P((0.96, 1.0), "st.l"), P((0.2, 0.4), "st.r"), SEG_S),
+                                 (sx * (W / 2 + P((0.0, 0.004), "st.out")), y_ch + off, 0), (0, 0, 0), (1, 1, 1), "stripe", 0.0)
+                    out.append(Part(st.colored(kit.tint(acc_rgb, "st.c")), paint, "stripe"))
         if g["stripe"] == "roof":
-            parts.append(Part(place(P.rounded_box(cab_w * 0.18, 0.02, cab_len * 0.96, 0.3, 8), (0, cab_c[1] + cab_h / 2 + 0.005, cab_z)).colored(acc_rgb), paint, "stripe"))
+            rs = kit.put(prim.rounded_box(cab_w * P((0.14, 0.22), "rs.w"), P((0.016, 0.026), "rs.t"), cab_len * P((0.92, 0.99), "rs.l"), P((0.2, 0.4), "rs.r"), SEG_S),
+                         (0, cab_c[1] + cab_h / 2 + P((0.002, 0.008), "rs.y"), cab_z), (0, 0, 0), (1, 1, 1), "roofstripe", 0.0)
+            out.append(Part(rs.colored(kit.tint(acc_rgb, "rs.c")), paint, "stripe"))
         # roof accessories
         roof_y = cab_c[1] + cab_h / 2
         if g["roof"] == "rack":
             for sx in (-1.0, 1.0):
-                parts.append(Part(P.tube(np.array([[sx * cab_w * 0.36, roof_y + 0.02, cab_z - cab_len * 0.4], [sx * cab_w * 0.36, roof_y + 0.02, cab_z + cab_len * 0.4]], float), 0.015, 8).colored((0.3, 0.3, 0.34)), Material(spec=0.6), "rack"))
+                rack = prim.tube(np.array([[sx * cab_w * P((0.32, 0.4), "rk.x"), roof_y + P((0.015, 0.03), "rk.y"), cab_z - cab_len * P((0.36, 0.44), "rk.a")],
+                                           [sx * cab_w * P((0.32, 0.4), "rk.x2"), roof_y + P((0.015, 0.03), "rk.y2"), cab_z + cab_len * P((0.36, 0.44), "rk.b")]], float),
+                                 P((0.011, 0.019), "rk.r"), SEG_S)
+                out.append(Part(rack.colored((P((0.25, 0.35), "rk.c1"), P((0.25, 0.35), "rk.c2"), P((0.28, 0.38), "rk.c3"))), kit.metal("rk.mat"), "rack"))
         elif g["roof"] == "siren":
-            parts.append(Part(place(P.capsule(0.05, 0.06, 12, 5), (0, roof_y + 0.07, cab_z)).colored((0.95, 0.15, 0.15)), Material(spec=0.8, emit=0.5), "siren"))
+            sr = kit.put(prim.capsule(P((0.04, 0.06), "sn.r"), P((0.04, 0.08), "sn.l"), SEG_S, RING_XS), (0, roof_y + P((0.06, 0.09), "sn.y"), cab_z), (0, 0, 0), (1, 1, 1), "siren", 0.0)
+            out.append(Part(sr.colored((P((0.9, 1.0), "sn.c1"), P((0.1, 0.2), "sn.c2"), P((0.1, 0.2), "sn.c3"))), kit.glow("sn.mat"), "siren"))
         elif g["roof"] == "sign":
-            parts.append(Part(place(P.rounded_box(0.22, 0.08, 0.1, 0.5, 10), (0, roof_y + 0.05, cab_z)).colored((1.0, 0.85, 0.15)), Material(spec=0.6, emit=0.3), "sign"))
+            sg = kit.put(prim.rounded_box(P((0.18, 0.26), "sg.w"), P((0.06, 0.1), "sg.h"), P((0.08, 0.12), "sg.d"), P((0.4, 0.6), "sg.r"), SEG_S),
+                         (0, roof_y + P((0.04, 0.06), "sg.y"), cab_z), (0, 0, 0), (1, 1, 1), "sign", 0.0)
+            out.append(Part(sg.colored(kit.tint(acc_rgb, "sg.c")), kit.glow("sg.mat"), "sign"))
         elif g["roof"] == "antenna":
-            parts.append(Part(P.tube(np.array([[0.1, roof_y, cab_z - cab_len * 0.3], [0.12, roof_y + 0.3, cab_z - cab_len * 0.32]], float), 0.008, 6).colored((0.2, 0.2, 0.22)), Material(spec=0.5), "antenna"))
+            an = prim.tube(np.array([[P((0.08, 0.12), "an.x"), roof_y, cab_z - cab_len * P((0.26, 0.34), "an.z")],
+                                     [P((0.1, 0.14), "an.x2"), roof_y + P((0.25, 0.35), "an.h"), cab_z - cab_len * P((0.28, 0.36), "an.z2")]], float), P((0.006, 0.011), "an.r"), SEG_S)
+            out.append(Part(an.colored((P((0.15, 0.25), "an.c1"), P((0.15, 0.25), "an.c2"), P((0.17, 0.27), "an.c3"))), kit.metal("an.mat"), "antenna"))
         # eyes on the windshield
-        er = cab_h * 0.27 * g["eye_scale"]
-        eye_pos = np.array([0.0, cab_c[1] + cab_h * 0.02, front_z + 0.012])
-        parts, ep, er2, eg, s = normalise(parts, eye_pos, er, er * 2.3 * g["eye_gap"])
-        return Built(parts, ep, er2, eg, pupil=(g["pupil_x"], g["pupil_y"]), meta={"scale": s, "word": word})
-
-
-def lerp(a, b, t):
-    return tuple(float(x * (1 - t) + y * t) for x, y in zip(a, b, strict=True))
+        er = cab_h * P((0.24, 0.3), "eye.k") * g["eye_scale"]
+        eye_pos = np.array([0.0, cab_c[1] + cab_h * P((0.0, 0.05), "eye.y"), front_z + P((0.008, 0.016), "eye.z")])
+        out, ep, er2, eg, s = normalise(out, eye_pos, er, er * P((2.1, 2.5), "eye.gapk") * g["eye_gap"])
+        return Built(out, ep, er2, eg, pupil=(g["pupil_x"], g["pupil_y"]), meta={"scale": s, "word": word})
 
 
 register(Vehicle())
-__all__ = ["KINDS", "Vehicle"]
+__all__ = ["KINDS", "Vehicle", "EPS"]

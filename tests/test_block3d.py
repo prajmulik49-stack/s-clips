@@ -1,4 +1,4 @@
-"""Live 3D block (spec v3 M3): planning is deterministic, frames are a pure function of (plan, frame), and the GPU
+"""Live 3D block (spec v3 M3): planning is deterministic per seed tree, frames are a pure function of (plan, frame), and the GPU
 NV12 pack matches a numpy BT.709 reference. Needs a GL 3.3 context (skipped when the machine has none)."""
 import numpy as np
 import pytest
@@ -6,12 +6,23 @@ import pytest
 import catalog.grammars.animal_toy  # noqa: F401
 import catalog.grammars.fruit_round  # noqa: F401
 import catalog.grammars.vehicle  # noqa: F401
-from engine.block3d import Block3D, commit_plan, plan_block
+from engine.core.consts import FPS
+from engine.core.seedtree import SeedTree
+from engine.core.variation import ParamLog, identical_fraction
+from engine.creative.block import Block3D
+from engine.creative.director import commit_plan, plan_block, plan_stage
 from engine.render.gl import GL, GLUnavailableError, make_context
 from engine.render.toy import ToyRenderer
 from engine.unique.store import GenomeStore
 
 W, H = 320, 180
+BPM = 116.0
+
+
+def plan(seed, letter, word, grammar, store=None):
+    tree, log = SeedTree(seed), ParamLog()
+    sg = plan_stage(tree, store, log)
+    return tree, log, plan_block(tree, 0, letter, word, grammar, sg, store, log, BPM)
 
 
 @pytest.fixture(scope="module")
@@ -25,28 +36,45 @@ def gl_env():
 
 
 def test_plan_is_deterministic_and_seed_sensitive():
-    a = plan_block(5, "A", "apple", "fruit_round")
-    b = plan_block(5, "A", "apple", "fruit_round")
-    c = plan_block(6, "A", "apple", "fruit_round")
-    assert (a.stage_g, a.upper_g, a.lower_g, a.obj_g, a.action) == (b.stage_g, b.upper_g, b.lower_g, b.obj_g, b.action)
+    _, _, a = plan(5, "A", "apple", "fruit_round")
+    _, _, b = plan(5, "A", "apple", "fruit_round")
+    _, _, c = plan(6, "A", "apple", "fruit_round")
+    assert (a.stage_g, a.upper_g, a.lower_g, a.obj_g, a.action, a.motion_g) == (b.stage_g, b.upper_g, b.lower_g, b.obj_g, b.action, b.motion_g)
     assert a.stage_g != c.stage_g and a.obj_g != c.obj_g
     assert a.upper_g != a.lower_g
-    assert a.n_frames == round(8 * 30 * 60 / 116)
+    assert a.n_frames == pytest.approx(a.timeline.beats * 60.0 / BPM * FPS, abs=1.5)
+
+
+def test_no_two_entities_share_motion_parameters():
+    for seed in range(6):
+        _, _, p = plan(seed, "B", "bus", "vehicle")
+        m = p.motion_g
+        assert m["up"] != m["lo"] and m["up"] != m["obj"] and m["lo"] != m["obj"]
 
 
 def test_letters_use_fonts_that_read_as_the_letter():
     from engine.geom.legibility import legible_fonts
     for seed in range(8):
-        p = plan_block(seed, "B", "bus", "vehicle")
+        _, _, p = plan(seed, "B", "bus", "vehicle")
         stems_up = {f.stem for f in legible_fonts("B")}
         stems_lo = {f.stem for f in legible_fonts("b")}
         assert p.upper_g["font"] in stems_up and p.lower_g["font"] in stems_lo or not (stems_up & stems_lo)
 
 
+def test_two_videos_from_different_seeds_pass_the_audit():
+    """abc audit-variation: <1 % of creative parameters identical between two videos."""
+    logs = []
+    for seed in (101, 202):
+        tree, log, p = plan(seed, "A", "apple", "fruit_round")
+        logs.append(log.to_json())
+    frac, same, n = identical_fraction(*logs)
+    assert n > 300 and frac < 0.01, (frac, same, n)
+
+
 def test_frames_are_pure_functions_of_the_frame_number(gl_env):
     ga, gb, tr = gl_env
-    plan = plan_block(3, "C", "cat", "animal_toy")
-    blk = Block3D(tr, plan, ga, gb)
+    tree, log, p = plan(3, "C", "cat", "animal_toy")
+    blk = Block3D(tr, p, tree, log, ga, gb)
     try:
         order = [0, 10, 25, 40, 60, 90, blk.n - 1]
         first = {f: blk.render(f).copy() for f in order}
@@ -58,35 +86,41 @@ def test_frames_are_pure_functions_of_the_frame_number(gl_env):
         blk.release()
 
 
-def test_two_blocks_from_the_same_plan_are_identical_and_different_plans_differ(gl_env):
+def test_two_blocks_from_the_same_seed_are_identical_and_different_seeds_differ(gl_env):
     ga, gb, tr = gl_env
-    p1, p2 = plan_block(9, "A", "apple", "fruit_round"), plan_block(10, "A", "apple", "fruit_round")
-    b1, b1b, b2 = Block3D(tr, p1, ga, gb), Block3D(tr, p1, ga, gb), Block3D(tr, p2, ga, gb)
+    blocks = []
     try:
+        for seed in (9, 9, 10):
+            tree, log, p = plan(seed, "A", "apple", "fruit_round")
+            blocks.append(Block3D(tr, p, tree, log, ga, gb))
         f = 70
-        x, y, z = b1.render(f).copy(), b1b.render(f).copy(), b2.render(f).copy()
+        x, y, z = (b.render(f).copy() for b in blocks)
         assert np.array_equal(x, y) and not np.array_equal(x, z)
     finally:
-        for b in (b1, b1b, b2):
+        for b in blocks:
             b.release()
 
 
-def test_timeline_events_appear_in_order(gl_env):
+def test_timeline_events_appear_in_order_on_beats(gl_env):
     ga, gb, tr = gl_env
-    blk = Block3D(tr, plan_block(4, "A", "apple", "fruit_round"), ga, gb)
+    tree, log, p = plan(4, "A", "apple", "fruit_round")
+    blk = Block3D(tr, p, tree, log, ga, gb)
     try:
-        assert 0 < blk.f_up_land < blk.f_lo < blk.f_obj < blk.f_cap < blk.f_wipe < blk.n
-        assert blk.up_pose(0)["pos"][1] > 3.0 and blk.up_pose(blk.f_up_land + 30)["pos"][1] == 0.0
-        assert blk.lo_pose(blk.f_lo - 1)["s"] == 0.0 and blk.lo_pose(blk.f_lo + 12)["s"] > 1.0
-        assert blk.obj_pose(blk.f_obj - 1)["s"] == 0.0
-        assert blk.obj_pose(blk.f_obj + 20)["s"] == pytest.approx(1.0, abs=0.1)
+        h = blk.f_hit
+        assert 0 < h["up"] < h["lo"] < h["obj"] < h["cap"] < blk.f_wipe < blk.n
+        assert blk.up_pose(0)["pos"][1] > 1.0                                  # the capital starts above the frame
+        assert blk.lo_pose(h["lo"] - 1)["s"] == 0.0 or blk.lo_pose(h["lo"] - 1)["s"] < blk.lo_pose(h["lo"] + 12)["s"]
+        assert blk.obj_pose(h["obj"] - 1)["s"] <= blk.obj_pose(h["obj"] + 20)["s"]
+        beat = blk.beat
+        assert all(abs(f / beat - round(f / beat * 4) / 4) < 0.6 / beat * 4 for f in h.values())   # quantised to beat fractions
     finally:
         blk.release()
 
 
 def test_nv12_pack_matches_a_bt709_reference(gl_env):
     ga, gb, tr = gl_env
-    blk = Block3D(tr, plan_block(8, "A", "apple", "fruit_round"), ga, gb)
+    tree, log, p = plan(8, "A", "apple", "fruit_round")
+    blk = Block3D(tr, p, tree, log, ga, gb)
     try:
         f = 60
         rgba = blk.render(f).copy()                                   # bottom row first
@@ -107,9 +141,9 @@ def test_nv12_pack_matches_a_bt709_reference(gl_env):
 
 def test_committed_genomes_are_avoided_by_the_next_plan(tmp_path):
     st = GenomeStore(tmp_path / "r.sqlite")
-    p1 = plan_block(21, "A", "apple", "fruit_round", st)
+    _, _, p1 = plan(21, "A", "apple", "fruit_round", st)
     commit_plan(st, p1, "v1")
     assert st.count("object", "apple") == 1 and st.count("stage") == 1 and st.count("letter", "A") == 2
-    p2 = plan_block(21, "A", "apple", "fruit_round", st)                # same seed, but history now excludes p1
+    _, _, p2 = plan(21, "A", "apple", "fruit_round", st)                # same seed, but history now excludes p1
     assert p2.obj_g != p1.obj_g and p2.stage_g != p1.stage_g
     st.close()
