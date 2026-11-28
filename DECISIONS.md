@@ -214,3 +214,28 @@ Layers (engine/make/variety.py), all drawn from the run seed, none from a short 
 
 M2 sheets (40 each, with 50-micro-seed test on one genome): apple pair min 0.253 / mean 0.352, cat 0.237 / 0.328, bus 0.293 / 0.418; micro test 50/50 distinct meshes and 0 identity failures for all three; sampled micro+meso parameters per object 151 (apple), 436 (cat), 894 (bus).
 M3 at 1080p MSAA4 (h264_qsv, user's jobs running): 124 frames, 28.8-31.6 fps end to end (render 18-20 ms/frame, pipe 5-11 ms), peak RSS 375-381 MB.
+
+### v3 M4 - music timeline, lexicon, lyric-driven blocks, procedural dancing kids (2026-11-28)
+- **Voice skipped on purpose**: your standing rule is "audio = the song only (no TTS/SFX)", so the spec's "voice" item is not built.
+- **Music timeline** reuses the v2 analysis (`engine/music`: real beat map, downbeat phase, energy, sections, cached whisper words). The
+  sung "X is for Y" lines are now found by `engine/music/lyrics.py` against `catalog/lexicon.yaml` (260 words, grammar + category + aliases)
+  with rapidfuzz (cutoff 78, sung letter must agree below 90). Real song: 52 blocks, identical to the v2 result. Unknown sung word ->
+  `generic_toy` named after the word; lyric-free song -> `grid_blocks` (26 letters on a 4-bar grid, words drawn from the lexicon).
+- **Beat-exact schedule** (`engine/creative/schedule.py`): capital / lowercase / object / caption / wipe each land on the beat nearest the
+  sung letter, "is", object word, word end and sound words; a block starts a sampled 2-4 quarter-beats before its capital's hit; blocks of a pass
+  tile the timeline with no gap. Measured: every hit within 0.56 frame of a real beat (rounding limit at 30 fps); block lengths 100-177 frames.
+- **`generic_toy`** (new fallback grammar, category-aware: creature / blob / tall / wheeled / based) - 231 of 260 lexicon words use it until M6 adds
+  grammars. Of the user's 26 song words only apple, car, horse, lemon have dedicated grammars today.
+- **Kids** (`engine/creative/kid.py`): genome (proportions, skin arcs, 10 hair generators, 3 tops, 6 accessories, colours, face) -> joint-local
+  meshes from the kernel, merged per joint+material (draw calls), forward kinematics with the lowest foot kept on the floor, googly eyes with the
+  spring-pupil rig, mouth shape from the sung-word flap. **Dance** (`engine/creative/dance.py`): no move library - a move is 5-9 sampled
+  oscillators (channel, side mode, amplitude, cycles/beat, phase, bias, waveform); per-bar plan (never the same move twice, unison vs canon with
+  per-kid offsets <=0.15 beat, formation changes every 2-4 bars with a 1-beat glide, amplitude scaled by song energy); channels clamped to joint
+  limits (`POSE_LIMITS`). Everything is a function of the continuous beat position, so it follows tempo drift.
+- **Show** (`engine/creative/show.py`): intro dance (with a title pop on the first downbeat) -> blocks -> dance in gaps (recital) -> outro, all
+  frame numbers on the song clock; stage genome changes every 3-6 blocks (sampled); one segment's meshes alive at a time.
+- **Renderer speed work**: uniform writes only when changed + kid mesh merging. The Intel UHD is the limit: dance scene 34 ms/frame, blocks 21-24 ms
+  at 1080p MSAA4 (GPU sync in `read_into` ~19 ms). The first time a letter is used, OCR legibility costs ~5-10 s per glyph; `tools/warm_legibility.py` fills the cache.
+- **Measured (1080p, user's jobs running):** intro + blocks A-D with the song's audio (28.6 s) rendered in 26.4 s = 32.6 fps end to end, peak RSS 538 MB,
+  6,319 sampled creative parameters.
+- **Not yet (by plan):** A-Z recital letters, outro/goodbye, chorus confetti, the 3 other intro variants, letters-with-limbs, kids inside letter blocks.

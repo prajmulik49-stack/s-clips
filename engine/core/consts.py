@@ -68,3 +68,24 @@ NOVELTY_FRAME_BITS = 0.16        # mean normalised Hamming of the sampled frames
 NOVELTY_PALETTE = 0.10           # half-L1 palette distance below this AND stage genome below NOVELTY_STAGE -> too close
 NOVELTY_STAGE = 0.12
 NOVELTY_HISTORY = 400            # most recent videos compared
+
+QUAD = 4                        # four legs / four wheels / minimum beats of a block
+MIN_BLOCK_BEATS = 4
+
+# kid face layout (structural ratios of the head radius that keep eyes and mouth on the head; per-kid variation comes from genes)
+KID_EYE_R, KID_EYE_UP, KID_EYE_OUT, KID_EYE_GAP = 0.29, 0.12, 0.84, 2.2
+KID_MOUTH_W = (0.3, 0.12, 0.2)
+KID_MOUTH_H = (0.05, 0.1, 0.14)
+KID_MOUTH_DROP, KID_MOUTH_OUT, KID_MOUTH_D = 0.46, 0.88, 0.06
+HMAT = 4                        # homogeneous matrix size
+UNISON_OFFSET_SCALE = 0.0625        # in unison the per-kid beat offsets shrink to a sixteenth
+MOVE_BEATS = 1.0                # formation glides take one beat
+ARMSPAN_HALF = 0.45             # half-width a dancing kid needs around its root (arms out)
+MIN_DANCE_FRAMES = 30             # a gap shorter than a second is absorbed by the neighbouring segment
+MIN_LYRIC_LETTERS = 12            # fewer matched letters -> lyric-free bar-grid mode (spec 14.1)
+CAP_MAX_H, CAP_FLOOR = 0.34, -0.96     # caption strip: max height and lowest edge in NDC (keeps it fully on screen)
+
+# joint limits of the toy kid (degrees; hop / sway in units): summed oscillators are clamped to these so no pose is impossible
+POSE_LIMITS = {"yaw": (-35.0, 35.0), "turn": (-40.0, 40.0), "lean": (-25.0, 30.0), "twist": (-30.0, 30.0), "tilt": (-18.0, 18.0), "nod": (-25.0, 30.0),
+               "htilt": (-25.0, 25.0), "sh_x": (-60.0, 150.0), "sh_z": (-10.0, 150.0), "el": (0.0, 130.0), "hip_x": (-45.0, 75.0), "hip_z": (-10.0, 40.0),
+               "kn": (0.0, 110.0), "hop": (0.0, 0.2), "sway": (-0.15, 0.15)}

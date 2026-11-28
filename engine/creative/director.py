@@ -63,6 +63,7 @@ class Timeline:
     wipe_q: int
     wipe_len_q: int
     beats: int
+    frames: dict | None = None      # lyric-driven blocks: explicit frames {up, lo, obj, cap, wipe, wipe_len, n} on the real beat map
 
 
 @dataclass
@@ -129,6 +130,8 @@ class BlockPlan:
 
     @property
     def n_frames(self) -> int:
+        if self.timeline.frames:
+            return int(self.timeline.frames["n"])
         return int(round(self.timeline.beats * self.beat_f))
 
 
@@ -188,7 +191,7 @@ def plan_stage(tree: SeedTree, store: GenomeStore | None, log: ParamLog) -> dict
 
 
 def plan_block(tree: SeedTree, k: int, letter: str, word: str, grammar: str, stage_g: dict, store: GenomeStore | None, log: ParamLog,
-               bpm: float, fp_fn=None, notes=None) -> BlockPlan:
+               bpm: float, fp_fn=None, notes=None, timeline: Timeline | None = None) -> BlockPlan:
     base = f"video/block/{k}"
     nodes = {n: f"{base}/{n}" for n in ("object", "letter_upper", "letter_lower", "camera", "motion", "layout", "look", "macro", "caption")}
     hist = (lambda kind, w, gname, spec: store.history(kind, w, gname, spec)) if store else (lambda kind, w, gname, spec: np.zeros((0, spec.dim)))
@@ -253,7 +256,8 @@ def plan_block(tree: SeedTree, k: int, letter: str, word: str, grammar: str, sta
         enter["cap"], enter["wipe"] = draw_enter("cap", "pop"), draw_enter("wipe", "pop")
     action = actions["obj"]
     with build_context(tree.node(nodes["layout"]), log):
-        layout, timeline = draw_layout("layout"), draw_timeline("timeline")
+        layout = draw_layout("layout")
+        timeline = timeline or draw_timeline("timeline")
     with build_context(tree.node(nodes["look"]), log):
         look = draw_look("look")
     with build_context(tree.node(nodes["macro"]), log):

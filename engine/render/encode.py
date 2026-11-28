@@ -21,12 +21,17 @@ def encoder_args(codec: str) -> tuple[list[str], str]:
 
 class FrameSink:
     def __init__(self, path: Path, width: int, height: int, fps: int = 30, codec: str | None = None,
-                 audio: Path | None = None, comment: str = "", depth: int = 6):
+                 audio: Path | None = None, comment: str = "", depth: int = 6, audio_ss: float = 0.0,
+                 audio_t: float | None = None):
         self.codec = codec or pick_encoder()
         enc, pix = encoder_args(self.codec)
         cmd = [ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "nv12",
                "-s", f"{width}x{height}", "-r", str(fps), "-i", "-"]
         if audio is not None:
+            if audio_ss:
+                cmd += ["-ss", f"{audio_ss:.3f}"]
+            if audio_t is not None:
+                cmd += ["-t", f"{audio_t:.3f}"]
             cmd += ["-i", str(audio)]
         cmd += ["-vf", f"format={pix}", *enc, "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                 "-color_range", "tv"]

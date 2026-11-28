@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 import catalog.grammars.animal_toy  # noqa: E402,F401
 import catalog.grammars.fruit_round  # noqa: E402,F401
+import catalog.grammars.generic_toy  # noqa: E402,F401
 import catalog.grammars.object_lathe  # noqa: E402,F401
 import catalog.grammars.vehicle  # noqa: E402,F401
 from engine.core.hashing import array_hash  # noqa: E402

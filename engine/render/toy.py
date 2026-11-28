@@ -211,6 +211,9 @@ class ToyRenderer:
         ctx = gl.ctx
         self.ctx = ctx
         self.prog = ctx.program(vertex_shader=TOY_VS, fragment_shader=TOY_FS)
+        self._ucache: dict = {}
+        self._last_mat: Material | None = None
+        self._last_reflect: bool | None = None
         self.sky = ctx.program(vertex_shader=SKY_VS, fragment_shader=SKY_FS)
         self.floor = ctx.program(vertex_shader=FLOOR_VS, fragment_shader=FLOOR_FS)
         self._sky_vao = ctx.vertex_array(self.sky, [])
@@ -282,20 +285,29 @@ class ToyRenderer:
         p["u_rim"].value = m.rim
         p["u_emit"].value = m.emit
 
+    def _u(self, name: str, value) -> None:
+        """Write a uniform only when it changed since the last draw (python-side uniform writes dominate CPU time otherwise)."""
+        if self._ucache.get(name) != value:
+            self.prog[name].value = value
+            self._ucache[name] = value
+
     def draw(self, gm: GPUMesh, model: np.ndarray, mat: Material, reflect: bool = False) -> None:
         p = self.prog
         mvp = self.proj @ self.view @ model
         p["u_mvp"].write(to_gl(mvp))
         p["u_model"].write(to_gl(model))
-        p["u_eye"].value = tuple(float(x) for x in self.eye)
-        p["u_reflect"].value = 1.0 if reflect else 0.0
-        p["u_floor_y"].value = self.floor_y
-        p["u_floor_col"].value = self.floor_col
-        p["u_fade"].value = 0.9
-        self._apply_material(mat)
-        self.ctx.front_face = "cw" if reflect else "ccw"
+        self._u("u_eye", tuple(float(x) for x in self.eye))
+        self._u("u_reflect", 1.0 if reflect else 0.0)
+        self._u("u_floor_y", self.floor_y)
+        self._u("u_floor_col", tuple(self.floor_col))
+        self._u("u_fade", 0.9)
+        if mat is not self._last_mat:
+            self._apply_material(mat)
+            self._last_mat = mat
+        if reflect != self._last_reflect:
+            self.ctx.front_face = "cw" if reflect else "ccw"
+            self._last_reflect = reflect
         gm.vao.render()
-        self.ctx.front_face = "ccw"
 
     def unit_sphere(self) -> GPUMesh:
         """One shared unit sphere (eyes and other tiny parts are this mesh with a local transform)."""

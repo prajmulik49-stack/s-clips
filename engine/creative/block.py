@@ -14,6 +14,8 @@ from engine.core.consts import (
     ACCEL_SQ,
     ACCEL_Y,
     BEAT_Q,
+    CAP_FLOOR,
+    CAP_MAX_H,
     FPS,
     FULL_TURN,
     GRACE_FRAMES,
@@ -53,8 +55,13 @@ class Block3D:
         self.beat = plan.beat_f
         self.n = plan.n_frames
         tl = plan.timeline
-        self.f_hit = {k: self.fr(q) for k, q in (("up", tl.up_q), ("lo", tl.lo_q), ("obj", tl.obj_q), ("cap", tl.cap_q))}
-        self.f_wipe, self.wipe_len = self.fr(tl.wipe_q), max(self.fr(tl.wipe_len_q), 1)
+        if tl.frames:                                                # lyric-driven: frames already on the real beat map
+            fm = tl.frames
+            self.f_hit = {k: int(fm[k]) for k in ("up", "lo", "obj", "cap")}
+            self.f_wipe, self.wipe_len = int(fm["wipe"]), max(int(fm["wipe_len"]), 1)
+        else:
+            self.f_hit = {k: self.fr(q) for k, q in (("up", tl.up_q), ("lo", tl.lo_q), ("obj", tl.obj_q), ("cap", tl.cap_q))}
+            self.f_wipe, self.wipe_len = self.fr(tl.wipe_q), max(self.fr(tl.wipe_len_q), 1)
         with build_context(node("letter_upper"), log):
             self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
         with build_context(node("letter_lower"), log):
@@ -213,8 +220,12 @@ class Block3D:
             val, _ = enter_progress(pl.enter["cap"], f, self.f_hit["cap"], self.beat, FPS)
             if val > 0.0:
                 lay = pl.layout
-                tr.draw_overlay(self.cap_tex, 0.0, lay.cap_y + lay.cap_bob * np.sin(f / self.beat * TAU), lay.cap_w * val,
-                                lay.cap_w * val / self.cap_aspect * (ga.W / ga.H), 1.0, lay.cap_roll)
+                w = lay.cap_w * val
+                h = w / self.cap_aspect * (ga.W / ga.H)
+                if h > CAP_MAX_H * val:                                          # a short caption is tall: keep it a text strip
+                    w, h = w * CAP_MAX_H * val / h, CAP_MAX_H * val
+                y = max(lay.cap_y + lay.cap_bob * np.sin(f / self.beat * TAU), CAP_FLOOR + h / 2)
+                tr.draw_overlay(self.cap_tex, 0.0, y, w, h, 1.0, lay.cap_roll)
             ga.end()
         if wu > 0.0:
             mac = pl.macro
