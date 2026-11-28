@@ -1,0 +1,99 @@
+"""Persistent history of every genome ever used + perceptual fingerprints, in ``registry.sqlite`` (spec v3 section 1).
+
+Only small numbers are stored (a parameter vector and a 64-bit hash per object) - never meshes or sprites.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+import time
+from pathlib import Path
+
+import numpy as np
+
+from engine.config import ROOT
+from engine.unique import genome as G
+
+DB = ROOT / "registry.sqlite"
+
+
+def _path(path: Path | None = None) -> Path:
+    if path is not None:
+        return Path(path)
+    return Path(os.environ["ABC_REGISTRY_DB"]) if os.environ.get("ABC_REGISTRY_DB") else DB
+
+
+class GenomeStore:
+    def __init__(self, path: Path | None = None):
+        self.path = _path(path)
+        self.con = sqlite3.connect(str(self.path))
+        self.con.execute("""CREATE TABLE IF NOT EXISTS genomes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, kind TEXT, word TEXT, grammar TEXT,
+            genome TEXT, vec BLOB, dhash TEXT)""")
+        self.con.execute("CREATE INDEX IF NOT EXISTS genomes_word ON genomes(kind, word, grammar)")
+        self._cache: dict[tuple, np.ndarray] = {}
+
+    def close(self) -> None:
+        self.con.close()
+
+    # ── reads ───────────────────────────────────────────────────────────────
+    def history(self, kind: str, word: str, grammar: str, spec: G.Spec) -> np.ndarray:
+        """All previously used vectors for (kind, word, grammar) as (N, D); rows from an older spec width are ignored."""
+        key = (kind, word, grammar, spec.dim)
+        if key not in self._cache:
+            rows = self.con.execute("SELECT vec FROM genomes WHERE kind=? AND word=? AND grammar=?",
+                                    (kind, word, grammar)).fetchall()
+            vs = [np.frombuffer(r[0], np.float32).astype(np.float64) for r in rows]
+            vs = [v for v in vs if len(v) == spec.dim]
+            self._cache[key] = np.stack(vs) if vs else np.zeros((0, spec.dim))
+        return self._cache[key]
+
+    def hashes(self, kind: str, word: str, last: int = 2000) -> list[int]:
+        rows = self.con.execute("SELECT dhash FROM genomes WHERE kind=? AND word=? AND dhash IS NOT NULL "
+                                "ORDER BY id DESC LIMIT ?", (kind, word, last)).fetchall()
+        return [int(r[0], 16) for r in rows]
+
+    def count(self, kind: str | None = None, word: str | None = None) -> int:
+        q, a = "SELECT COUNT(*) FROM genomes WHERE 1=1", []
+        if kind:
+            q += " AND kind=?"
+            a.append(kind)
+        if word:
+            q += " AND word=?"
+            a.append(word)
+        return int(self.con.execute(q, a).fetchone()[0])
+
+    # ── writes ──────────────────────────────────────────────────────────────
+    def add(self, kind: str, word: str, grammar: str, spec: G.Spec, genome: G.Genome, dhash: int | None = None,
+            video: str = "") -> None:
+        v = G.encode(spec, genome).astype(np.float32)
+        self.con.execute("INSERT INTO genomes (ts, video, kind, word, grammar, genome, vec, dhash) VALUES (?,?,?,?,?,?,?,?)",
+                         (time.time(), video, kind, word, grammar, json.dumps(genome, default=_jsonable), v.tobytes(),
+                          None if dhash is None else f"{dhash:016x}"))
+        self.con.commit()
+        key = (kind, word, grammar, spec.dim)
+        if key in self._cache:
+            self._cache[key] = np.vstack([self._cache[key], v.astype(np.float64)[None, :]])
+
+    def add_memory(self, kind: str, word: str, grammar: str, spec: G.Spec, genome: G.Genome) -> None:
+        """Remember a genome for this process only (planner simulations, tests) - no disk write."""
+        key = (kind, word, grammar, spec.dim)
+        v = G.encode(spec, genome)[None, :]
+        base = self.history(kind, word, grammar, spec)
+        self._cache[key] = np.vstack([base, v])
+
+
+def _jsonable(o):
+    if isinstance(o, (np.floating, np.integer)):
+        return o.item()
+    if isinstance(o, tuple):
+        return list(o)
+    raise TypeError(type(o))
+
+
+def choose(spec: G.Spec, rng: np.random.Generator, history: np.ndarray, restrict: dict | None = None, k: int = 8
+           ) -> tuple[G.Genome, float]:
+    """K candidate genomes -> the one farthest (min distance) from everything used before for this word."""
+    cands = [G.sample(spec, rng, restrict) for _ in range(k)]
+    return G.maximin(spec, cands, history)
