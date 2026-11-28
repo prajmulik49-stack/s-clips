@@ -1,0 +1,6871 @@
+words:
+- id: a_apple
+  letter: A
+  word: apple
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: fruit_round
+  object_model: objects/a_apple/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - red apple fruit
+  - apples on table
+  - apple tree fruit
+  stock_clips:
+  - path: assets/stock/a_apple/pexels_5471308_cut.mp4
+    src: pexels
+    id: '5471308'
+    start: 7.4
+    score: 17.032
+    approved: true
+    author: Everett Bumstead
+    page_url: https://www.pexels.com/video/close-up-view-of-red-apples-5471308/
+    duration: 21.4
+    review: auto
+  - path: assets/stock/a_apple/pixabay_1019_cut.mp4
+    src: pixabay
+    id: '1019'
+    start: 0.2
+    score: 12.918
+    approved: false
+    author: Coverr-Free-Footage
+    page_url: https://pixabay.com/videos/id-1019/
+    duration: 13.0
+    review: human
+  tts_text:
+    line1: A is for apple
+    line2: A, a, apple
+  emoji_match: exact
+- id: a_ant
+  letter: A
+  word: ant
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f41c
+  object_model: objects/a_ant/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - ant
+  - ant close up
+  - ant slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for ant
+    line2: A, a, ant
+  emoji_match: exact
+- id: a_alligator
+  letter: A
+  word: alligator
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f40a
+  object_model: objects/a_alligator/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - alligator
+  - alligator close up
+  - alligator slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for alligator
+    line2: A, a, alligator
+  emoji_match: approx
+- id: a_airplane
+  letter: A
+  word: airplane
+  phonics: long
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: '2708'
+  object_model: objects/a_airplane/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - airplane
+  - airplane close up
+  - airplane slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for airplane
+    line2: A, a, airplane
+  emoji_match: exact
+- id: a_astronaut
+  letter: A
+  word: astronaut
+  phonics: short
+  category: person
+  model_source: emoji_toy
+  model_ref: 1f9d1-200d-1f680
+  object_model: objects/a_astronaut/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - astronaut
+  - astronaut close up
+  - astronaut slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for astronaut
+    line2: A, a, astronaut
+  emoji_match: exact
+- id: a_avocado
+  letter: A
+  word: avocado
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f951
+  object_model: objects/a_avocado/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - avocado
+  - avocado close up
+  - avocado slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for avocado
+    line2: A, a, avocado
+  emoji_match: exact
+- id: a_anchor
+  letter: A
+  word: anchor
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: '2693'
+  object_model: objects/a_anchor/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - anchor
+  - anchor close up
+  - anchor slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for anchor
+    line2: A, a, anchor
+  emoji_match: exact
+- id: a_ambulance
+  letter: A
+  word: ambulance
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f691
+  object_model: objects/a_ambulance/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - ambulance
+  - ambulance close up
+  - ambulance slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for ambulance
+    line2: A, a, ambulance
+  emoji_match: exact
+- id: a_arrow
+  letter: A
+  word: arrow
+  phonics: short
+  category: object
+  model_source: primitive
+  model_ref: arrow
+  object_model: objects/a_arrow/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - arrow
+  - arrow close up
+  - arrow slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for arrow
+    line2: A, a, arrow
+  emoji_match: exact
+- id: a_axe
+  letter: A
+  word: axe
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fa93
+  object_model: objects/a_axe/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - axe
+  - axe close up
+  - axe slow motion
+  stock_clips: []
+  tts_text:
+    line1: A is for axe
+    line2: A, a, axe
+  emoji_match: exact
+- id: b_ball
+  letter: B
+  word: ball
+  phonics: short
+  category: object
+  model_source: lathe_kit
+  model_ref: ball
+  object_model: objects/b_ball/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - ball
+  - ball close up
+  - ball slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for ball
+    line2: B, b, ball
+  emoji_match: exact
+- id: b_baby
+  letter: B
+  word: baby
+  phonics: short
+  category: person
+  model_source: emoji_toy
+  model_ref: 1f476
+  object_model: objects/b_baby/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - baby
+  - baby close up
+  - baby slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for baby
+    line2: B, b, baby
+  emoji_match: exact
+- id: b_banana
+  letter: B
+  word: banana
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f34c
+  object_model: objects/b_banana/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - banana
+  - banana close up
+  - banana slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for banana
+    line2: B, b, banana
+  emoji_match: exact
+- id: b_bear
+  letter: B
+  word: bear
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f43b
+  object_model: objects/b_bear/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - bear
+  - bear close up
+  - bear slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for bear
+    line2: B, b, bear
+  emoji_match: exact
+- id: b_bus
+  letter: B
+  word: bus
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f68c
+  object_model: objects/b_bus/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - bus
+  - bus close up
+  - bus slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for bus
+    line2: B, b, bus
+  emoji_match: exact
+- id: b_butterfly
+  letter: B
+  word: butterfly
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f98b
+  object_model: objects/b_butterfly/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - butterfly
+  - butterfly close up
+  - butterfly slow motion
+  stock_clips:
+  - path: assets/stock/b_butterfly/pexels_34197730_cut.mp4
+    src: pexels
+    id: '34197730'
+    start: 0.6
+    score: 10.818
+    approved: true
+    author: Tường Chopper
+    page_url: https://www.pexels.com/video/vibrant-butterfly-on-yellow-flower-in-bloom-34197730/
+    duration: 15.1
+    review: auto
+  - path: assets/stock/b_butterfly/pixabay_12060_cut.mp4
+    src: pixabay
+    id: '12060'
+    start: 1.8
+    score: 4.798
+    approved: true
+    author: Nawalescape
+    page_url: https://pixabay.com/videos/id-12060/
+    duration: 15.6
+    review: auto
+  tts_text:
+    line1: B is for butterfly
+    line2: B, b, butterfly
+  emoji_match: exact
+- id: b_balloon
+  letter: B
+  word: balloon
+  phonics: short
+  category: object
+  model_source: lathe_kit
+  model_ref: balloon
+  object_model: objects/b_balloon/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - balloon
+  - balloon close up
+  - balloon slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for balloon
+    line2: B, b, balloon
+  emoji_match: exact
+- id: b_bee
+  letter: B
+  word: bee
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f41d
+  object_model: objects/b_bee/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - bee
+  - bee close up
+  - bee slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for bee
+    line2: B, b, bee
+  emoji_match: exact
+- id: b_boat
+  letter: B
+  word: boat
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 26f5
+  object_model: objects/b_boat/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - boat
+  - boat close up
+  - boat slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for boat
+    line2: B, b, boat
+  emoji_match: exact
+- id: b_bird
+  letter: B
+  word: bird
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f426
+  object_model: objects/b_bird/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - bird
+  - bird close up
+  - bird slow motion
+  stock_clips: []
+  tts_text:
+    line1: B is for bird
+    line2: B, b, bird
+  emoji_match: exact
+- id: c_cat
+  letter: C
+  word: cat
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f408
+  object_model: objects/c_cat/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - cat
+  - cat close up
+  - cat slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for cat
+    line2: C, c, cat
+  emoji_match: exact
+- id: c_car
+  letter: C
+  word: car
+  phonics: hard
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f697
+  object_model: objects/c_car/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - car
+  - car close up
+  - car slow motion
+  stock_clips:
+  - path: assets/stock/c_car/pexels_36223712_cut.mp4
+    src: pexels
+    id: '36223712'
+    start: 2.8
+    score: 33.013
+    approved: true
+    author: Harvey Tan Villarino
+    page_url: https://www.pexels.com/video/scenic-car-drive-on-winding-road-36223712/
+    duration: 11.8
+    review: auto
+  - path: assets/stock/c_car/pixabay_35266_cut.mp4
+    src: pixabay
+    id: '35266'
+    start: 4.6
+    score: 24.364
+    approved: false
+    author: VReel
+    page_url: https://pixabay.com/videos/id-35266/
+    duration: 7.2
+    review: human
+  tts_text:
+    line1: C is for car
+    line2: C, c, car
+  emoji_match: exact
+- id: c_cake
+  letter: C
+  word: cake
+  phonics: hard
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f382
+  object_model: objects/c_cake/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - cake
+  - cake close up
+  - cake slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for cake
+    line2: C, c, cake
+  emoji_match: exact
+- id: c_cow
+  letter: C
+  word: cow
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f404
+  object_model: objects/c_cow/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - cow
+  - cow close up
+  - cow slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for cow
+    line2: C, c, cow
+  emoji_match: exact
+- id: c_carrot
+  letter: C
+  word: carrot
+  phonics: hard
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f955
+  object_model: objects/c_carrot/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - carrot
+  - carrot close up
+  - carrot slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for carrot
+    line2: C, c, carrot
+  emoji_match: exact
+- id: c_camel
+  letter: C
+  word: camel
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f42b
+  object_model: objects/c_camel/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - camel
+  - camel close up
+  - camel slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for camel
+    line2: C, c, camel
+  emoji_match: exact
+- id: c_candy
+  letter: C
+  word: candy
+  phonics: hard
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f36c
+  object_model: objects/c_candy/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - candy
+  - candy close up
+  - candy slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for candy
+    line2: C, c, candy
+  emoji_match: exact
+- id: c_cup
+  letter: C
+  word: cup
+  phonics: hard
+  category: object
+  model_source: lathe_kit
+  model_ref: cup
+  object_model: objects/c_cup/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - cup
+  - cup close up
+  - cup slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for cup
+    line2: C, c, cup
+  emoji_match: exact
+- id: c_crab
+  letter: C
+  word: crab
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f980
+  object_model: objects/c_crab/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - crab
+  - crab close up
+  - crab slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for crab
+    line2: C, c, crab
+  emoji_match: exact
+- id: c_cupcake
+  letter: C
+  word: cupcake
+  phonics: hard
+  category: food
+  model_source: lathe_kit
+  model_ref: cupcake
+  object_model: objects/c_cupcake/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - cupcake
+  - cupcake close up
+  - cupcake slow motion
+  stock_clips: []
+  tts_text:
+    line1: C is for cupcake
+    line2: C, c, cupcake
+  emoji_match: exact
+- id: d_dog
+  letter: D
+  word: dog
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f415
+  object_model: objects/d_dog/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - dog
+  - dog close up
+  - dog slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for dog
+    line2: D, d, dog
+  emoji_match: exact
+- id: d_duck
+  letter: D
+  word: duck
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f986
+  object_model: objects/d_duck/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - duck
+  - duck close up
+  - duck slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for duck
+    line2: D, d, duck
+  emoji_match: exact
+- id: d_drum
+  letter: D
+  word: drum
+  phonics: short
+  category: instrument
+  model_source: lathe_kit
+  model_ref: drum
+  object_model: objects/d_drum/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: wiggle
+  stock_queries:
+  - drum
+  - drum close up
+  - drum slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for drum
+    line2: D, d, drum
+  emoji_match: exact
+- id: d_dinosaur
+  letter: D
+  word: dinosaur
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f995
+  object_model: objects/d_dinosaur/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - dinosaur
+  - dinosaur close up
+  - dinosaur slow motion
+  stock_clips:
+  - path: assets/stock/d_dinosaur/pexels_8014512_cut.mp4
+    src: pexels
+    id: '8014512'
+    start: 3.8
+    score: 14.541
+    approved: true
+    author: Cup of  Couple
+    page_url: https://www.pexels.com/video/person-playing-dinosaur-toys-8014512/
+    duration: 9.6
+    review: auto
+  - path: assets/stock/d_dinosaur/pixabay_94459_cut.mp4
+    src: pixabay
+    id: '94459'
+    start: 0.2
+    score: 33.395
+    approved: false
+    author: RoyBuri
+    page_url: https://pixabay.com/videos/id-94459/
+    duration: 24.5
+    review: human
+  tts_text:
+    line1: D is for dinosaur
+    line2: D, d, dinosaur
+  emoji_match: exact
+- id: d_dolphin
+  letter: D
+  word: dolphin
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f42c
+  object_model: objects/d_dolphin/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - dolphin
+  - dolphin close up
+  - dolphin slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for dolphin
+    line2: D, d, dolphin
+  emoji_match: exact
+- id: d_donut
+  letter: D
+  word: donut
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: donut
+  object_model: objects/d_donut/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - donut
+  - donut close up
+  - donut slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for donut
+    line2: D, d, donut
+  emoji_match: exact
+- id: d_doll
+  letter: D
+  word: doll
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fa86
+  object_model: objects/d_doll/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - doll
+  - doll close up
+  - doll slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for doll
+    line2: D, d, doll
+  emoji_match: approx
+- id: d_deer
+  letter: D
+  word: deer
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f98c
+  object_model: objects/d_deer/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - deer
+  - deer close up
+  - deer slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for deer
+    line2: D, d, deer
+  emoji_match: exact
+- id: d_diamond
+  letter: D
+  word: diamond
+  phonics: short
+  category: object
+  model_source: primitive
+  model_ref: diamond
+  object_model: objects/d_diamond/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sparkle
+  stock_queries:
+  - diamond
+  - diamond close up
+  - diamond slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for diamond
+    line2: D, d, diamond
+  emoji_match: exact
+- id: d_dragon
+  letter: D
+  word: dragon
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f409
+  object_model: objects/d_dragon/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - dragon
+  - dragon close up
+  - dragon slow motion
+  stock_clips: []
+  tts_text:
+    line1: D is for dragon
+    line2: D, d, dragon
+  emoji_match: exact
+- id: e_elephant
+  letter: E
+  word: elephant
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f418
+  object_model: objects/e_elephant/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - elephant
+  - elephant close up
+  - elephant slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for elephant
+    line2: E, e, elephant
+  emoji_match: exact
+- id: e_egg
+  letter: E
+  word: egg
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: egg
+  object_model: objects/e_egg/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - egg
+  - egg close up
+  - egg slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for egg
+    line2: E, e, egg
+  emoji_match: exact
+- id: e_eagle
+  letter: E
+  word: eagle
+  phonics: long
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f985
+  object_model: objects/e_eagle/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - eagle
+  - eagle close up
+  - eagle slow motion
+  stock_clips:
+  - path: assets/stock/e_eagle/pexels_26673863_cut.mp4
+    src: pexels
+    id: '26673863'
+    start: 3.2
+    score: 5.599
+    approved: true
+    author: Manoo Media
+    page_url: https://www.pexels.com/video/two-eagles-are-perched-on-top-of-a-telephone-pole-26673863/
+    duration: 7.3
+    review: auto
+  - path: assets/stock/e_eagle/pixabay_165185_cut.mp4
+    src: pixabay
+    id: '165185'
+    start: 4.6
+    score: 11.603
+    approved: true
+    author: Kaffeesüchtig
+    page_url: https://pixabay.com/videos/id-165185/
+    duration: 11.2
+    review: auto
+  tts_text:
+    line1: E is for eagle
+    line2: E, e, eagle
+  emoji_match: exact
+- id: e_envelope
+  letter: E
+  word: envelope
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: '2709'
+  object_model: objects/e_envelope/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - envelope
+  - envelope close up
+  - envelope slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for envelope
+    line2: E, e, envelope
+  emoji_match: exact
+- id: e_engine
+  letter: E
+  word: engine
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f682
+  object_model: objects/e_engine/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - engine
+  - engine close up
+  - engine slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for engine
+    line2: E, e, engine
+  emoji_match: approx
+- id: e_earth
+  letter: E
+  word: earth
+  phonics: other
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f30d
+  object_model: objects/e_earth/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - earth
+  - earth close up
+  - earth slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for earth
+    line2: E, e, earth
+  emoji_match: exact
+- id: e_ear
+  letter: E
+  word: ear
+  phonics: long
+  category: person
+  model_source: emoji_toy
+  model_ref: 1f442
+  object_model: objects/e_ear/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - ear
+  - ear close up
+  - ear slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for ear
+    line2: E, e, ear
+  emoji_match: exact
+- id: e_eel
+  letter: E
+  word: eel
+  phonics: long
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/e_eel/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - eel
+  - eel close up
+  - eel slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for eel
+    line2: E, e, eel
+  emoji_match: none
+- id: e_eggplant
+  letter: E
+  word: eggplant
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f346
+  object_model: objects/e_eggplant/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - eggplant
+  - eggplant close up
+  - eggplant slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for eggplant
+    line2: E, e, eggplant
+  emoji_match: exact
+- id: e_emu
+  letter: E
+  word: emu
+  phonics: long
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/e_emu/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - emu
+  - emu close up
+  - emu slow motion
+  stock_clips: []
+  tts_text:
+    line1: E is for emu
+    line2: E, e, emu
+  emoji_match: none
+- id: f_fish
+  letter: F
+  word: fish
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f41f
+  object_model: objects/f_fish/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - fish
+  - fish close up
+  - fish slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for fish
+    line2: F, f, fish
+  emoji_match: exact
+- id: f_frog
+  letter: F
+  word: frog
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f438
+  object_model: objects/f_frog/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - frog
+  - frog close up
+  - frog slow motion
+  stock_clips:
+  - path: assets/stock/f_frog/pexels_30038996_cut.mp4
+    src: pexels
+    id: '30038996'
+    start: 10.2
+    score: 3.588
+    approved: true
+    author: Chris F
+    page_url: https://www.pexels.com/video/green-tree-frog-on-leaf-close-up-30038996/
+    duration: 13.3
+    review: auto
+  - path: assets/stock/f_frog/pixabay_113403_cut.mp4
+    src: pixabay
+    id: '113403'
+    start: 3.6
+    score: 8.173
+    approved: true
+    author: Meditation_hypnosis
+    page_url: https://pixabay.com/videos/id-113403/
+    duration: 14.7
+    review: auto
+  tts_text:
+    line1: F is for frog
+    line2: F, f, frog
+  emoji_match: exact
+- id: f_flower
+  letter: F
+  word: flower
+  phonics: short
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f33c
+  object_model: objects/f_flower/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - flower
+  - flower close up
+  - flower slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for flower
+    line2: F, f, flower
+  emoji_match: exact
+- id: f_fox
+  letter: F
+  word: fox
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f98a
+  object_model: objects/f_fox/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - fox
+  - fox close up
+  - fox slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for fox
+    line2: F, f, fox
+  emoji_match: exact
+- id: f_fire_truck
+  letter: F
+  word: fire truck
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f692
+  object_model: objects/f_fire_truck/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - fire truck
+  - fire truck close up
+  - fire truck slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for fire truck
+    line2: F, f, fire truck
+  emoji_match: exact
+- id: f_flamingo
+  letter: F
+  word: flamingo
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f9a9
+  object_model: objects/f_flamingo/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - flamingo
+  - flamingo close up
+  - flamingo slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for flamingo
+    line2: F, f, flamingo
+  emoji_match: exact
+- id: f_fan
+  letter: F
+  word: fan
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1faad
+  object_model: objects/f_fan/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - fan
+  - fan close up
+  - fan slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for fan
+    line2: F, f, fan
+  emoji_match: approx
+- id: f_feather
+  letter: F
+  word: feather
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fab6
+  object_model: objects/f_feather/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - feather
+  - feather close up
+  - feather slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for feather
+    line2: F, f, feather
+  emoji_match: exact
+- id: f_fork
+  letter: F
+  word: fork
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f374
+  object_model: objects/f_fork/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - fork
+  - fork close up
+  - fork slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for fork
+    line2: F, f, fork
+  emoji_match: approx
+- id: f_football
+  letter: F
+  word: football
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f3c8
+  object_model: objects/f_football/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - football
+  - football close up
+  - football slow motion
+  stock_clips: []
+  tts_text:
+    line1: F is for football
+    line2: F, f, football
+  emoji_match: exact
+- id: g_giraffe
+  letter: G
+  word: giraffe
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f992
+  object_model: objects/g_giraffe/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - giraffe
+  - giraffe close up
+  - giraffe slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for giraffe
+    line2: G, g, giraffe
+  emoji_match: exact
+- id: g_grapes
+  letter: G
+  word: grapes
+  phonics: hard
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f347
+  object_model: objects/g_grapes/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - grapes
+  - grapes close up
+  - grapes slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for grapes
+    line2: G, g, grapes
+  emoji_match: exact
+- id: g_goat
+  letter: G
+  word: goat
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f410
+  object_model: objects/g_goat/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - goat
+  - goat close up
+  - goat slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for goat
+    line2: G, g, goat
+  emoji_match: exact
+- id: g_guitar
+  letter: G
+  word: guitar
+  phonics: hard
+  category: instrument
+  model_source: emoji_toy
+  model_ref: 1f3b8
+  object_model: objects/g_guitar/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: wiggle
+  stock_queries:
+  - guitar
+  - guitar close up
+  - guitar slow motion
+  stock_clips:
+  - path: assets/stock/g_guitar/pexels_3064251_cut.mp4
+    src: pexels
+    id: '3064251'
+    start: 8.0
+    score: 54.387
+    approved: true
+    author: Barış  Şeref
+    page_url: https://www.pexels.com/video/a-person-strumming-the-guitar-string-with-his-fingers-3064251/
+    duration: 13.0
+    review: auto
+  - path: assets/stock/g_guitar/pixabay_3511_cut.mp4
+    src: pixabay
+    id: '3511'
+    start: 14.2
+    score: 54.823
+    approved: true
+    author: Surprise
+    page_url: https://pixabay.com/videos/id-3511/
+    duration: 24.1
+    review: auto
+  tts_text:
+    line1: G is for guitar
+    line2: G, g, guitar
+  emoji_match: exact
+- id: g_gift
+  letter: G
+  word: gift
+  phonics: hard
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f381
+  object_model: objects/g_gift/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sparkle
+  stock_queries:
+  - gift
+  - gift close up
+  - gift slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for gift
+    line2: G, g, gift
+  emoji_match: exact
+- id: g_gorilla
+  letter: G
+  word: gorilla
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f98d
+  object_model: objects/g_gorilla/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - gorilla
+  - gorilla close up
+  - gorilla slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for gorilla
+    line2: G, g, gorilla
+  emoji_match: exact
+- id: g_glasses
+  letter: G
+  word: glasses
+  phonics: hard
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f453
+  object_model: objects/g_glasses/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - glasses
+  - glasses close up
+  - glasses slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for glasses
+    line2: G, g, glasses
+  emoji_match: exact
+- id: g_goose
+  letter: G
+  word: goose
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1fabf
+  object_model: objects/g_goose/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - goose
+  - goose close up
+  - goose slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for goose
+    line2: G, g, goose
+  emoji_match: exact
+- id: g_globe
+  letter: G
+  word: globe
+  phonics: hard
+  category: object
+  model_source: lathe_kit
+  model_ref: globe
+  object_model: objects/g_globe/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - globe
+  - globe close up
+  - globe slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for globe
+    line2: G, g, globe
+  emoji_match: exact
+- id: g_grasshopper
+  letter: G
+  word: grasshopper
+  phonics: hard
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f997
+  object_model: objects/g_grasshopper/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - grasshopper
+  - grasshopper close up
+  - grasshopper slow motion
+  stock_clips: []
+  tts_text:
+    line1: G is for grasshopper
+    line2: G, g, grasshopper
+  emoji_match: approx
+- id: h_horse
+  letter: H
+  word: horse
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f40e
+  object_model: objects/h_horse/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - horse
+  - horse close up
+  - horse slow motion
+  stock_clips:
+  - path: assets/stock/h_horse/pexels_27608004_cut.mp4
+    src: pexels
+    id: '27608004'
+    start: 0.2
+    score: 7.455
+    approved: false
+    author: AP Vibes
+    page_url: https://www.pexels.com/video/two-horses-grazing-in-a-field-with-a-fence-27608004/
+    duration: 26.1
+    review: human
+  - path: assets/stock/h_horse/pixabay_2980_cut.mp4
+    src: pixabay
+    id: '2980'
+    start: 6.4
+    score: 18.174
+    approved: true
+    author: jLasWilson
+    page_url: https://pixabay.com/videos/id-2980/
+    duration: 17.9
+    review: auto
+  tts_text:
+    line1: H is for horse
+    line2: H, h, horse
+  emoji_match: exact
+- id: h_hat
+  letter: H
+  word: hat
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f3a9
+  object_model: objects/h_hat/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - hat
+  - hat close up
+  - hat slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for hat
+    line2: H, h, hat
+  emoji_match: exact
+- id: h_house
+  letter: H
+  word: house
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f3e0
+  object_model: objects/h_house/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - house
+  - house close up
+  - house slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for house
+    line2: H, h, house
+  emoji_match: exact
+- id: h_helicopter
+  letter: H
+  word: helicopter
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f681
+  object_model: objects/h_helicopter/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - helicopter
+  - helicopter close up
+  - helicopter slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for helicopter
+    line2: H, h, helicopter
+  emoji_match: exact
+- id: h_hen
+  letter: H
+  word: hen
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f414
+  object_model: objects/h_hen/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - hen
+  - hen close up
+  - hen slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for hen
+    line2: H, h, hen
+  emoji_match: exact
+- id: h_hippo
+  letter: H
+  word: hippo
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f99b
+  object_model: objects/h_hippo/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - hippo
+  - hippo close up
+  - hippo slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for hippo
+    line2: H, h, hippo
+  emoji_match: exact
+- id: h_honey
+  letter: H
+  word: honey
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f36f
+  object_model: objects/h_honey/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - honey
+  - honey close up
+  - honey slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for honey
+    line2: H, h, honey
+  emoji_match: exact
+- id: h_hammer
+  letter: H
+  word: hammer
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f528
+  object_model: objects/h_hammer/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - hammer
+  - hammer close up
+  - hammer slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for hammer
+    line2: H, h, hammer
+  emoji_match: exact
+- id: h_heart
+  letter: H
+  word: heart
+  phonics: short
+  category: object
+  model_source: primitive
+  model_ref: heart
+  object_model: objects/h_heart/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - heart
+  - heart close up
+  - heart slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for heart
+    line2: H, h, heart
+  emoji_match: exact
+- id: h_hedgehog
+  letter: H
+  word: hedgehog
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f994
+  object_model: objects/h_hedgehog/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - hedgehog
+  - hedgehog close up
+  - hedgehog slow motion
+  stock_clips: []
+  tts_text:
+    line1: H is for hedgehog
+    line2: H, h, hedgehog
+  emoji_match: exact
+- id: i_igloo
+  letter: I
+  word: igloo
+  phonics: short
+  category: object
+  model_source: lathe_kit
+  model_ref: igloo
+  object_model: objects/i_igloo/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - igloo
+  - igloo close up
+  - igloo slow motion
+  stock_clips:
+  - path: assets/stock/i_igloo/pixabay_1409_cut.mp4
+    src: pixabay
+    id: '1409'
+    start: 8.4
+    score: 22.797
+    approved: false
+    author: Vimeo-Free-Videos
+    page_url: https://pixabay.com/videos/id-1409/
+    duration: 18.8
+    review: auto
+  - path: assets/stock/i_igloo/pexels_19929521_cut.mp4
+    src: pexels
+    id: '19929521'
+    start: 1.2
+    score: 13.75
+    approved: false
+    author: Philippe WEICKMANN
+    page_url: https://www.pexels.com/video/aerial-view-of-a-snowy-village-19929521/
+    duration: 31.2
+    review: human
+  tts_text:
+    line1: I is for igloo
+    line2: I, i, igloo
+  emoji_match: none
+- id: i_insect
+  letter: I
+  word: insect
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f41b
+  object_model: objects/i_insect/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - insect
+  - insect close up
+  - insect slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for insect
+    line2: I, i, insect
+  emoji_match: approx
+- id: i_iguana
+  letter: I
+  word: iguana
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f98e
+  object_model: objects/i_iguana/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - iguana
+  - iguana close up
+  - iguana slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for iguana
+    line2: I, i, iguana
+  emoji_match: approx
+- id: i_ink
+  letter: I
+  word: ink
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f58b
+  object_model: objects/i_ink/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - ink
+  - ink close up
+  - ink slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for ink
+    line2: I, i, ink
+  emoji_match: approx
+- id: i_inchworm
+  letter: I
+  word: inchworm
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f41b
+  object_model: objects/i_inchworm/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - inchworm
+  - inchworm close up
+  - inchworm slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for inchworm
+    line2: I, i, inchworm
+  emoji_match: approx
+- id: i_ice_cream
+  letter: I
+  word: ice cream
+  phonics: long
+  category: food
+  model_source: lathe_kit
+  model_ref: ice_cream
+  object_model: objects/i_ice_cream/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - ice cream
+  - ice cream close up
+  - ice cream slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for ice cream
+    line2: I, i, ice cream
+  emoji_match: exact
+- id: i_island
+  letter: I
+  word: island
+  phonics: long
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f3dd
+  object_model: objects/i_island/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - island
+  - island close up
+  - island slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for island
+    line2: I, i, island
+  emoji_match: exact
+- id: i_ice_cube
+  letter: I
+  word: ice cube
+  phonics: long
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f9ca
+  object_model: objects/i_ice_cube/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - ice cube
+  - ice cube close up
+  - ice cube slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for ice cube
+    line2: I, i, ice cube
+  emoji_match: exact
+- id: i_iron
+  letter: I
+  word: iron
+  phonics: long
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/i_iron/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - iron
+  - iron close up
+  - iron slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for iron
+    line2: I, i, iron
+  emoji_match: none
+- id: i_ibex
+  letter: I
+  word: ibex
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/i_ibex/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - ibex
+  - ibex close up
+  - ibex slow motion
+  stock_clips: []
+  tts_text:
+    line1: I is for ibex
+    line2: I, i, ibex
+  emoji_match: none
+- id: j_jellyfish
+  letter: J
+  word: jellyfish
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1fabc
+  object_model: objects/j_jellyfish/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - jellyfish
+  - jellyfish close up
+  - jellyfish slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for jellyfish
+    line2: J, j, jellyfish
+  emoji_match: exact
+- id: j_juice
+  letter: J
+  word: juice
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f9c3
+  object_model: objects/j_juice/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - juice
+  - juice close up
+  - juice slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for juice
+    line2: J, j, juice
+  emoji_match: exact
+- id: j_jeep
+  letter: J
+  word: jeep
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f699
+  object_model: objects/j_jeep/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - jeep
+  - jeep close up
+  - jeep slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for jeep
+    line2: J, j, jeep
+  emoji_match: approx
+- id: j_jacket
+  letter: J
+  word: jacket
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f9e5
+  object_model: objects/j_jacket/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - jacket
+  - jacket close up
+  - jacket slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for jacket
+    line2: J, j, jacket
+  emoji_match: exact
+- id: j_jam
+  letter: J
+  word: jam
+  phonics: short
+  category: food
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/j_jam/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - jam
+  - jam close up
+  - jam slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for jam
+    line2: J, j, jam
+  emoji_match: none
+- id: j_jar
+  letter: J
+  word: jar
+  phonics: short
+  category: object
+  model_source: lathe_kit
+  model_ref: jar
+  object_model: objects/j_jar/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - jar
+  - jar close up
+  - jar slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for jar
+    line2: J, j, jar
+  emoji_match: exact
+- id: j_jet
+  letter: J
+  word: jet
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f6e9
+  object_model: objects/j_jet/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - jet
+  - jet close up
+  - jet slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for jet
+    line2: J, j, jet
+  emoji_match: exact
+- id: j_jaguar
+  letter: J
+  word: jaguar
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f406
+  object_model: objects/j_jaguar/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - jaguar
+  - jaguar close up
+  - jaguar slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for jaguar
+    line2: J, j, jaguar
+  emoji_match: approx
+- id: j_jelly
+  letter: J
+  word: jelly
+  phonics: short
+  category: food
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/j_jelly/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - jelly
+  - jelly close up
+  - jelly slow motion
+  stock_clips:
+  - path: assets/stock/j_jelly/pexels_4631932_cut.mp4
+    src: pexels
+    id: '4631932'
+    start: 19.6
+    score: 3.615
+    approved: true
+    author: cottonbro studio
+    page_url: https://www.pexels.com/video/a-person-s-hand-is-reaching-for-a-jelly-on-a-plate-4631932/
+    duration: 22.5
+    review: auto
+  - path: assets/stock/j_jelly/pixabay_16185_cut.mp4
+    src: pixabay
+    id: '16185'
+    start: 3.4
+    score: 4.692
+    approved: false
+    author: good6309
+    page_url: https://pixabay.com/videos/id-16185/
+    duration: 17.0
+    review: human
+  tts_text:
+    line1: J is for jelly
+    line2: J, j, jelly
+  emoji_match: none
+- id: j_jigsaw_puzzle
+  letter: J
+  word: jigsaw puzzle
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f9e9
+  object_model: objects/j_jigsaw_puzzle/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - jigsaw puzzle
+  - jigsaw puzzle close up
+  - jigsaw puzzle slow motion
+  stock_clips: []
+  tts_text:
+    line1: J is for jigsaw puzzle
+    line2: J, j, jigsaw puzzle
+  emoji_match: exact
+- id: k_kite
+  letter: K
+  word: kite
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fa81
+  object_model: objects/k_kite/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - kite
+  - kite close up
+  - kite slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for kite
+    line2: K, k, kite
+  emoji_match: exact
+- id: k_kangaroo
+  letter: K
+  word: kangaroo
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f998
+  object_model: objects/k_kangaroo/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - kangaroo
+  - kangaroo close up
+  - kangaroo slow motion
+  stock_clips:
+  - path: assets/stock/k_kangaroo/pexels_30105797_cut.mp4
+    src: pexels
+    id: '30105797'
+    start: 26.4
+    score: 27.346
+    approved: true
+    author: Joolsmagools  ®️
+    page_url: https://www.pexels.com/video/eastern-grey-kangaroo-bonding-in-australia-30105797/
+    duration: 74.1
+    review: auto
+  - path: assets/stock/k_kangaroo/pixabay_181314_cut.mp4
+    src: pixabay
+    id: '181314'
+    start: 0.2
+    score: 10.799
+    approved: true
+    author: TonyDias7
+    page_url: https://pixabay.com/videos/id-181314/
+    duration: 49.4
+    review: auto
+  tts_text:
+    line1: K is for kangaroo
+    line2: K, k, kangaroo
+  emoji_match: exact
+- id: k_key
+  letter: K
+  word: key
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f511
+  object_model: objects/k_key/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - key
+  - key close up
+  - key slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for key
+    line2: K, k, key
+  emoji_match: exact
+- id: k_koala
+  letter: K
+  word: koala
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f428
+  object_model: objects/k_koala/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - koala
+  - koala close up
+  - koala slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for koala
+    line2: K, k, koala
+  emoji_match: exact
+- id: k_king
+  letter: K
+  word: king
+  phonics: short
+  category: person
+  model_source: emoji_toy
+  model_ref: 1f934
+  object_model: objects/k_king/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - king
+  - king close up
+  - king slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for king
+    line2: K, k, king
+  emoji_match: exact
+- id: k_kitten
+  letter: K
+  word: kitten
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f431
+  object_model: objects/k_kitten/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - kitten
+  - kitten close up
+  - kitten slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for kitten
+    line2: K, k, kitten
+  emoji_match: exact
+- id: k_kiwi
+  letter: K
+  word: kiwi
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f95d
+  object_model: objects/k_kiwi/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - kiwi
+  - kiwi close up
+  - kiwi slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for kiwi
+    line2: K, k, kiwi
+  emoji_match: exact
+- id: k_kettle
+  letter: K
+  word: kettle
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fad6
+  object_model: objects/k_kettle/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - kettle
+  - kettle close up
+  - kettle slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for kettle
+    line2: K, k, kettle
+  emoji_match: approx
+- id: k_keyboard
+  letter: K
+  word: keyboard
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: '2328'
+  object_model: objects/k_keyboard/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - keyboard
+  - keyboard close up
+  - keyboard slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for keyboard
+    line2: K, k, keyboard
+  emoji_match: exact
+- id: k_koi_fish
+  letter: K
+  word: koi fish
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f420
+  object_model: objects/k_koi_fish/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - koi fish
+  - koi fish close up
+  - koi fish slow motion
+  stock_clips: []
+  tts_text:
+    line1: K is for koi fish
+    line2: K, k, koi fish
+  emoji_match: approx
+- id: l_lion
+  letter: L
+  word: lion
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f981
+  object_model: objects/l_lion/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - lion
+  - lion close up
+  - lion slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for lion
+    line2: L, l, lion
+  emoji_match: exact
+- id: l_lemon
+  letter: L
+  word: lemon
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: fruit_oval
+  object_model: objects/l_lemon/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - lemon
+  - lemon close up
+  - lemon slow motion
+  stock_clips:
+  - path: assets/stock/l_lemon/pexels_34775084_cut.mp4
+    src: pexels
+    id: '34775084'
+    start: 1.0
+    score: 36.285
+    approved: true
+    author: TYPHOON BRO
+    page_url: https://www.pexels.com/video/fresh-lemons-piled-high-at-market-34775084/
+    duration: 9.2
+    review: auto
+  - path: assets/stock/l_lemon/pixabay_61671_cut.mp4
+    src: pixabay
+    id: '61671'
+    start: 19.0
+    score: 7.365
+    approved: false
+    author: Engin_Akyurt
+    page_url: https://pixabay.com/videos/id-61671/
+    duration: 22.8
+    review: human
+  tts_text:
+    line1: L is for lemon
+    line2: L, l, lemon
+  emoji_match: exact
+- id: l_leaf
+  letter: L
+  word: leaf
+  phonics: short
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f343
+  object_model: objects/l_leaf/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - leaf
+  - leaf close up
+  - leaf slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for leaf
+    line2: L, l, leaf
+  emoji_match: exact
+- id: l_ladybug
+  letter: L
+  word: ladybug
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f41e
+  object_model: objects/l_ladybug/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - ladybug
+  - ladybug close up
+  - ladybug slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for ladybug
+    line2: L, l, ladybug
+  emoji_match: exact
+- id: l_lamp
+  letter: L
+  word: lamp
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f4a1
+  object_model: objects/l_lamp/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - lamp
+  - lamp close up
+  - lamp slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for lamp
+    line2: L, l, lamp
+  emoji_match: approx
+- id: l_lollipop
+  letter: L
+  word: lollipop
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: lollipop
+  object_model: objects/l_lollipop/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - lollipop
+  - lollipop close up
+  - lollipop slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for lollipop
+    line2: L, l, lollipop
+  emoji_match: exact
+- id: l_ladder
+  letter: L
+  word: ladder
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fa9c
+  object_model: objects/l_ladder/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - ladder
+  - ladder close up
+  - ladder slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for ladder
+    line2: L, l, ladder
+  emoji_match: exact
+- id: l_lizard
+  letter: L
+  word: lizard
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f98e
+  object_model: objects/l_lizard/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - lizard
+  - lizard close up
+  - lizard slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for lizard
+    line2: L, l, lizard
+  emoji_match: exact
+- id: l_lobster
+  letter: L
+  word: lobster
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f99e
+  object_model: objects/l_lobster/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - lobster
+  - lobster close up
+  - lobster slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for lobster
+    line2: L, l, lobster
+  emoji_match: exact
+- id: l_laptop
+  letter: L
+  word: laptop
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f4bb
+  object_model: objects/l_laptop/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - laptop
+  - laptop close up
+  - laptop slow motion
+  stock_clips: []
+  tts_text:
+    line1: L is for laptop
+    line2: L, l, laptop
+  emoji_match: exact
+- id: m_monkey
+  letter: M
+  word: monkey
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f412
+  object_model: objects/m_monkey/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - monkey
+  - monkey close up
+  - monkey slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for monkey
+    line2: M, m, monkey
+  emoji_match: exact
+- id: m_moon
+  letter: M
+  word: moon
+  phonics: short
+  category: nature
+  model_source: primitive
+  model_ref: moon
+  object_model: objects/m_moon/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - moon
+  - moon close up
+  - moon slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for moon
+    line2: M, m, moon
+  emoji_match: exact
+- id: m_mouse
+  letter: M
+  word: mouse
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f401
+  object_model: objects/m_mouse/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - mouse
+  - mouse close up
+  - mouse slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for mouse
+    line2: M, m, mouse
+  emoji_match: exact
+- id: m_mango
+  letter: M
+  word: mango
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f96d
+  object_model: objects/m_mango/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - mango
+  - mango close up
+  - mango slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for mango
+    line2: M, m, mango
+  emoji_match: exact
+- id: m_milk
+  letter: M
+  word: milk
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f95b
+  object_model: objects/m_milk/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - milk
+  - milk close up
+  - milk slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for milk
+    line2: M, m, milk
+  emoji_match: exact
+- id: m_mushroom
+  letter: M
+  word: mushroom
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: mushroom
+  object_model: objects/m_mushroom/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - mushroom
+  - mushroom close up
+  - mushroom slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for mushroom
+    line2: M, m, mushroom
+  emoji_match: exact
+- id: m_map
+  letter: M
+  word: map
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f5fa
+  object_model: objects/m_map/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - map
+  - map close up
+  - map slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for map
+    line2: M, m, map
+  emoji_match: exact
+- id: m_motorcycle
+  letter: M
+  word: motorcycle
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f3cd
+  object_model: objects/m_motorcycle/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - motorcycle
+  - motorcycle close up
+  - motorcycle slow motion
+  stock_clips:
+  - path: assets/stock/m_motorcycle/pexels_39338511_cut.mp4
+    src: pexels
+    id: '39338511'
+    start: 3.2
+    score: 25.877
+    approved: true
+    author: yunus er
+    page_url: https://www.pexels.com/video/scenic-motorcycle-road-trip-at-sunset-39338511/
+    duration: 5.6
+    review: auto
+  - path: assets/stock/m_motorcycle/pixabay_99634_cut.mp4
+    src: pixabay
+    id: '99634'
+    start: 24.2
+    score: 11.003
+    approved: true
+    author: Tolmachev_Alexander
+    page_url: https://pixabay.com/videos/id-99634/
+    duration: 40.2
+    review: auto
+  tts_text:
+    line1: M is for motorcycle
+    line2: M, m, motorcycle
+  emoji_match: exact
+- id: m_muffin
+  letter: M
+  word: muffin
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f9c1
+  object_model: objects/m_muffin/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - muffin
+  - muffin close up
+  - muffin slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for muffin
+    line2: M, m, muffin
+  emoji_match: approx
+- id: m_mittens
+  letter: M
+  word: mittens
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f9e4
+  object_model: objects/m_mittens/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - mittens
+  - mittens close up
+  - mittens slow motion
+  stock_clips: []
+  tts_text:
+    line1: M is for mittens
+    line2: M, m, mittens
+  emoji_match: approx
+- id: n_nest
+  letter: N
+  word: nest
+  phonics: short
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1fab9
+  object_model: objects/n_nest/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - nest
+  - nest close up
+  - nest slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for nest
+    line2: N, n, nest
+  emoji_match: exact
+- id: n_nut
+  letter: N
+  word: nut
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f95c
+  object_model: objects/n_nut/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - nut
+  - nut close up
+  - nut slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for nut
+    line2: N, n, nut
+  emoji_match: exact
+- id: n_nose
+  letter: N
+  word: nose
+  phonics: short
+  category: person
+  model_source: emoji_toy
+  model_ref: 1f443
+  object_model: objects/n_nose/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - nose
+  - nose close up
+  - nose slow motion
+  stock_clips:
+  - path: assets/stock/n_nose/pixabay_6281_cut.mp4
+    src: pixabay
+    id: '6281'
+    start: 21.6
+    score: 10.395
+    approved: true
+    author: kirahoffmann
+    page_url: https://pixabay.com/videos/id-6281/
+    duration: 25.8
+    review: auto
+  - path: assets/stock/n_nose/pixabay_179597_cut.mp4
+    src: pixabay
+    id: '179597'
+    start: 8.2
+    score: 6.551
+    approved: true
+    author: NickyPe
+    page_url: https://pixabay.com/videos/id-179597/
+    duration: 14.4
+    review: auto
+  tts_text:
+    line1: N is for nose
+    line2: N, n, nose
+  emoji_match: exact
+- id: n_net
+  letter: N
+  word: net
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f945
+  object_model: objects/n_net/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - net
+  - net close up
+  - net slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for net
+    line2: N, n, net
+  emoji_match: exact
+- id: n_noodles
+  letter: N
+  word: noodles
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f35c
+  object_model: objects/n_noodles/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - noodles
+  - noodles close up
+  - noodles slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for noodles
+    line2: N, n, noodles
+  emoji_match: exact
+- id: n_necklace
+  letter: N
+  word: necklace
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f4ff
+  object_model: objects/n_necklace/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - necklace
+  - necklace close up
+  - necklace slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for necklace
+    line2: N, n, necklace
+  emoji_match: approx
+- id: n_nail
+  letter: N
+  word: nail
+  phonics: short
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/n_nail/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - nail
+  - nail close up
+  - nail slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for nail
+    line2: N, n, nail
+  emoji_match: none
+- id: n_narwhal
+  letter: N
+  word: narwhal
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/n_narwhal/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - narwhal
+  - narwhal close up
+  - narwhal slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for narwhal
+    line2: N, n, narwhal
+  emoji_match: none
+- id: n_needle
+  letter: N
+  word: needle
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1faa1
+  object_model: objects/n_needle/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - needle
+  - needle close up
+  - needle slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for needle
+    line2: N, n, needle
+  emoji_match: exact
+- id: n_newt
+  letter: N
+  word: newt
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/n_newt/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - newt
+  - newt close up
+  - newt slow motion
+  stock_clips: []
+  tts_text:
+    line1: N is for newt
+    line2: N, n, newt
+  emoji_match: none
+- id: o_octopus
+  letter: O
+  word: octopus
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f419
+  object_model: objects/o_octopus/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - octopus
+  - octopus close up
+  - octopus slow motion
+  stock_clips:
+  - path: assets/stock/o_octopus/pexels_31496835_cut.mp4
+    src: pexels
+    id: '31496835'
+    start: 1.8
+    score: 26.093
+    approved: false
+    author: JUN HO LEE
+    page_url: https://www.pexels.com/video/octopus-camouflages-in-coral-reef-31496835/
+    duration: 9.8
+    review: human
+  - path: assets/stock/o_octopus/pixabay_119818_cut.mp4
+    src: pixabay
+    id: '119818'
+    start: 0.4
+    score: 36.223
+    approved: false
+    author: tmeier1964
+    page_url: https://pixabay.com/videos/id-119818/
+    duration: 33.0
+    review: human
+  - path: assets/stock/o_octopus/pexels_10431977_cut.mp4
+    src: pexels
+    id: '10431977'
+    start: 1.6
+    score: 13.14
+    approved: false
+    author: RDNE Stock project
+    page_url: https://www.pexels.com/video/close-up-of-a-person-boiling-an-octopus-10431977/
+    duration: 9.8
+    review: human
+  - path: assets/stock/o_octopus/pixabay_1198_cut.mp4
+    src: pixabay
+    id: '1198'
+    start: 53.8
+    score: 35.253
+    approved: true
+    author: Vimeo-Free-Videos
+    page_url: https://pixabay.com/videos/id-1198/
+    duration: 60.0
+    review: human
+  - path: assets/stock/o_octopus/pexels_1312397_cut.mp4
+    src: pexels
+    id: '1312397'
+    start: 8.8
+    score: 24.741
+    approved: true
+    author: Tom Fisk
+    page_url: https://www.pexels.com/video/video-of-an-octopus-underwater-1312397/
+    duration: 23.0
+    review: human
+  - path: assets/stock/o_octopus/pexels_34293687_cut.mp4
+    src: pexels
+    id: '34293687'
+    start: 5.2
+    score: 24.225
+    approved: false
+    author: JUN HO LEE
+    page_url: https://www.pexels.com/video/underwater-video-of-octopus-swimming-in-coral-reef-34293687/
+    duration: 9.1
+    review: human
+  tts_text:
+    line1: O is for octopus
+    line2: O, o, octopus
+  emoji_match: exact
+- id: o_orange
+  letter: O
+  word: orange
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: fruit_round
+  object_model: objects/o_orange/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - orange
+  - orange close up
+  - orange slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for orange
+    line2: O, o, orange
+  emoji_match: exact
+- id: o_owl
+  letter: O
+  word: owl
+  phonics: other
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f989
+  object_model: objects/o_owl/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - owl
+  - owl close up
+  - owl slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for owl
+    line2: O, o, owl
+  emoji_match: exact
+- id: o_ostrich
+  letter: O
+  word: ostrich
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/o_ostrich/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - ostrich
+  - ostrich close up
+  - ostrich slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for ostrich
+    line2: O, o, ostrich
+  emoji_match: none
+- id: o_onion
+  letter: O
+  word: onion
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: onion
+  object_model: objects/o_onion/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - onion
+  - onion close up
+  - onion slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for onion
+    line2: O, o, onion
+  emoji_match: exact
+- id: o_otter
+  letter: O
+  word: otter
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f9a6
+  object_model: objects/o_otter/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - otter
+  - otter close up
+  - otter slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for otter
+    line2: O, o, otter
+  emoji_match: exact
+- id: o_ox
+  letter: O
+  word: ox
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f402
+  object_model: objects/o_ox/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - ox
+  - ox close up
+  - ox slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for ox
+    line2: O, o, ox
+  emoji_match: exact
+- id: o_olive
+  letter: O
+  word: olive
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1fad2
+  object_model: objects/o_olive/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - olive
+  - olive close up
+  - olive slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for olive
+    line2: O, o, olive
+  emoji_match: exact
+- id: o_oven
+  letter: O
+  word: oven
+  phonics: short
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/o_oven/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - oven
+  - oven close up
+  - oven slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for oven
+    line2: O, o, oven
+  emoji_match: none
+- id: o_ocean
+  letter: O
+  word: ocean
+  phonics: long
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f30a
+  object_model: objects/o_ocean/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - ocean
+  - ocean close up
+  - ocean slow motion
+  stock_clips: []
+  tts_text:
+    line1: O is for ocean
+    line2: O, o, ocean
+  emoji_match: exact
+- id: p_penguin
+  letter: P
+  word: penguin
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f427
+  object_model: objects/p_penguin/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - penguin
+  - penguin close up
+  - penguin slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for penguin
+    line2: P, p, penguin
+  emoji_match: exact
+- id: p_pizza
+  letter: P
+  word: pizza
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f355
+  object_model: objects/p_pizza/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - pizza
+  - pizza close up
+  - pizza slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for pizza
+    line2: P, p, pizza
+  emoji_match: exact
+- id: p_pig
+  letter: P
+  word: pig
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f416
+  object_model: objects/p_pig/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - pig
+  - pig close up
+  - pig slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for pig
+    line2: P, p, pig
+  emoji_match: exact
+- id: p_parrot
+  letter: P
+  word: parrot
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f99c
+  object_model: objects/p_parrot/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - parrot
+  - parrot close up
+  - parrot slow motion
+  stock_clips:
+  - path: assets/stock/p_parrot/pexels_39005131_cut.mp4
+    src: pexels
+    id: '39005131'
+    start: 8.4
+    score: 31.679
+    approved: true
+    author: Mytho Digital
+    page_url: https://www.pexels.com/video/colorful-parrot-perched-on-branch-in-lush-forest-39005131/
+    duration: 10.9
+    review: auto
+  - path: assets/stock/p_parrot/pixabay_46026_cut.mp4
+    src: pixabay
+    id: '46026'
+    start: 12.6
+    score: 3.06
+    approved: true
+    author: robert_arangol
+    page_url: https://pixabay.com/videos/id-46026/
+    duration: 15.4
+    review: auto
+  tts_text:
+    line1: P is for parrot
+    line2: P, p, parrot
+  emoji_match: exact
+- id: p_pumpkin
+  letter: P
+  word: pumpkin
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: pumpkin
+  object_model: objects/p_pumpkin/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - pumpkin
+  - pumpkin close up
+  - pumpkin slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for pumpkin
+    line2: P, p, pumpkin
+  emoji_match: approx
+- id: p_pear
+  letter: P
+  word: pear
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: fruit_pear
+  object_model: objects/p_pear/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - pear
+  - pear close up
+  - pear slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for pear
+    line2: P, p, pear
+  emoji_match: exact
+- id: p_panda
+  letter: P
+  word: panda
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f43c
+  object_model: objects/p_panda/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - panda
+  - panda close up
+  - panda slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for panda
+    line2: P, p, panda
+  emoji_match: exact
+- id: p_pencil
+  letter: P
+  word: pencil
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 270f
+  object_model: objects/p_pencil/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - pencil
+  - pencil close up
+  - pencil slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for pencil
+    line2: P, p, pencil
+  emoji_match: exact
+- id: p_pineapple
+  letter: P
+  word: pineapple
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f34d
+  object_model: objects/p_pineapple/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - pineapple
+  - pineapple close up
+  - pineapple slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for pineapple
+    line2: P, p, pineapple
+  emoji_match: exact
+- id: p_piano
+  letter: P
+  word: piano
+  phonics: short
+  category: instrument
+  model_source: emoji_toy
+  model_ref: 1f3b9
+  object_model: objects/p_piano/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: wiggle
+  stock_queries:
+  - piano
+  - piano close up
+  - piano slow motion
+  stock_clips: []
+  tts_text:
+    line1: P is for piano
+    line2: P, p, piano
+  emoji_match: approx
+- id: q_queen
+  letter: Q
+  word: queen
+  phonics: short
+  category: person
+  model_source: emoji_toy
+  model_ref: 1f478
+  object_model: objects/q_queen/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - queen
+  - queen close up
+  - queen slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for queen
+    line2: Q, q, queen
+  emoji_match: approx
+- id: q_quilt
+  letter: Q
+  word: quilt
+  phonics: short
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/q_quilt/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - quilt
+  - quilt close up
+  - quilt slow motion
+  stock_clips:
+  - path: assets/stock/q_quilt/pexels_37329597_cut.mp4
+    src: pexels
+    id: '37329597'
+    start: 3.4
+    score: 11.957
+    approved: false
+    author: Kaji Rimon
+    page_url: https://www.pexels.com/video/artisan-stitching-colorful-quilts-in-workshop-37329597/
+    duration: 18.2
+    review: human
+  - path: assets/stock/q_quilt/pixabay_277356_cut.mp4
+    src: pixabay
+    id: '277356'
+    start: 3.4
+    score: 23.853
+    approved: false
+    author: arunangshubanerjee
+    page_url: https://pixabay.com/videos/id-277356/
+    duration: 14.7
+    review: human
+  - path: assets/stock/q_quilt/pixabay_277267_cut.mp4
+    src: pixabay
+    id: '277267'
+    start: 24.6
+    score: 19.429
+    approved: false
+    author: arunangshubanerjee
+    page_url: https://pixabay.com/videos/id-277267/
+    duration: 28.8
+    review: human
+  - path: assets/stock/q_quilt/pixabay_277264_cut.mp4
+    src: pixabay
+    id: '277264'
+    start: 8.4
+    score: 25.017
+    approved: false
+    author: arunangshubanerjee
+    page_url: https://pixabay.com/videos/id-277264/
+    duration: 12.5
+    review: human
+  - path: assets/stock/q_quilt/pixabay_277263_cut.mp4
+    src: pixabay
+    id: '277263'
+    start: 2.4
+    score: 19.54
+    approved: false
+    author: arunangshubanerjee
+    page_url: https://pixabay.com/videos/id-277263/
+    duration: 5.0
+    review: human
+  - path: assets/stock/q_quilt/pixabay_277265_cut.mp4
+    src: pixabay
+    id: '277265'
+    start: 8.2
+    score: 21.703
+    approved: false
+    author: arunangshubanerjee
+    page_url: https://pixabay.com/videos/id-277265/
+    duration: 18.6
+    review: human
+  tts_text:
+    line1: Q is for quilt
+    line2: Q, q, quilt
+  emoji_match: none
+- id: q_quail
+  letter: Q
+  word: quail
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/q_quail/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - quail
+  - quail close up
+  - quail slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for quail
+    line2: Q, q, quail
+  emoji_match: none
+- id: q_quokka
+  letter: Q
+  word: quokka
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/q_quokka/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - quokka
+  - quokka close up
+  - quokka slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for quokka
+    line2: Q, q, quokka
+  emoji_match: none
+- id: q_question_mark
+  letter: Q
+  word: question mark
+  phonics: short
+  category: object
+  model_source: primitive
+  model_ref: question_mark
+  object_model: objects/q_question_mark/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - question mark
+  - question mark close up
+  - question mark slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for question mark
+    line2: Q, q, question mark
+  emoji_match: exact
+- id: q_quill
+  letter: Q
+  word: quill
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fab6
+  object_model: objects/q_quill/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - quill
+  - quill close up
+  - quill slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for quill
+    line2: Q, q, quill
+  emoji_match: approx
+- id: q_queen_bee
+  letter: Q
+  word: queen bee
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f41d
+  object_model: objects/q_queen_bee/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - queen bee
+  - queen bee close up
+  - queen bee slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for queen bee
+    line2: Q, q, queen bee
+  emoji_match: approx
+- id: q_quarter
+  letter: Q
+  word: quarter
+  phonics: short
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/q_quarter/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - quarter
+  - quarter close up
+  - quarter slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for quarter
+    line2: Q, q, quarter
+  emoji_match: none
+- id: q_quartz
+  letter: Q
+  word: quartz
+  phonics: short
+  category: nature
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/q_quartz/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - quartz
+  - quartz close up
+  - quartz slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for quartz
+    line2: Q, q, quartz
+  emoji_match: none
+- id: q_quince
+  letter: Q
+  word: quince
+  phonics: short
+  category: food
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/q_quince/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - quince
+  - quince close up
+  - quince slow motion
+  stock_clips: []
+  tts_text:
+    line1: Q is for quince
+    line2: Q, q, quince
+  emoji_match: none
+- id: r_rabbit
+  letter: R
+  word: rabbit
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f407
+  object_model: objects/r_rabbit/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - rabbit
+  - rabbit close up
+  - rabbit slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for rabbit
+    line2: R, r, rabbit
+  emoji_match: exact
+- id: r_rainbow
+  letter: R
+  word: rainbow
+  phonics: short
+  category: nature
+  model_source: primitive
+  model_ref: rainbow
+  object_model: objects/r_rainbow/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sparkle
+  stock_queries:
+  - rainbow
+  - rainbow close up
+  - rainbow slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for rainbow
+    line2: R, r, rainbow
+  emoji_match: exact
+- id: r_robot
+  letter: R
+  word: robot
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f916
+  object_model: objects/r_robot/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - robot
+  - robot close up
+  - robot slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for robot
+    line2: R, r, robot
+  emoji_match: exact
+- id: r_rocket
+  letter: R
+  word: rocket
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f680
+  object_model: objects/r_rocket/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - rocket
+  - rocket close up
+  - rocket slow motion
+  stock_clips:
+  - path: assets/stock/r_rocket/pexels_28953923_cut.mp4
+    src: pexels
+    id: '28953923'
+    start: 12.4
+    score: 3.456
+    approved: true
+    author: HumanoideVFX
+    page_url: https://www.pexels.com/video/rocket-launching-into-starry-night-sky-28953923/
+    duration: 14.8
+    review: auto
+  - path: assets/stock/r_rocket/pixabay_8_cut.mp4
+    src: pixabay
+    id: '8'
+    start: 12.4
+    score: 3.031
+    approved: true
+    author: NASA-Imagery
+    page_url: https://pixabay.com/videos/id-8/
+    duration: 15.6
+    review: auto
+  tts_text:
+    line1: R is for rocket
+    line2: R, r, rocket
+  emoji_match: exact
+- id: r_rose
+  letter: R
+  word: rose
+  phonics: short
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f339
+  object_model: objects/r_rose/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - rose
+  - rose close up
+  - rose slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for rose
+    line2: R, r, rose
+  emoji_match: exact
+- id: r_ring
+  letter: R
+  word: ring
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f48d
+  object_model: objects/r_ring/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sparkle
+  stock_queries:
+  - ring
+  - ring close up
+  - ring slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for ring
+    line2: R, r, ring
+  emoji_match: exact
+- id: r_rhino
+  letter: R
+  word: rhino
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f98f
+  object_model: objects/r_rhino/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - rhino
+  - rhino close up
+  - rhino slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for rhino
+    line2: R, r, rhino
+  emoji_match: exact
+- id: r_radish
+  letter: R
+  word: radish
+  phonics: short
+  category: food
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/r_radish/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - radish
+  - radish close up
+  - radish slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for radish
+    line2: R, r, radish
+  emoji_match: none
+- id: r_raccoon
+  letter: R
+  word: raccoon
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f99d
+  object_model: objects/r_raccoon/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - raccoon
+  - raccoon close up
+  - raccoon slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for raccoon
+    line2: R, r, raccoon
+  emoji_match: exact
+- id: r_rooster
+  letter: R
+  word: rooster
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f413
+  object_model: objects/r_rooster/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - rooster
+  - rooster close up
+  - rooster slow motion
+  stock_clips: []
+  tts_text:
+    line1: R is for rooster
+    line2: R, r, rooster
+  emoji_match: exact
+- id: s_sun
+  letter: S
+  word: sun
+  phonics: short
+  category: nature
+  model_source: primitive
+  model_ref: sun
+  object_model: objects/s_sun/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - sun
+  - sun close up
+  - sun slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for sun
+    line2: S, s, sun
+  emoji_match: exact
+- id: s_star
+  letter: S
+  word: star
+  phonics: short
+  category: nature
+  model_source: primitive
+  model_ref: star
+  object_model: objects/s_star/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sparkle
+  stock_queries:
+  - star
+  - star close up
+  - star slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for star
+    line2: S, s, star
+  emoji_match: exact
+- id: s_snake
+  letter: S
+  word: snake
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f40d
+  object_model: objects/s_snake/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - snake
+  - snake close up
+  - snake slow motion
+  stock_clips:
+  - path: assets/stock/s_snake/pexels_8985253_cut.mp4
+    src: pexels
+    id: '8985253'
+    start: 0.2
+    score: 8.543
+    approved: true
+    author: KoolShooters
+    page_url: https://www.pexels.com/video/a-person-holding-a-snake-8985253/
+    duration: 19.7
+    review: auto
+  - path: assets/stock/s_snake/pixabay_379226_cut.mp4
+    src: pixabay
+    id: '379226'
+    start: 1.0
+    score: 45.093
+    approved: true
+    author: The_Cheese_Burger
+    page_url: https://pixabay.com/videos/id-379226/
+    duration: 8.5
+    review: auto
+  tts_text:
+    line1: S is for snake
+    line2: S, s, snake
+  emoji_match: exact
+- id: s_strawberry
+  letter: S
+  word: strawberry
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f353
+  object_model: objects/s_strawberry/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - strawberry
+  - strawberry close up
+  - strawberry slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for strawberry
+    line2: S, s, strawberry
+  emoji_match: exact
+- id: s_sock
+  letter: S
+  word: sock
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f9e6
+  object_model: objects/s_sock/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - sock
+  - sock close up
+  - sock slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for sock
+    line2: S, s, sock
+  emoji_match: exact
+- id: s_ship
+  letter: S
+  word: ship
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f6a2
+  object_model: objects/s_ship/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - ship
+  - ship close up
+  - ship slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for ship
+    line2: S, s, ship
+  emoji_match: exact
+- id: s_spider
+  letter: S
+  word: spider
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f577
+  object_model: objects/s_spider/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - spider
+  - spider close up
+  - spider slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for spider
+    line2: S, s, spider
+  emoji_match: exact
+- id: s_seal
+  letter: S
+  word: seal
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f9ad
+  object_model: objects/s_seal/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - seal
+  - seal close up
+  - seal slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for seal
+    line2: S, s, seal
+  emoji_match: exact
+- id: s_sandwich
+  letter: S
+  word: sandwich
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f96a
+  object_model: objects/s_sandwich/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - sandwich
+  - sandwich close up
+  - sandwich slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for sandwich
+    line2: S, s, sandwich
+  emoji_match: exact
+- id: s_snail
+  letter: S
+  word: snail
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f40c
+  object_model: objects/s_snail/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - snail
+  - snail close up
+  - snail slow motion
+  stock_clips: []
+  tts_text:
+    line1: S is for snail
+    line2: S, s, snail
+  emoji_match: exact
+- id: t_tiger
+  letter: T
+  word: tiger
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f405
+  object_model: objects/t_tiger/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - tiger
+  - tiger close up
+  - tiger slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for tiger
+    line2: T, t, tiger
+  emoji_match: exact
+- id: t_tomato
+  letter: T
+  word: tomato
+  phonics: short
+  category: food
+  model_source: lathe_kit
+  model_ref: fruit_round
+  object_model: objects/t_tomato/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - tomato
+  - tomato close up
+  - tomato slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for tomato
+    line2: T, t, tomato
+  emoji_match: exact
+- id: t_train
+  letter: T
+  word: train
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f686
+  object_model: objects/t_train/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - train
+  - train close up
+  - train slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for train
+    line2: T, t, train
+  emoji_match: exact
+- id: t_turtle
+  letter: T
+  word: turtle
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f422
+  object_model: objects/t_turtle/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - turtle
+  - turtle close up
+  - turtle slow motion
+  stock_clips:
+  - path: assets/stock/t_turtle/pexels_34139432_cut.mp4
+    src: pexels
+    id: '34139432'
+    start: 2.8
+    score: 6.625
+    approved: true
+    author: JUN HO LEE
+    page_url: https://www.pexels.com/video/majestic-sea-turtle-swimming-in-ocean-34139432/
+    duration: 13.3
+    review: auto
+  - path: assets/stock/t_turtle/pixabay_244754_cut.mp4
+    src: pixabay
+    id: '244754'
+    start: 6.6
+    score: 29.71
+    approved: true
+    author: PaulsAdventures
+    page_url: https://pixabay.com/videos/id-244754/
+    duration: 30.0
+    review: auto
+  tts_text:
+    line1: T is for turtle
+    line2: T, t, turtle
+  emoji_match: exact
+- id: t_tree
+  letter: T
+  word: tree
+  phonics: short
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f333
+  object_model: objects/t_tree/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - tree
+  - tree close up
+  - tree slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for tree
+    line2: T, t, tree
+  emoji_match: exact
+- id: t_truck
+  letter: T
+  word: truck
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f69a
+  object_model: objects/t_truck/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - truck
+  - truck close up
+  - truck slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for truck
+    line2: T, t, truck
+  emoji_match: exact
+- id: t_teddy_bear
+  letter: T
+  word: teddy bear
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f9f8
+  object_model: objects/t_teddy_bear/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - teddy bear
+  - teddy bear close up
+  - teddy bear slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for teddy bear
+    line2: T, t, teddy bear
+  emoji_match: exact
+- id: t_toothbrush
+  letter: T
+  word: toothbrush
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1faa5
+  object_model: objects/t_toothbrush/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - toothbrush
+  - toothbrush close up
+  - toothbrush slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for toothbrush
+    line2: T, t, toothbrush
+  emoji_match: exact
+- id: t_tent
+  letter: T
+  word: tent
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 26fa
+  object_model: objects/t_tent/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - tent
+  - tent close up
+  - tent slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for tent
+    line2: T, t, tent
+  emoji_match: exact
+- id: t_tractor
+  letter: T
+  word: tractor
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f69c
+  object_model: objects/t_tractor/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - tractor
+  - tractor close up
+  - tractor slow motion
+  stock_clips: []
+  tts_text:
+    line1: T is for tractor
+    line2: T, t, tractor
+  emoji_match: exact
+- id: u_umbrella
+  letter: U
+  word: umbrella
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: '2602'
+  object_model: objects/u_umbrella/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - umbrella
+  - umbrella close up
+  - umbrella slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for umbrella
+    line2: U, u, umbrella
+  emoji_match: exact
+- id: u_unicorn
+  letter: U
+  word: unicorn
+  phonics: long
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f984
+  object_model: objects/u_unicorn/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - unicorn
+  - unicorn close up
+  - unicorn slow motion
+  stock_clips:
+  - path: assets/stock/u_unicorn/pixabay_53375_cut.mp4
+    src: pixabay
+    id: '53375'
+    start: 56.2
+    score: 14.285
+    approved: false
+    author: Close-UpStock
+    page_url: https://pixabay.com/videos/id-53375/
+    duration: 60.0
+    review: human
+  - path: assets/stock/u_unicorn/pixabay_62281_cut.mp4
+    src: pixabay
+    id: '62281'
+    start: 5.8
+    score: 19.265
+    approved: false
+    author: Whiteboardanimation
+    page_url: https://pixabay.com/videos/id-62281/
+    duration: 9.6
+    review: human
+  - path: assets/stock/u_unicorn/pexels_8670588_cut.mp4
+    src: pexels
+    id: '8670588'
+    start: 17.6
+    score: 20.714
+    approved: false
+    author: Mikhail Nilov
+    page_url: https://www.pexels.com/video/a-happy-woman-petting-a-unicorn-figurine-8670588/
+    duration: 32.8
+    review: human
+  - path: assets/stock/u_unicorn/pixabay_6301_cut.mp4
+    src: pixabay
+    id: '6301'
+    start: 0.2
+    score: 8.135
+    approved: true
+    author: Ella_Angelika
+    page_url: https://pixabay.com/videos/id-6301/
+    duration: 20.0
+    review: human
+  tts_text:
+    line1: U is for unicorn
+    line2: U, u, unicorn
+  emoji_match: exact
+- id: u_ukulele
+  letter: U
+  word: ukulele
+  phonics: long
+  category: instrument
+  model_source: emoji_toy
+  model_ref: 1fa95
+  object_model: objects/u_ukulele/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: wiggle
+  stock_queries:
+  - ukulele
+  - ukulele close up
+  - ukulele slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for ukulele
+    line2: U, u, ukulele
+  emoji_match: approx
+- id: u_unicycle
+  letter: U
+  word: unicycle
+  phonics: long
+  category: vehicle
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/u_unicycle/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - unicycle
+  - unicycle close up
+  - unicycle slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for unicycle
+    line2: U, u, unicycle
+  emoji_match: none
+- id: u_uniform
+  letter: U
+  word: uniform
+  phonics: long
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/u_uniform/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - uniform
+  - uniform close up
+  - uniform slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for uniform
+    line2: U, u, uniform
+  emoji_match: none
+- id: u_sea_urchin
+  letter: U
+  word: sea urchin
+  phonics: other
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/u_sea_urchin/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - sea urchin
+  - sea urchin close up
+  - sea urchin slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for sea urchin
+    line2: U, u, sea urchin
+  emoji_match: none
+- id: u_utensils
+  letter: U
+  word: utensils
+  phonics: long
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f374
+  object_model: objects/u_utensils/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - utensils
+  - utensils close up
+  - utensils slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for utensils
+    line2: U, u, utensils
+  emoji_match: approx
+- id: u_ufo
+  letter: U
+  word: UFO
+  phonics: long
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f6f8
+  object_model: objects/u_ufo/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - UFO
+  - UFO close up
+  - UFO slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for UFO
+    line2: U, u, UFO
+  emoji_match: exact
+- id: u_urn
+  letter: U
+  word: urn
+  phonics: other
+  category: object
+  model_source: lathe_kit
+  model_ref: urn
+  object_model: objects/u_urn/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - urn
+  - urn close up
+  - urn slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for urn
+    line2: U, u, urn
+  emoji_match: none
+- id: u_umpire
+  letter: U
+  word: umpire
+  phonics: short
+  category: person
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/u_umpire/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - umpire
+  - umpire close up
+  - umpire slow motion
+  stock_clips: []
+  tts_text:
+    line1: U is for umpire
+    line2: U, u, umpire
+  emoji_match: none
+- id: v_violin
+  letter: V
+  word: violin
+  phonics: short
+  category: instrument
+  model_source: emoji_toy
+  model_ref: 1f3bb
+  object_model: objects/v_violin/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: wiggle
+  stock_queries:
+  - violin
+  - violin close up
+  - violin slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for violin
+    line2: V, v, violin
+  emoji_match: exact
+- id: v_van
+  letter: V
+  word: van
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f690
+  object_model: objects/v_van/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - van
+  - van close up
+  - van slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for van
+    line2: V, v, van
+  emoji_match: exact
+- id: v_vase
+  letter: V
+  word: vase
+  phonics: short
+  category: object
+  model_source: lathe_kit
+  model_ref: vase
+  object_model: objects/v_vase/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - vase
+  - vase close up
+  - vase slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for vase
+    line2: V, v, vase
+  emoji_match: approx
+- id: v_volcano
+  letter: V
+  word: volcano
+  phonics: short
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f30b
+  object_model: objects/v_volcano/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - volcano
+  - volcano close up
+  - volcano slow motion
+  stock_clips:
+  - path: assets/stock/v_volcano/pexels_3192166_cut.mp4
+    src: pexels
+    id: '3192166'
+    start: 5.4
+    score: 2.594
+    approved: true
+    author: Pressmaster
+    page_url: https://www.pexels.com/video/an-erupting-volcano-spewing-volcanic-ash-up-in-the-air-3192166/
+    duration: 16.4
+    review: auto
+  - path: assets/stock/v_volcano/pixabay_152085_cut.mp4
+    src: pixabay
+    id: '152085'
+    start: 2.0
+    score: 8.042
+    approved: true
+    author: Gylfi
+    page_url: https://pixabay.com/videos/id-152085/
+    duration: 15.3
+    review: auto
+  tts_text:
+    line1: V is for volcano
+    line2: V, v, volcano
+  emoji_match: exact
+- id: v_vegetables
+  letter: V
+  word: vegetables
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f957
+  object_model: objects/v_vegetables/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - vegetables
+  - vegetables close up
+  - vegetables slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for vegetables
+    line2: V, v, vegetables
+  emoji_match: exact
+- id: v_vulture
+  letter: V
+  word: vulture
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/v_vulture/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - vulture
+  - vulture close up
+  - vulture slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for vulture
+    line2: V, v, vulture
+  emoji_match: none
+- id: v_vest
+  letter: V
+  word: vest
+  phonics: short
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/v_vest/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - vest
+  - vest close up
+  - vest slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for vest
+    line2: V, v, vest
+  emoji_match: none
+- id: v_vacuum_cleaner
+  letter: V
+  word: vacuum cleaner
+  phonics: short
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/v_vacuum_cleaner/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - vacuum cleaner
+  - vacuum cleaner close up
+  - vacuum cleaner slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for vacuum cleaner
+    line2: V, v, vacuum cleaner
+  emoji_match: none
+- id: v_vine
+  letter: V
+  word: vine
+  phonics: long
+  category: nature
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/v_vine/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - vine
+  - vine close up
+  - vine slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for vine
+    line2: V, v, vine
+  emoji_match: none
+- id: v_viola
+  letter: V
+  word: viola
+  phonics: long
+  category: instrument
+  model_source: emoji_toy
+  model_ref: 1f3bb
+  object_model: objects/v_viola/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: wiggle
+  stock_queries:
+  - viola
+  - viola close up
+  - viola slow motion
+  stock_clips: []
+  tts_text:
+    line1: V is for viola
+    line2: V, v, viola
+  emoji_match: approx
+- id: w_whale
+  letter: W
+  word: whale
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f433
+  object_model: objects/w_whale/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - whale
+  - whale close up
+  - whale slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for whale
+    line2: W, w, whale
+  emoji_match: exact
+- id: w_watermelon
+  letter: W
+  word: watermelon
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f349
+  object_model: objects/w_watermelon/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - watermelon
+  - watermelon close up
+  - watermelon slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for watermelon
+    line2: W, w, watermelon
+  emoji_match: exact
+- id: w_watch
+  letter: W
+  word: watch
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 231a
+  object_model: objects/w_watch/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - watch
+  - watch close up
+  - watch slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for watch
+    line2: W, w, watch
+  emoji_match: exact
+- id: w_wolf
+  letter: W
+  word: wolf
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f43a
+  object_model: objects/w_wolf/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - wolf
+  - wolf close up
+  - wolf slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for wolf
+    line2: W, w, wolf
+  emoji_match: exact
+- id: w_worm
+  letter: W
+  word: worm
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1fab1
+  object_model: objects/w_worm/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - worm
+  - worm close up
+  - worm slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for worm
+    line2: W, w, worm
+  emoji_match: exact
+- id: w_wagon
+  letter: W
+  word: wagon
+  phonics: short
+  category: vehicle
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/w_wagon/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - wagon
+  - wagon close up
+  - wagon slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for wagon
+    line2: W, w, wagon
+  emoji_match: none
+- id: w_window
+  letter: W
+  word: window
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fa9f
+  object_model: objects/w_window/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - window
+  - window close up
+  - window slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for window
+    line2: W, w, window
+  emoji_match: exact
+- id: w_wheel
+  letter: W
+  word: wheel
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f6de
+  object_model: objects/w_wheel/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - wheel
+  - wheel close up
+  - wheel slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for wheel
+    line2: W, w, wheel
+  emoji_match: exact
+- id: w_walrus
+  letter: W
+  word: walrus
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/w_walrus/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - walrus
+  - walrus close up
+  - walrus slow motion
+  stock_clips: []
+  tts_text:
+    line1: W is for walrus
+    line2: W, w, walrus
+  emoji_match: none
+- id: w_waterfall
+  letter: W
+  word: waterfall
+  phonics: short
+  category: nature
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/w_waterfall/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - waterfall
+  - waterfall close up
+  - waterfall slow motion
+  stock_clips:
+  - path: assets/stock/w_waterfall/pexels_854334_cut.mp4
+    src: pexels
+    id: '854334'
+    start: 4.0
+    score: 10.871
+    approved: true
+    author: Pixabay
+    page_url: https://www.pexels.com/video/time-lapse-video-of-waterfalls-854334/
+    duration: 7.4
+    review: auto
+  - path: assets/stock/w_waterfall/pixabay_153743_cut.mp4
+    src: pixabay
+    id: '153743'
+    start: 21.2
+    score: 3.649
+    approved: true
+    author: Sayakulov
+    page_url: https://pixabay.com/videos/id-153743/
+    duration: 30.0
+    review: auto
+  tts_text:
+    line1: W is for waterfall
+    line2: W, w, waterfall
+  emoji_match: none
+- id: x_xylophone
+  letter: X
+  word: xylophone
+  phonics: short
+  category: instrument
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/x_xylophone/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: wiggle
+  stock_queries:
+  - xylophone
+  - xylophone close up
+  - xylophone slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for xylophone
+    line2: X, x, xylophone
+  emoji_match: none
+- id: x_x_ray
+  letter: X
+  word: x-ray
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1fa7b
+  object_model: objects/x_x_ray/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - x-ray
+  - x-ray close up
+  - x-ray slow motion
+  stock_clips:
+  - path: assets/stock/x_x_ray/pexels_5724099_cut.mp4
+    src: pexels
+    id: '5724099'
+    start: 1.2
+    score: 12.104
+    approved: true
+    author: cottonbro studio
+    page_url: https://www.pexels.com/video/presenting-x-ray-images-5724099/
+    duration: 45.0
+    review: auto
+  - path: assets/stock/x_x_ray/pixabay_4122_cut.mp4
+    src: pixabay
+    id: '4122'
+    start: 0.0
+    score: 2.564
+    approved: false
+    author: NeuroPixels
+    page_url: https://pixabay.com/videos/id-4122/
+    duration: 2.5
+    review: human
+  tts_text:
+    line1: X is for x-ray
+    line2: X, x, x-ray
+  emoji_match: exact
+- id: x_x_ray_fish
+  letter: X
+  word: x-ray fish
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f420
+  object_model: objects/x_x_ray_fish/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - x-ray fish
+  - x-ray fish close up
+  - x-ray fish slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for x-ray fish
+    line2: X, x, x-ray fish
+  emoji_match: approx
+- id: x_xerus
+  letter: X
+  word: xerus
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/x_xerus/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - xerus
+  - xerus close up
+  - xerus slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for xerus
+    line2: X, x, xerus
+  emoji_match: none
+- id: x_xmas_tree
+  letter: X
+  word: xmas tree
+  phonics: short
+  category: nature
+  model_source: emoji_toy
+  model_ref: 1f384
+  object_model: objects/x_xmas_tree/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - xmas tree
+  - xmas tree close up
+  - xmas tree slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for xmas tree
+    line2: X, x, xmas tree
+  emoji_match: exact
+- id: x_box
+  letter: X
+  word: box
+  phonics: end-position
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f4e6
+  object_model: objects/x_box/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - box
+  - box close up
+  - box slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for box
+    line2: X, x, box
+  emoji_match: exact
+- id: x_fox
+  letter: X
+  word: fox
+  phonics: end-position
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f98a
+  object_model: objects/x_fox/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - fox
+  - fox close up
+  - fox slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for fox
+    line2: X, x, fox
+  emoji_match: exact
+- id: x_ox
+  letter: X
+  word: ox
+  phonics: end-position
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f402
+  object_model: objects/x_ox/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - ox
+  - ox close up
+  - ox slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for ox
+    line2: X, x, ox
+  emoji_match: exact
+- id: x_six
+  letter: X
+  word: six
+  phonics: end-position
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/x_six/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - six
+  - six close up
+  - six slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for six
+    line2: X, x, six
+  emoji_match: none
+- id: x_taxi
+  letter: X
+  word: taxi
+  phonics: end-position
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 1f695
+  object_model: objects/x_taxi/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: sway
+  stock_queries:
+  - taxi
+  - taxi close up
+  - taxi slow motion
+  stock_clips: []
+  tts_text:
+    line1: X is for taxi
+    line2: X, x, taxi
+  emoji_match: exact
+- id: y_yo_yo
+  letter: Y
+  word: yo-yo
+  phonics: short
+  category: object
+  model_source: lathe_kit
+  model_ref: yoyo
+  object_model: objects/y_yo_yo/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: true
+  object_action: hop
+  stock_queries:
+  - yo-yo
+  - yo-yo close up
+  - yo-yo slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yo-yo
+    line2: Y, y, yo-yo
+  emoji_match: exact
+- id: y_yak
+  letter: Y
+  word: yak
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f9ac
+  object_model: objects/y_yak/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - yak
+  - yak close up
+  - yak slow motion
+  stock_clips:
+  - path: assets/stock/y_yak/pexels_37984536_cut.mp4
+    src: pexels
+    id: '37984536'
+    start: 8.2
+    score: 34.185
+    approved: true
+    author: Major &Wang
+    page_url: https://www.pexels.com/video/herd-of-yaks-grazing-by-tranquil-riverbank-37984536/
+    duration: 10.7
+    review: auto
+  - path: assets/stock/y_yak/pixabay_33054_cut.mp4
+    src: pixabay
+    id: '33054'
+    start: 12.2
+    score: 40.957
+    approved: false
+    author: TheLostPhotographer
+    page_url: https://pixabay.com/videos/id-33054/
+    duration: 14.8
+    review: human
+  tts_text:
+    line1: Y is for yak
+    line2: Y, y, yak
+  emoji_match: approx
+- id: y_yacht
+  letter: Y
+  word: yacht
+  phonics: short
+  category: vehicle
+  model_source: emoji_toy
+  model_ref: 26f5
+  object_model: objects/y_yacht/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - yacht
+  - yacht close up
+  - yacht slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yacht
+    line2: Y, y, yacht
+  emoji_match: approx
+- id: y_yogurt
+  letter: Y
+  word: yogurt
+  phonics: short
+  category: food
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/y_yogurt/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - yogurt
+  - yogurt close up
+  - yogurt slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yogurt
+    line2: Y, y, yogurt
+  emoji_match: none
+- id: y_yarn
+  letter: Y
+  word: yarn
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f9f6
+  object_model: objects/y_yarn/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - yarn
+  - yarn close up
+  - yarn slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yarn
+    line2: Y, y, yarn
+  emoji_match: exact
+- id: y_yam
+  letter: Y
+  word: yam
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f360
+  object_model: objects/y_yam/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - yam
+  - yam close up
+  - yam slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yam
+    line2: Y, y, yam
+  emoji_match: exact
+- id: y_yolk
+  letter: Y
+  word: yolk
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f95a
+  object_model: objects/y_yolk/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - yolk
+  - yolk close up
+  - yolk slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yolk
+    line2: Y, y, yolk
+  emoji_match: approx
+- id: y_yoga
+  letter: Y
+  word: yoga
+  phonics: short
+  category: person
+  model_source: emoji_toy
+  model_ref: 1f9d8
+  object_model: objects/y_yoga/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - yoga
+  - yoga close up
+  - yoga slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yoga
+    line2: Y, y, yoga
+  emoji_match: exact
+- id: y_yeti
+  letter: Y
+  word: yeti
+  phonics: short
+  category: animal
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/y_yeti/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - yeti
+  - yeti close up
+  - yeti slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yeti
+    line2: Y, y, yeti
+  emoji_match: none
+- id: y_yardstick
+  letter: Y
+  word: yardstick
+  phonics: short
+  category: object
+  model_source: emoji_toy
+  model_ref: 1f4cf
+  object_model: objects/y_yardstick/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - yardstick
+  - yardstick close up
+  - yardstick slow motion
+  stock_clips: []
+  tts_text:
+    line1: Y is for yardstick
+    line2: Y, y, yardstick
+  emoji_match: exact
+- id: z_zebra
+  letter: Z
+  word: zebra
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f993
+  object_model: objects/z_zebra/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - zebra
+  - zebra close up
+  - zebra slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zebra
+    line2: Z, z, zebra
+  emoji_match: exact
+- id: z_zoo
+  letter: Z
+  word: zoo
+  phonics: long
+  category: nature
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/z_zoo/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - zoo
+  - zoo close up
+  - zoo slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zoo
+    line2: Z, z, zoo
+  emoji_match: none
+- id: z_zipper
+  letter: Z
+  word: zipper
+  phonics: short
+  category: object
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/z_zipper/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - zipper
+  - zipper close up
+  - zipper slow motion
+  stock_clips:
+  - path: assets/stock/z_zipper/pexels_34740346_cut.mp4
+    src: pexels
+    id: '34740346'
+    start: 11.8
+    score: 21.012
+    approved: false
+    author: Sururi Ballıdağ Director
+    page_url: https://www.pexels.com/video/craftsman-assembling-leather-zipper-pouch-close-up-34740346/
+    duration: 14.4
+    review: human
+  - path: assets/stock/z_zipper/pexels_34740373_cut.mp4
+    src: pexels
+    id: '34740373'
+    start: 4.4
+    score: 27.54
+    approved: false
+    author: Sururi Ballıdağ Director
+    page_url: https://www.pexels.com/video/craftsman-repairing-leather-bag-zipper-34740373/
+    duration: 7.9
+    review: human
+  - path: assets/stock/z_zipper/pexels_7055179_cut.mp4
+    src: pexels
+    id: '7055179'
+    start: 0.8
+    score: 12.673
+    approved: true
+    author: Kindel Media
+    page_url: https://www.pexels.com/video/stop-backpack-and-school-materials-7055179/
+    duration: 12.1
+    review: human
+  tts_text:
+    line1: Z is for zipper
+    line2: Z, z, zipper
+  emoji_match: none
+- id: z_zucchini
+  letter: Z
+  word: zucchini
+  phonics: short
+  category: food
+  model_source: emoji_toy
+  model_ref: 1f952
+  object_model: objects/z_zucchini/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - zucchini
+  - zucchini close up
+  - zucchini slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zucchini
+    line2: Z, z, zucchini
+  emoji_match: approx
+- id: z_zero
+  letter: Z
+  word: zero
+  phonics: short
+  category: object
+  model_source: primitive
+  model_ref: zero
+  object_model: objects/z_zero/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - zero
+  - zero close up
+  - zero slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zero
+    line2: Z, z, zero
+  emoji_match: none
+- id: z_zigzag
+  letter: Z
+  word: zigzag
+  phonics: short
+  category: object
+  model_source: primitive
+  model_ref: zigzag
+  object_model: objects/z_zigzag/model.glb
+  object_face: false
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: hop
+  stock_queries:
+  - zigzag
+  - zigzag close up
+  - zigzag slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zigzag
+    line2: Z, z, zigzag
+  emoji_match: none
+- id: z_zeppelin
+  letter: Z
+  word: zeppelin
+  phonics: short
+  category: vehicle
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/z_zeppelin/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - zeppelin
+  - zeppelin close up
+  - zeppelin slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zeppelin
+    line2: Z, z, zeppelin
+  emoji_match: none
+- id: z_zinnia
+  letter: Z
+  word: zinnia
+  phonics: short
+  category: nature
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/z_zinnia/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: sway
+  stock_queries:
+  - zinnia
+  - zinnia close up
+  - zinnia slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zinnia
+    line2: Z, z, zinnia
+  emoji_match: none
+- id: z_zither
+  letter: Z
+  word: zither
+  phonics: short
+  category: instrument
+  model_source: polypizza
+  model_ref: null
+  object_model: objects/z_zither/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: wiggle
+  stock_queries:
+  - zither
+  - zither close up
+  - zither slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zither
+    line2: Z, z, zither
+  emoji_match: none
+- id: z_zebra_finch
+  letter: Z
+  word: zebra finch
+  phonics: short
+  category: animal
+  model_source: emoji_toy
+  model_ref: 1f426
+  object_model: objects/z_zebra_finch/model.glb
+  object_face: true
+  object_head_anchor:
+  - 0.0
+  - 0.0
+  - 0.92
+  recolorable: false
+  object_action: walk_bob
+  stock_queries:
+  - zebra finch
+  - zebra finch close up
+  - zebra finch slow motion
+  stock_clips: []
+  tts_text:
+    line1: Z is for zebra finch
+    line2: Z, z, zebra finch
+  emoji_match: approx

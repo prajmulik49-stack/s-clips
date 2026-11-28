@@ -1,0 +1,27 @@
+.env
+cache/
+out/
+machine.json
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+assets/letters/_raw/
+assets/emoji/noto/
+assets/stock/
+.cache/
+.work/
+registry.sqlite
+# v3: retired pre-rendered libraries and other large / personal / generated data
+assets/letters/
+assets/objects/
+assets/backgrounds/
+assets/kids/
+assets/models/
+assets/stock/
+assets/emoji/
+music/
+reference/
+manifests/
+*.mp4
+*.sqlite
+.history/

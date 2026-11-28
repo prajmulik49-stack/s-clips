@@ -1,0 +1,44 @@
+[project]
+name = "abc-engine"
+version = "0.1.0"
+description = "Deterministic Python + Blender ABC phonics video engine"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "opencv-python-headless>=4.8",
+  "pillow>=10",
+  "pydantic>=2.5",
+  "pyyaml>=6",
+  "typer>=0.12",
+  "librosa>=0.10",
+  "soundfile>=0.12",
+  "scipy>=1.11",
+  "fonttools>=4.50",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["blender"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM"]
+ignore = ["N802", "N803", "N806", "N812", "E741", "SIM108", "B905", "UP031", "SIM102", "B023", "E731", "B007"]
+
+[tool.ruff.lint.per-file-ignores]
+"cli.py" = ["B008", "E501"]
+"engine/timeline/analyze.py" = ["E501"]
+"engine/make/*.py" = ["E501"]
+"engine/compose/show.py" = ["E501"]
+"engine/stock/runtime.py" = ["E501"]
+"tools/build_variants.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools]
+packages = ["engine"]

@@ -1,0 +1,32 @@
+# abc-engine configuration (spec §2, §10)
+fps: 30
+bpm: 120                 # default grid; analyze-track may propose another
+resolution: [1920, 1080]
+draft_resolution: [960, 540]
+channel_salt: "abc-kids-v1"
+workers: 2
+
+paths:
+  catalog: catalog
+  assets: assets
+  music: music
+  manifests: manifests
+  out: out
+  blender: "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe"
+  ffmpeg: ffmpeg
+
+blender:
+  engine: auto           # auto | eevee | cycles   (check-machine picks the default)
+  sprite_px: 768
+  cycles_samples: 32
+
+encode:
+  codec: auto            # auto | h264_qsv | libx264
+  qsv_quality: 20
+  x264_preset: veryfast
+  x264_crf: 18
+
+ml:                      # spec §12.3 — each switchable off
+  whisper: true
+  tts: true
+  clip_check: true

@@ -1,0 +1,28 @@
+{
+ "canvas": 192,
+ "ortho_scale": 2.2,
+ "px_per_bu": 87.27272727272727,
+ "eye_diameter_px": 174.54545454545453,
+ "pupil_diameter_px": 78.54545454545455,
+ "pupil_max_offset_px": 44.50909090909091,
+ "pupil_ratio": 0.45,
+ "grid": [
+  -1.0,
+  -0.5,
+  0.0,
+  0.5,
+  1.0
+ ],
+ "lids": [
+  "open",
+  "half",
+  "closed"
+ ],
+ "mouths": {
+  "smile": 1.0,
+  "open_small": 1.0,
+  "open_wide": 1.0,
+  "o": 0.62
+ },
+ "mouth_ortho_scale": 2.6
+}

@@ -1,0 +1,152 @@
+# DECISIONS
+
+Where the spec and instinct/reality disagreed, and what was chosen. (CLAUDE_CODE_PROMPT: "follow the
+spec and note it here".) Items marked **ASK** need your call.
+
+## Timing / song
+- **Your song is not the reference's structure.** Whisper + onset analysis (`manifests/timeline.json`):
+  pass 1 = 26 blocks of **~4.2 s (2 bars)** "X is for Y, <sound word> <sound word>", then an A–Z letter-name
+  recital (119.8–135.1 s), then pass 2 = 26 more blocks. The reference/spec block is 8 s (4 bars).
+  M2 renders the spec's 4-bar template; for audio the song's own 2-bar phrase for that letter is looped
+  ×2 (so "A is for apple" is heard twice). **ASK:** native 2-bar song blocks (compressed template), or keep
+  the 4-bar template and generate audio in Mode B (M3)?
+- **Tempo ≈ 114.6 BPM, not 117/120, and it drifts** (30 s windows: 114.2–119.4 BPM). A rigid bar grid
+  cannot hold for 5 min, so song mode places blocks by *vocal onset in seconds* (snapped to musical
+  onsets) and uses `frames_per_beat = 30·60/114.58 = 15.71` inside a block (`BeatClock`: beat k → frame
+  `round(k·fpb)`). The 30 fps / 120 BPM / 15 f-per-beat grid is untouched and still asserted
+  (`Grid`); generated Mode B uses it exactly. **ASK** if you'd rather time-stretch the song to 120 BPM.
+- Blocks per pass found: 26 + 26; pass-2 "Z is for Apple" (ASR slip) is corrected to A by the matched word.
+
+## Look
+- **Extrusion/bevel:** spec says `extrude = 0.18·cap`; Blender's text `extrude` is *half*-depth, so
+  `EXTRUDE_HALF = 0.10` (slab ≈ 0.2 cap, matches the reference 15–20 %). Bevel 0.022 round curve bevel.
+  A mesh Bevel modifier was tried and abandoned (streaking on sliver cap triangles; clamping collapses it).
+  Known cosmetic flaw: a short sliver at the razor-sharp notch of Nunito `a`. Vertices are clamped to the
+  glyph bbox + bevel to trim spikes.
+- **Passes:** instead of compositing diffuse/specular passes, two combined renders (specular off / on) are
+  differenced: D = lum(diff)/0.8, S = lum(full) − lum(diff). Identical result, no node graph.
+- **Layout measured on the reference** (not the spec's numbers): cap ≈ 0.62 H (spec 0.55–0.60), caption
+  font ≈ 0.065 H (spec "0.035 H" reads as cap height), object ≈ 0.46 H. Stage colour ≈ RGB(213,227,246);
+  plates were deepened to match and cloud contrast cut.
+- **Fonts:** Luckiest Guy is Apache-2.0, not OFL → replaced by **Chango** (OFL). Variable fonts are
+  instanced to static (Fredoka 700, Baloo 2 800, Nunito 1000, Rubik 900) and overlaps removed
+  (`skia-pathops`) because Blender's curve fill breaks on overlapping contours.
+  Fredoka's bold **B** has merged counters → force-marked illegible (`catalog/legibility_overrides.json`).
+  First render batch uses **Nunito + Lilita One**.
+- **Glyph dirs** are `U_A` / `L_a` (Windows is case-insensitive; `A/` and `a/` would collide).
+- **i/j:** the eyes replace the dot (loose parts above the x-height are deleted in Blender).
+
+## Tooling
+- **OCR gate calls the `tesseract` CLI**, not `pytesseract` (pandas 3.1 in this env is broken, and
+  pytesseract imports it). Single-glyph OCR is weak on heavy fonts → tries 4 size/thinning variants;
+  plain bars (I, i, l) are "inconclusive = pass". Human contact sheets are the backstop.
+- **Palette gate:** ΔE2000 ≥ 25 vs backgrounds is enforced in `tools/seed_style_catalog.py`; the
+  caption-colour contrast check moves to the per-block planner (M6) since captions are chosen per block.
+- **Emoji matching:** Noto's `emoji_annotations.txt` only holds gender/skin-tone aliases, so words map via a
+  curated codepoint table verified against the 3,751 SVGs on disk. 184 exact, 33 approximate stand-ins
+  (`emoji_match: approx`), 43 none → `catalog/emoji_match_report.txt`.
+- **SFX:** kenney.nl returns 403 to scripts (not bypassed). Effects are **synthesised in numpy** (owned, CC0
+  by construction); drop Kenney `.wav/.ogg` named `whoosh*, boing*, pop*, sparkle*, blip*, wipe*, confetti*`
+  into `assets/sfx/kenney/` and they take precedence automatically.
+- **Eyes:** Blender renders the spec'd 5×5×lids grid + closed + mouths, but the compositor uses the *parts*
+  (white sphere + pupil sprite) so pupils move continuously for the spring physics; lids are drawn by
+  re-using the white's own pixels above a lid line.
+- `fps*60/bpm` integer assertion kept; ffmpeg/tesseract are found by `find_exe` (a shell-launched Python
+  here lacks the PATH entries).
+- Not committed to git: the repo root is `C:\Users\prajyot` (your home dir) with unrelated changes; nothing
+  was staged or committed. `.gitignore` for this project is in place if you want a nested repo.
+
+## Not done in M0–M2 (by plan)
+`plan`, `batch` (M6), full QA gates (M7), generated audio (M3), the other four object builders (M4), real
+stock (M5). The stock insert is an obviously-labelled procedural placeholder. The parade's stray elephant
+needs an M4 builder.
+
+## Round 2 decisions (resolving the earlier ASKs)
+- **Song structure:** both templates are supported. Your song renders natively as 2-bar blocks
+  (`--target song`, beats stretched to the vocal block; blocks far from nominal length fall back to the
+  nominal tempo). 4-bar stays for Mode B / the spec. No timing-grid change was made.
+- **Object size** is the largest dimension (`meta.height_px` = px of the largest side) so wide toys fit.
+- **Stock approval is conservative:** auto-approved only if the word appears in the clip's tags/page title;
+  an unmatched best-ranked clip is stored `approved: false`. Identifiable-children terms are filtered
+  unless the word is a person. Max 2 clips/word (no mass downloads).
+- **Poly Pizza:** CC0 preferred, CC-BY accepted with credit in `assets/models/credits.json`; unknown
+  licences and >30k-triangle meshes are never used.
+- **Determinism scope:** pixels are deterministic (hash-verified before encoding). QSV-encoded mp4 bytes are
+  not guaranteed identical across driver versions — compare `*.hashes.json`.
+- **Background jobs must not be launched console-less** (Windows kills Blender/ffmpeg children with
+  0xC000013A). Use a hidden console (`CREATE_NO_WINDOW`).
+
+## Round 3 — `abc make` (derived spec §14–16; see SPEC_14_16_DERIVED.md)
+- **Spec §14–16 were absent** from ABC_ENGINE_SPEC.md; they are reconstructed from the task prompt in
+  `SPEC_14_16_DERIVED.md` (invented parts are marked there).
+- **Music is never generated.** Only files in `music/` are used; an unusable file raises `MusicError`
+  and nothing is written. The synthetic-bed fallback was removed. Music files are never modified; choice
+  rotates least-recently-used via `registry.sqlite`.
+- **Master clock** = `BeatMap` (real beat times, interpolated `beat_pos`, extrapolated at the ends, downbeat phase
+  voted from lyric-block starts). Frame = `round(t*fps)`. Analysis cached by file sha in `.cache/<sha>/`;
+  fallbacks: weak beats -> comb/120 BPM; <12 letters matched -> lyric-free bar grid.
+- **Determinism:** one seeded PCG64 (`sub_rng`) in a fixed order; scenes are pure functions of the frame; eye physics
+  re-simulates from each scene's origin frame; per-frame blake2b manifest (`frame_hashes.json`). QSV mp4 bytes are
+  not promised identical across drivers; frame hashes are.
+- **Variety gate:** cast+palette > word overlap (non-lyric words) > song+intro variant, vs last 10 runs; up to 20
+  derived seeds, then relax the least important rule. `--seed N` skips the gate (exact reproduction).
+- **Output contract:** exactly one `out/ABC_<yyyymmdd-hhmm>_<seed>.mp4`; QA failure / Ctrl-C keeps `.work/<run>` and
+  publishes nothing; `.work` > 24 h purged; `.cache` LRU 2 GB; `abc clean --out/--work/--cache`.
+- **Rejected stock** (wrong subject on review) is marked `approved: false, review: human` in `catalog/words.yaml`;
+  igloo, octopus, quilt, unicorn, zipper currently have no approved stock (blocks fall back to the trio).
+- **Not implemented:** `--target-minutes` for instrumental songs (warns, uses the song length).
+- **Kokoro TTS** auto-installed spaCy `en_core_web_sm` as its own dependency (offline afterwards).
+
+## Round 4 — song-only audio, stock after every character, livelier dancers
+- **Audio is the user's song only.** SFX (pops, whooshes, confetti, sparkles) and TTS narration are OFF by default
+  (`engine/make/audio.py` returns the song normalised to -14 LUFS, no ducking). `ABC_SFX=1` / `ABC_VOICE=1` bring them
+  back. With narration off `pick_line` still makes the same random draws (plans don't change) but never loads Kokoro.
+- **Stock footage follows EVERY character that has footage.** The wipe lands on a beat after the object has
+  popped (the song sings letter+word in ~4 s so a downbeat rarely fits), leaving ~1.5 s (0.6-1.8 s) of footage.
+  Spec said "wipes on downbeats"; the user's request wins. `tests/test_stock_after_each.py`.
+- **Dancing:** 19 moves (+wiggle, pump, stomp, disco, gallop); follow-through on every move (forearms/heads trail the
+  main motion) + a head nod on each beat; amplitude scales harder with energy; mouths open/close with the *sung words*
+  (whisper word times, `MusicMap.sing_level`) instead of a loudness guess; letters dance in a back row above the kids
+  (kids 0.42 H, letters cap 0.26 H at floor 0.62 H) so they stop hiding behind each other.
+- Opening fade-in is a 0.5 s ease-out (a smoothstep tail sat saturated at white and tripped the frozen-frame QA).
+
+## Round 5 - footage is fetched per run and never stored (supersedes the stored stock library)
+- `abc make` no longer reads `catalog/words.yaml` stock_clips or `assets/stock/`. `engine/stock/runtime.py` (`RunStock`)
+  searches Pexels + Pixabay, reads only a 7 s slice of each clip over HTTPS (ffmpeg, ~2 MB per clip), cuts 2.6 s
+  into `.work/<run>/stock/`, and that folder is deleted with the run (also on failure/Ctrl-C). Raw downloads are
+  removed right after cutting. Only tiny search-response JSON files are cached for 24 h (Pixabay API rule) - no footage.
+- Two different clips per word (the song sings each word twice); clips of the last 3 runs are avoided (registry stores
+  only `src:id` strings); selection is seeded: `--seed N` repeats a video as long as the sites return the same results.
+- No human review at run time, so matching is automatic and strict: the whole word in the title (Pexels) or first six
+  tags (Pixabay); graphics/templates/games/robots/dark clips rejected; kids/people filtered; per-word block lists
+  (jelly != jellyfish, quilt != cotton carding, ...); clips whose median brightness is low are rejected (a dark clip
+  tripped the black-frame QA once). Network errors are retried in rounds. Words with no match (igloo) simply get no shot.
+- `abc clean --stock` deletes the old stored library (`assets/stock/`, ~1.5 GB) - not done automatically.
+
+## Round 6 - every video different (YouTube "repetitive / reused content")
+Layers (engine/make/variety.py), all drawn from the run seed, none from a short fixed list:
+- **Colours:** generated on the colour wheel per block (letters, captions) and per run (intro letters, title, confetti, chorus);
+  contrast against the plate checked (dE >= 36), hue differs from the previous block and from what this letter was recently.
+- **Fonts:** any font with sprites for the letter (7 now; titan/chango/sniglet are rendering -> 10).
+- **Plates:** any of the 20 plates, colour-rotated by a random hue per block (chorus/outro too; the intro stays unrotated so
+  it hands over to block 1 on the same plate).
+- **3D models:** every built variant of a word (`assets/objects/<word_id>`, `<word_id>__v2`, `__v3` ... built by
+  `tools/build_variants.py` from Poly Pizza CC0/CC-BY; credit in `source.json`), colour-rotated within a per-word range
+  (an apple may be green, a frog not purple), random action + entrance. Words with no model source stay single (quilt, x-ray, yak, zipper, jelly).
+- **Footage:** fetched fresh per run (Round 5).
+- **No-repeat logic:** `registry.sqlite` keeps per-block choices (`blocks`) of past runs. The planner avoids, in order of
+  importance: the same letter's first pass in THIS video, the previous block, what the last 3 videos used for that letter
+  (relaxed in reverse order if a pool is too small). `--seed N` replays the history that run saw
+  (`registry.history_before`), so it still rebuilds the same plan.
+
+## v3 (2026-11-28) - fully procedural, nothing pre-rendered  (supersedes Rounds 1-6 asset decisions)
+- **Retired:** spec section 4 (Blender asset pipeline) and every pre-rendered library: `assets/letters`, `assets/objects`
+  (incl. the `__vN` variants), `assets/backgrounds`, `assets/kids`, Blender sprite scripts. They stay on disk, unused by v3 code,
+  until you say delete them. Spec sections 14-16 (music timeline, dancing kids, `abc make`, cleanup) stay valid.
+- **Renderer:** moderngl (OpenGL 3.3 core, headless standalone context) on the Intel UHD; Blender is out of the production loop.
+- **Persistent data allowed:** `catalog/` (lexicon, grammars, palettes), fonts, music, footage pool, `registry.sqlite`
+  (genomes, fingerprints, usage), `.cache/` (analysis, size-capped). Meshes live in RAM for one video.
+- **M0 measurements (this laptop, Intel UHD 32.0.101.7076, GL 3.3, max MSAA 16):** 1080p 4x MSAA spinning sphere
+  110-137 fps with readback, 720p 212-440 fps. Readback method matters: `fbo.read_into(preallocated RGBA array)` ~5 ms; `fbo.read()`
+  RGB 20 ms; PBO + `buffer.read()` 90 ms (slow driver path - not used). GL -> ffmpeg pipe end to end (trivial scene): h264_qsv 31.9 fps,
+  libx264 28.6 fps; ffmpeg's CPU rgba->yuv + vflip is the cost, a GPU RGB->YUV420 pack pass is the planned fix (measure in M3).

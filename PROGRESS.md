@@ -1,0 +1,59 @@
+# PROGRESS
+
+## Status
+M0 ✅ · M1 ✅ (letters: full legible set for Nunito/Lilita/Rubik; Paytone/Fredoka/Baloo 2/Andika still rendering overnight)
+· M2 ✅ · **M4 mostly ✅** (Lathe Kit, Emoji Toy Forge, Poly Pizza/GLB, procedural builders — 26/26 song objects)
+· **M5 ✅ for the song words** (Pexels + Pixabay with your keys; run `stock-build` again to fill/refresh)
+· M3 (generated audio/Format A-B 240 bars), M6 (variation engine + batch), M7 (full QA gates) not started.
+
+## What changed since the first M2 report
+| area | change |
+|---|---|
+| song structure (was ASK) | native **2-bar song blocks** (`render --target song`): beats stretched to fit each vocal block exactly; spec 4-bar template kept (`--target block`); 3-bar Format-B schedule built in |
+| determinism | per-frame blake2b manifests (`*.hashes.json`), `cli.py verify` (sequential==shuffled, fresh scenes, OpenCV 1 vs N threads, audio bit-identical), golden-frame tests, no `hash()`/time/`random` anywhere |
+| objects | 26/26 song words: apple+lemon (lathe), 17 emoji toys, igloo+waterfall (Poly Pizza, CC-BY credited), jelly/quilt/zipper (procedural). Object size now = largest dimension; fixed a latent double-scaling bug in `height_px` |
+| stock | Pexels/Pixabay clients (24 h cache, polite limits, ≤8 candidates, downloads not hotlinks), word must appear in tags/page title to be auto-approved, kids-clip filter, best no-cut motion window, 1080p pre-cut, `assets/stock/credits.json`; `stock-review` for human y/n |
+| look | floor colour glow, stronger reflection, caption/object/letter sizes measured from the reference, pale cloudless plates, parade elephant cameo |
+| robustness | Blender/ffmpeg retries; jobs launched with a hidden console (a console-less launch kills children with 0xC000013A) |
+
+## Measured (this laptop, EEVEE + h264_qsv) — **all numbers taken while 3–4 heavy jobs ran at once**
+| thing | result |
+|---|---|
+| letter render | ≈ 6 s/view uncontended; Rubik's 156 views took 33 min while contended |
+| objects | ≈ 2–4 min each (24 frames) contended |
+| compositor 1080p, 2 workers (quiet-ish, earlier) | 9.7 fps, 749 MB peak (limit 3 GB) → 8-min video ≈ 25 min |
+| compositor 1080p song A–F (contended) | 3.7 fps, 908 MB peak — **not** representative |
+Re-measure `python cli.py render --target song --letters ABCDEF --workers 2` once the background jobs finish.
+
+## Still running in the background (safe to leave; resumable)
+* `tools/overnight_letters.py` (Paytone → Fredoka → Baloo 2 → Andika), log `cache/overnight_letters.log`
+* `tools/build_stock_song.py` (re-processing all 26 words), log `cache/stock_build2.log`
+Re-run either command any time; finished work is skipped.
+
+## Known gaps / next
+* Words in the song whose stock didn't match (e.g. car) show the **PLACEHOLDER** until `stock-build` is re-run (a Pexels/Pixabay result must contain the word in its tags/title) — review with `cli.py stock-review <word_id>`.
+* Letters still look flatter than the reference's chunky extrusion (yaw views are rendered but unused).
+* Objects have no limbs/walk cycles (Library/Quaternius builder not done; needs manual pack download).
+* M3 audio (pretty_midi/FluidSynth/Piper not installed), M6 planner/batch, M7 gates.
+* Delete `C:\assets` and `C:\cache` (stray folders from an early relative-path bug; deletion was blocked for me).
+
+## Round 3 — `abc make` (Steps 1–6) — done
+| step | state |
+|---|---|
+| 1 music analysis (beats/downbeats/tempo curve/energy/onsets/sections/whisper/letter matching, cache, fallbacks, console summary) | done, `tests/test_music_analysis.py`, `test_beatmap.py` |
+| 2 toy-puppet kids + cast + letter limbs + dance (14 moves, planner, formations) | done, `tests/test_dance.py`; 3-s sheet via `python -m engine.compose.dance_test` |
+| 3 intro (4 variants) / chorus / outro (+subscribe) / TTS + ducking | done, `tests/test_intro_plan.py`, `test_voice.py`; sheets via `python -m engine.compose.show_test` |
+| 4 music-driven letter blocks (kick/snare/energy, downbeat-only wipes) | done |
+| 5 seeded planner + variety gate + registry + music LRU | done |
+| 6 mux + inline QA + one-file publish + cleanup | done; `tests/test_make_e2e.py` (`ABC_E2E=1`): two seeds -> 2 different MP4s, clean `.work`, same seed -> identical frame hashes |
+Commands: `python cli.py make [--draft] [--seed N] ...`, `analyze`, `clean --out|--work|--cache`.
+
+## Round 4-5 (latest)
+Song-only audio (no SFX, no narration); stock footage after every character, fetched at run time and deleted with the run;
+19 dance moves with follow-through, sing-along mouths driven by word timings, back-row letters; start-fade fix.
+Tests: `pytest` (+ `ABC_E2E=1 pytest tests/test_make_e2e.py`). Open items: igloo has no footage on either site;
+`--target-minutes` for instrumental songs; no git commits yet (git root is the home folder).
+
+## Round 6 - variety
+variety.py (colours/plates/objects/ledger), per-block hue-rotated plates and objects, model variants (tools/build_variants.py),
+extra fonts (tools/more_fonts.py). Tests: tests/test_variety.py. Libraries grow in the background; the planner uses whatever is built.
