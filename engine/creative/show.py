@@ -167,7 +167,7 @@ class Show:
             if seg.kind == "block":
                 ent = seg.slot.lyric.entry
                 plans.append(plan_block(self.tree, seg.slot.k, seg.slot.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log,
-                                        seg.slot.bpm, fp_fn=None, timeline=seg.slot.timeline))
+                                        seg.slot.bpm, fp_fn=None, timeline=seg.slot.timeline, build_as=ent.build_as or None))
         return plans
 
     def used_plans(self) -> list:
@@ -190,9 +190,9 @@ class Show:
         gr = GRAMMARS[ent.grammar]
 
         def fp(genome):
-            return fingerprint_object(ga, tr, gr, genome, ent.word)
+            return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
         plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-                          fp_fn=fp, timeline=s.timeline)
+                          fp_fn=fp, timeline=s.timeline, build_as=ent.build_as or None)
         self._plans[s.k] = plan
         return plan
 

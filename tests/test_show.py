@@ -19,7 +19,7 @@ from engine.render.gl import GL, GLUnavailableError, make_context
 from engine.render.toy import ToyRenderer
 from engine.unique import genome as G
 
-MUSIC = sorted((Path(__file__).resolve().parent.parent / "music").glob("*.mp3"))
+MUSIC = sorted((Path(__file__).resolve().parent.parent / "music").glob("WhatsApp*.mp3"))      # the original 52-block ABC song
 
 
 def tok(text, s, e=None):

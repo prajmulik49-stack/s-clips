@@ -32,6 +32,8 @@ class Entry:
     grammar: str
     aliases: tuple[str, ...] = ()
     known: bool = True
+    emoji: str = ""                    # Noto codepoint for emoji_extrude ("1f41c"), empty = looked up by name
+    build_as: str = ""                 # the kind word handed to the grammar when the sung name is a phrase ("ice cream truck" -> "truck")
 
     @property
     def id(self) -> str:
@@ -79,4 +81,4 @@ class Lexicon:
 def load_lexicon(path: Path | None = None) -> Lexicon:
     data = yaml.safe_load((path or LEXICON_PATH).read_text("utf-8"))["words"]
     return Lexicon([Entry(word=d["word"], letter=str(d["letter"]).upper(), category=d.get("category", "object"),
-                          grammar=d.get("grammar", FALLBACK_GRAMMAR), aliases=tuple(d.get("aliases", ()))) for d in data])
+                          grammar=d.get("grammar", FALLBACK_GRAMMAR), aliases=tuple(d.get("aliases", ())), emoji=str(d.get("emoji", "")), build_as=str(d.get("build_as", ""))) for d in data])

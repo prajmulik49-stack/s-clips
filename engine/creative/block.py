@@ -66,7 +66,7 @@ class Block3D:
             self.up: LetterBody = build_letter_body(tr, plan.upper_g, plan.letter.upper())
         with build_context(node("letter_lower"), log):
             self.lo: LetterBody = build_letter_body(tr, plan.lower_g, plan.letter.lower())
-        self.built: Built = GRAMMARS[plan.grammar].build(plan.obj_g, plan.word, node("object"), log)
+        self.built: Built = GRAMMARS[plan.grammar].build(plan.obj_g, plan.build_word or plan.word, node("object"), log)
         self.obj_parts = object_parts(tr, self.built, eyes=False)
         rng = np.random.default_rng(np.random.SeedSequence(tree.seed, spawn_key=(plan.k,)))
         styles = {"up": self.up.eye_style, "lo": self.lo.eye_style, "obj": self.built.eye_style}

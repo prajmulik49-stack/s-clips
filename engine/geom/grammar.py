@@ -71,6 +71,7 @@ class Grammar:
                 problems = check(built, word)
                 if not problems:
                     break
+            built.meta["grammar"] = self.name
             built.meta["recognition"] = problems
             built.meta["recognition_tries"] = attempt + 1
             built.eye_style = draw_eye_style("eyes")

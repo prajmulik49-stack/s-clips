@@ -292,3 +292,43 @@ M3 at 1080p MSAA4 (h264_qsv, user's jobs running): 124 frames, 28.8-31.6 fps end
   ~1,000 videos, camera/motion genomes only for a few videos.
 - Measured with your other jobs running (~80 % CPU busy) the same planner needs 4.5-6 s CPU per video, so the 2 s target holds only on an idle machine. The 5,000-video
   *planner* simulation was not run to completion (the background run hung); 40 videos were. The 5,000-video *ladder* simulation did run: 7.5 s total.
+
+### v3 M7 - `abc make`, QA, novelty gate, batch (2026-11-29)
+- **`python cli.py make`** (`engine/make3/run.py`): least-recently-used song of `music/` -> analyse -> plan from the seed -> **novelty gate** -> live render with the song's
+  audio -> QA -> commit -> clean up. Seed from `os.urandom` (or `--seed`), written into the MP4 comment and the variation report. Exactly one MP4 per run; temp files in
+  `.work/<run_id>/`, deleted on success (kept on a QA failure). `--draft` (960x540), `--limit-s N` (testing), `--replace-out` (delete the other mp4s in `out/`), `--keep-work`.
+- **Novelty gate:** the plan is previewed at 480x270 with 12 frames spread over the video; its fingerprint (hue histogram, stage genome, per-block object genome ids, motion summary,
+  12 dHashes) is compared with every earlier video in the registry; "too close" -> re-plan with a deterministic derived seed (max 4 re-plans). The *rendered* video's real fingerprint
+  is what gets stored. Cost: ~16-43 s per make (building 12 segments).
+- **QA gates** (`engine/make3/qa.py`): fps 30, audio present, A/V length within one frame, frame count = song length, no black sampled frames, no frozen run > 2 s, every hit within 0.6 frame
+  of a real beat, peak RAM < 3 GB. The v2 "no clipping" gate was dropped to a warning: the song's own audio is delivered untouched, so its peak is a fact about the song.
+- **Registry** is written only after QA passes: genomes, footage usage, the video fingerprint, the song's last-use time. Variation report + summary go to `reports/` (gitignored), not `out/`.
+- **`abc batch --count N`**: N independent makes into `out/batch/`, resumable through `.work/batch_state.json`.
+- **Footage rules per video:** stock is never used for the same word twice in one video (the second sung occurrence is always the 3D macro shot); of the blocks that *can* show stock
+  (first occurrence of a word with pool footage) a per-video 30-50 % share is also forced to the macro shot. With two passes this song ends at ~14-16 stock blocks of 52.
+- **CLIP (offline only):** `transformers` + `openai/clip-vit-base-patch32` (MIT), weights in `.cache/models/clip`. Used by `footage-grow --clip` (word must be top-k among the lexicon on most of
+  3 sampled frames) and `tools/clip_spotcheck.py`. A test asserts `abc make` never imports torch/transformers/the CLIP module.
+- **CLIP spot check of our objects** (6 builds x 26 words, prompt "a photo of a {word}"): top-1 **65 %** among the 26 song words (chance 3.8 %), top-5 92 %; across the whole 260-word
+  lexicon top-1 30 %, top-5 69 %. Strong: guitar, igloo, jelly, kangaroo, rocket, snake, unicorn (100 %); weak: turtle 0 %, zipper 0 %, volcano 17 %, yak 17 %, lemon 33 %, waterfall 33 %, x-ray 33 %.
+  Toy renders with googly eyes are far from CLIP's photos, so read this as a floor, not as human recognisability.
+- **Grammar fixes this round:** guitar (small upper bout, pinched waist, long neck), igloo (real brick geometry instead of per-vertex colour that aliased), T-rex (taller, bigger body, shorter tail),
+  rocket eyes (sized from the body width).
+
+### Lexicon from the songs of music/ (2026-11-29)
+- **Source:** `SUNO_30_SONGS.md` does not exist on this machine; you then added 10 songs to `music/`, so the vocabulary was **harvested from the audio**: Whisper (cached by file hash)
+  transcribes each song and the lyric finder reads every "X is for <name>" line. 11 songs analysed (10 new + the original): 8 yield all 26 letters; song 5 starts at "N" (Whisper
+  skipped the first half), song 3 misses 6 letters, song 6 misses Q. When you add the other 20 songs, run `tools/harvest_lyrics.py`, `tools/harvest_vocab.py`, `tools/build_lexicon.py`.
+- **Decoder:** the new MP3s begin with >64 KB of junk (cover art), which libsndfile/mpg123 reject; `engine/music/analysis.decode_audio` falls back to ffmpeg.
+- **Lyric finder:** an object name is the whole lowercase run after "for" up to the sound words ("yellow bus", "ice cream truck", "jack in the box", "x-ray fish"; Whisper capitalises
+  the sound words); "N's for nut" is read like "N is for nut"; an unknown name's letter is chosen between the sung letter and the word's initial by **alphabet order** (the next expected
+  letter wins), so "K is for night" and "N is for mouse" (singer's M) both land correctly.
+- **393 lexicon words** (260 old + 133 new + "x marks the spot", which your notes mention but the songs so far do not sing). Mapping: dedicated grammar 57 (incl. phrases built as their kind via
+  `build_as`: yellow bus -> bus, ice cream truck / fire truck -> truck, teddy bear -> bear, kitten -> cat, pony -> horse, taxi -> car, falcon -> eagle, ukulele -> guitar),
+  **emoji_extrude 264**, **generic_toy 68** (listed in `.work/lexicon_report.md`). Multi-word names are single entries.
+- **`emoji_extrude`** (`catalog/grammars/emoji_extrude.py`, `engine/emoji.py`): the word's Noto emoji (name lookup + `catalog/emoji_synonyms.yaml`) is parsed from SVG at build time and extruded layer
+  by layer with a sticker outline and the googly eyes; hue/chroma/lightness, depth, relief, bevel, outline, squash, eyes vary. Identity = the emoji silhouette (IoU >= 0.75 with the Noto outline).
+  Checked by building all 264 words x 2: 0 crashes, mean build 176 ms.
+- **Identity rules for every word** (`catalog/identity.yaml`): the 26 hand-written blocks stay; every other word gets a generated block: its own kind template (animals: legs/ears/tail; vehicles: tyres/windows;
+  fruit: part whitelist), `same_as` a kind (phrases share their kind's rules), or `same_as: _grammar_emoji_extrude`; generic_toy words only get "a body exists" (nothing more can be said).
+  Verified by building all 393 words x 2: 0 crashes, 4 first-pass failures (banana aspect, bus window count) which led to two relaxed templates, 0 after the fix.
+- **Approximate mappings you may want to veto** are listed in the report (e.g. cake -> birthday cake emoji, bee -> honeybee, wasp -> honeybee, queen -> princess, guava -> green apple, x marks the spot -> red cross mark).

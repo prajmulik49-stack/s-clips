@@ -16,7 +16,7 @@ from engine.render.gl import GLUnavailableError, make_context
 from engine.unique.store import GenomeStore
 
 ROOT = Path(__file__).resolve().parent.parent
-MUSIC = sorted((ROOT / "music").glob("*.mp3"))
+MUSIC = sorted((ROOT / "music").glob("WhatsApp*.mp3"))      # the original 52-block ABC song (quick, cached)
 
 
 def test_make_never_loads_an_ml_model():

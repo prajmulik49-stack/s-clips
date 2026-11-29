@@ -35,10 +35,16 @@ def load_rules() -> dict:
     return yaml.safe_load(IDENTITY_PATH.read_text("utf-8")) or {}
 
 
-def rules_for(word: str) -> dict | None:
+def rules_for(word: str, grammar: str | None = None) -> dict | None:
+    """Rules of one word, else the default rules of its grammar (``_grammar_<name>`` blocks), else None."""
     r = load_rules()
     key = word.lower().replace(" ", "").replace("-", "")
-    return r.get(key) or r.get(word.lower())
+    block = r.get(key) or r.get(word.lower()) or (r.get(f"_grammar_{grammar}") if grammar else None)
+    for _ in range(4):                                              # ``same_as: <other block>`` links (phrases share their kind's rules)
+        if not isinstance(block, dict) or "same_as" not in block:
+            break
+        block = r.get(block["same_as"]) or r.get(str(block["same_as"]).replace("-", ""))
+    return block
 
 
 # ───────────────────────── silhouettes ─────────────────────────
@@ -152,8 +158,25 @@ def analyse(built: Built) -> dict:
     return {"built": built, "stats": part_stats(built), "desc": None}
 
 
+def ref_iou(built: Built) -> float:
+    """IoU of the front silhouette of the build with the reference polygon (``meta["ref_poly"]``), both fitted to their bounding boxes."""
+    m = built.merged()
+    mask, _w, _h = view_mask(m.pos, m.idx, 0, 1)
+    poly = built.meta["ref_poly"]
+    x0, y0, x1, y1 = poly.bounds
+    h, w = mask.shape
+    img = np.zeros((h, w), np.uint8)
+    sx, sy = (w - 1) / max(x1 - x0, 1e-9), (h - 1) / max(y1 - y0, 1e-9)
+    for p in getattr(poly, "geoms", [poly]):
+        for ring, fill in [(p.exterior, 255)] + [(r, 0) for r in p.interiors]:
+            pts = np.array([[(x - x0) * sx, (y1 - y) * sy] for x, y in ring.coords], np.int32)
+            cv2.fillPoly(img, [pts], fill)
+    ref = img > 0
+    return float((mask & ref).sum() / max((mask | ref).sum(), 1))
+
+
 def check_analysed(an: dict, word: str) -> list[str]:
-    rules = rules_for(word)
+    rules = rules_for(word, an["built"].meta.get("grammar"))
     if not rules:
         return []
     bad: list[str] = []
@@ -179,6 +202,10 @@ def check_analysed(an: dict, word: str) -> list[str]:
         msg = _rel(stats, rel)
         if msg:
             bad.append(msg)
+    if rules.get("emoji_iou") and not bad and "ref_poly" in an["built"].meta:
+        iou = ref_iou(an["built"])
+        if iou < rules["emoji_iou"]:
+            bad.append(f"silhouette IoU with the emoji {iou:.2f} < {rules['emoji_iou']}")
     views = rules.get("views") or {}
     if views and not bad:                               # silhouettes are only worth computing when the parts already fit
         if an["desc"] is None:

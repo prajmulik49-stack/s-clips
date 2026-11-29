@@ -123,6 +123,7 @@ class BlockPlan:
     motion_g: dict = field(default_factory=dict)
     obj_hash: int | None = None
     notes: list[str] = field(default_factory=list)
+    build_word: str = ""            # the word the grammar builds (differs from ``word`` for phrases such as "ice cream truck")
 
     @property
     def beat_f(self) -> float:
@@ -191,7 +192,7 @@ def plan_stage(tree: SeedTree, store: GenomeStore | None, log: ParamLog) -> dict
 
 
 def plan_block(tree: SeedTree, k: int, letter: str, word: str, grammar: str, stage_g: dict, store: GenomeStore | None, log: ParamLog,
-               bpm: float, fp_fn=None, notes=None, timeline: Timeline | None = None) -> BlockPlan:
+               bpm: float, fp_fn=None, notes=None, timeline: Timeline | None = None, build_as: str | None = None) -> BlockPlan:
     base = f"video/block/{k}"
     nodes = {n: f"{base}/{n}" for n in ("object", "letter_upper", "letter_lower", "camera", "motion", "layout", "look", "macro", "caption")}
     hist = (lambda kind, w, gname, spec: store.history(kind, w, gname, spec)) if store else (lambda kind, w, gname, spec: np.zeros((0, spec.dim)))
@@ -226,7 +227,7 @@ def plan_block(tree: SeedTree, k: int, letter: str, word: str, grammar: str, sta
     gr = GRAMMARS[grammar]
     onode = tree.node(nodes["object"])
     oh = hist("object", word, grammar, gr.spec)
-    og, _ = choose(gr.spec, onode.rng, oh, gr.restrict(word), CAND_K)
+    og, _ = choose(gr.spec, onode.rng, oh, gr.restrict(build_as or word), CAND_K)
     ohash = None
     if fp_fn is not None:
         known = store.hashes("object", word) if store else []
@@ -236,7 +237,7 @@ def plan_block(tree: SeedTree, k: int, letter: str, word: str, grammar: str, sta
                 break
             if notes is not None:
                 notes.append(f"object {word}: hash too close to an earlier one, redrawn")
-            og, _ = choose(gr.spec, onode.rng, oh, gr.restrict(word), CAND_K_HERO)
+            og, _ = choose(gr.spec, onode.rng, oh, gr.restrict(build_as or word), CAND_K_HERO)
     log_genome(log, onode.path, gr.spec, og)
     # motion, layout, look, macro, caption: all sampled from their own nodes
     # motion: one genome per entity (no two letters share motion parameters), maximin against the registry history
@@ -265,7 +266,7 @@ def plan_block(tree: SeedTree, k: int, letter: str, word: str, grammar: str, sta
     with build_context(tree.node(nodes["caption"]), log):
         caption = draw_caption("caption", pal["accents"])
     return BlockPlan(k, letter, word, grammar, bpm, nodes, stage_g, camera_g, chosen[0], chosen[1], og, layout, timeline, look, enter, idle, action,
-                     macro, caption, mgs, ohash, notes or [])
+                     macro, caption, mgs, ohash, notes or [], build_as or word)
 
 
 def commit_plan(store: GenomeStore, plan: BlockPlan, video: str = "") -> None:

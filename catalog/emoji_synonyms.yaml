@@ -1,0 +1,100 @@
+# word -> Unicode emoji name (or a Noto codepoint) for words Unicode spells differently or only approximates.
+# Used by engine/emoji.py (find_emoji) for emoji_extrude. An approximation is fine for a toy, but it is listed in .work/lexicon_report.md
+# under "approximate" so you can veto it. Words with no sensible emoji are NOT listed here and fall back to generic_toy.
+bee: honeybee
+wasp: honeybee
+brush: paintbrush
+dandelion: blossom
+zinnia: blossom
+dentist: tooth
+dice: game die
+eyeball: eye
+eyeglasses: glasses
+hen: chicken
+iguana: lizard
+insect: bug
+jaguar: leopard
+jester: clown face
+karate: martial arts uniform
+king: crown
+krill: shrimp
+lifeguard: ring buoy
+muffin: cupcake
+nectarine: peach
+nectar: honey pot
+nickel: coin
+noisemaker: party popper
+ocean: water wave
+omelette: cooking
+orb: crystal ball
+pasta: spaghetti
+quarterback: american football
+queen: princess
+queen's crown: crown
+quill: feather
+reindeer: deer
+roof: house
+soup: pot of food
+tricycle: bicycle
+upright piano: musical keyboard
+village: houses
+vine: seedling
+vulture: bird
+woodpecker: bird
+falcon: eagle
+seabird: dove
+wallet: purse
+wax: candle
+yacht: sailboat
+yard: house with garden
+yoga: person in lotus position
+zither: banjo
+guava: green apple
+zebra finch: bird
+ice cream truck: ice cream
+fire truck: fire engine
+x-ray fish: tropical fish
+koi fish: tropical fish
+christmas tree: christmas tree
+jack in the box: gift
+ornament: sparkles
+olive oil: olive
+alligator: crocodile
+ufo: flying saucer
+donut: doughnut
+earth: globe showing europe-africa
+egret: bird
+emu: bird
+ostrich: bird
+quail: bird
+hippo: hippopotamus
+jacket: coat
+juice: beverage box
+ladybug: lady beetle
+mittens: gloves
+necklace: prayer beads
+noodles: steaming bowl
+piano: musical keyboard
+rhino: rhinoceros
+utensils: fork and knife
+viola: violin
+yam: roasted sweet potato
+yolk: cooking
+zucchini: cucumber
+xerus: chipmunk
+narwhal: whale
+kettle: teapot
+grasshopper: cricket
+ibex: goat
+ice cube: ice
+inchworm: worm
+ink: black nib
+knight: crossed swords
+newt: lizard
+cake: birthday cake
+bottle: baby bottle
+boat: sailboat
+glasses: glasses
+book: closed book
+box: package
+x marks the spot: cross mark

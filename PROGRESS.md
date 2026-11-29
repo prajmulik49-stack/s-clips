@@ -68,5 +68,5 @@ extra fonts (tools/more_fonts.py). Tests: tests/test_variety.py. Libraries grow 
 | M4 timeline + lexicon + lyric blocks + dance kids | done | `.work/m4_show_final.mp4` (+audio), `.work/m4_show_sheet_final.jpg`, `.work/m4_dance_*.jpg`, `tests/test_show.py` (11) |
 | M6 grammars for all 26 song words + recognisability check | done | `.work/m6_final_{1..4}.jpg`, `.work/recognise_matrix.json`, `tests/test_recognise.py` (37) |
 | M5 footage pool + repeat ladder | done | `.work/m4_show_sheet_m5b.jpg` (footage in the wipe), `tools/planner_sim.py`, `tests/test_footage.py` (9) |
-| M7 | not started | |
+| M7 abc make / QA / novelty gate / batch | done (full 1080p run + 5,000-video planner sim: see report) | `tests/test_make3.py` (5), `cli.py make`, `cli.py batch` |
 | section 0 (no constants, seed tree, audit, novelty gate) | done | `tests/test_core.py` (7), lint clean, `abc audit-variation` |
