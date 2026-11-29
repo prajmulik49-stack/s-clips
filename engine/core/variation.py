@@ -74,7 +74,8 @@ def report_path(video_or_report: Path) -> Path:
     p = Path(video_or_report)
     if p.suffix.lower() == ".json":
         return p
-    for cand in (p.with_name(p.stem + "_variation_report.json"), p.with_name("variation_report.json")):
+    from engine.config import ROOT
+    for cand in (ROOT / "reports" / f"{p.stem}_variation_report.json", p.with_name(p.stem + "_variation_report.json"), p.with_name("variation_report.json")):
         if cand.exists():
             return cand
     raise FileNotFoundError(f"no variation report next to {p}")

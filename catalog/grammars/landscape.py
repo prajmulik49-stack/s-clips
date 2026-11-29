@@ -13,8 +13,9 @@ from engine.core.consts import EPS, QUAD, QUARTER_TURN, RING_L, SEG_L, SEG_M, TA
 from engine.core.params import P
 from engine.creative import kit, shapes
 from engine.geom import primitives as prim
-from engine.geom.grammar import Built, Grammar, Part, hash3, hsv, normalise, register, vcolor
+from engine.geom.grammar import Built, Grammar, Part, hsv, normalise, register, vcolor
 from engine.geom.material import Material
+from engine.geom.mesh import merge
 from engine.unique.genome import Spec
 
 KINDS = ["igloo", "volcano", "waterfall"]
@@ -58,34 +59,30 @@ class Landscape(Grammar):
     # ── igloo ────────────────────────────────────────────────────────────────
     def _igloo(self, g, c1, c2, word):
         R = g["w"] * P((0.45, 0.55), "dome.r")
-        H = R * P((1.05, 1.3), "dome.h")
+        H = R * P((1.2, 1.5), "dome.h")
         th = np.linspace(0, np.pi / 2, RING_L // 2 + 2)
-        prof = [(0.0, 0.0), (R, 0.0)] + [(R * np.cos(t) ** (1.0 / g["round"]) if t < np.pi / 2 - EPS else 0.0, H * np.sin(t)) for t in th[1:]]
+        prof = [(0.0, 0.0), (R, 0.0)] + [(R * np.cos(t) if t < np.pi / 2 - EPS else 0.0, H * np.sin(t)) for t in th[1:]]
         prof[-1] = (0.0, H)
         dome = prim.lathe(np.array(prof), SEG_L, cap_ends=True)
         rows = int(g["rows"])
-        seed = P((1, 9999), "br.seed", integer=True)
-        line_rgb = np.array(tuple(P((0.42, 0.6), "br.line") * x for x in c1))
-        brick = np.array(c1)
-        shade = P((0.04, 0.1), "br.shade")
-        line_w = P((0.06, 0.12), "br.lw")
-        per_row = P((11.0, 16.0), "br.per")
-
-        def bricks(pos, nrm):
-            row = np.clip(pos[:, 1] / max(H, EPS) * rows, 0, rows - EPS)
-            ri = np.floor(row)
-            ang = np.arctan2(pos[:, 2], pos[:, 0]) / TAU + 0.5
-            n_in_row = np.maximum(np.floor(g["w"] * per_row * np.cos(np.clip(ri / rows, 0, 1) * np.pi / 2 * P((0.792, 1.008), "k76c103"))), QUAD)
-            col = ang * n_in_row + ri * 0.5
-            fr, fc = row - ri, col - np.floor(col)
-            edge = (fr < line_w) | (fc < line_w * P((1.408, 1.792), "k79c50"))
-            jitter = (hash3(np.stack([np.floor(col), ri, np.zeros_like(ri)], 1), seed) - 0.5) * shade
-            return np.where(edge[:, None], line_rgb, brick + jitter[:, None])
-        vcolor(dome, bricks)
-        out = [Part(dome, kit.matte("dome.mat"), "body")]
+        mortar = tuple(P((0.45, 0.65), "br.mortar") * x for x in c1)
+        dome = dome.colored(mortar)
+        meshes = [dome]
+        for r in range(rows):                               # real bricks: rows of rounded blocks on the dome, offset row by row
+            th = (r + 0.5) / rows * (np.pi / 2) * P((0.9, 0.97), "br.span")
+            rr, yy = R * np.cos(th), H * np.sin(th)
+            n_r = max(int(round(TAU * rr / (R * P((0.3, 0.4), "br.w")))), QUAD)
+            bh = H * (np.pi / 2) / rows * P((0.8, 0.9), "br.h")
+            pitch = np.degrees(np.arctan2(R * np.sin(th), H * np.cos(th)))
+            for i in range(n_r):
+                a = TAU * (i + 0.5 * (r % 2)) / n_r
+                bw = TAU * rr / n_r * P((0.8, 0.9), "br.fill")
+                meshes.append(shapes.box((rr * np.cos(a), yy, rr * np.sin(a)), (bw, bh, R * P((0.08, 0.13), "br.d")), kit.tint(c1, "brick"), "brick", rnd=P((0.3, 0.5), "br.r"),
+                                         rot=(-pitch, P((79.2, 100.8), "k81c54") - np.degrees(a), 0.0)))
+        body_mesh = merge(meshes)
+        out = [Part(body_mesh, kit.matte("dome.mat"), "body")]
         tw, tl = R * g["door_w"] * P((1.1, 1.4), "tun.w"), R * g["tunnel_l"] * P((1.0, 1.4), "tun.l") + R * P((0.5, 0.7), "tun.base")
         tun = shapes.ell((0, 0.0, R * P((0.75, 0.9), "tun.z")), (tw, tw * P((0.85, 1.05), "tun.h"), tl / 2 * P((0.9, 1.1), "tun.d")), c1, "tunnel", e=(P((0.5, 0.8), "tun.e"), 1.0))
-        vcolor(tun, bricks)
         out.append(Part(tun, kit.matte("tun.mat"), "tunnel"))
         door_c = np.array([0.0, tw * P((0.1, 0.3), "door.y"), R * P((0.75, 0.9), "tun.z2") + tl / 2 * P((0.8, 0.95), "door.z")])
         out.append(Part(shapes.ell(door_c, (tw * P((0.6, 0.75), "door.w"), tw * P((0.6, 0.8), "door.h"), tw * P((0.12, 0.2), "door.d")), (P((0.04, 0.1), "dr.r"), P((0.05, 0.12), "dr.g"), P((0.1, 0.2), "dr.b")), "door"), kit.matte("door.mat"), "door"))

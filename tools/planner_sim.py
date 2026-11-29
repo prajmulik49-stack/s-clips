@@ -52,6 +52,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--videos", type=int, default=100)
     ap.add_argument("--ladder-only", type=int, default=0)
+    ap.add_argument("--no-render", action="store_true", help="accepted for clarity: the simulation never renders (no GL context is created)")
+    ap.add_argument("--log-every", type=int, default=100, help="progress line every N videos")
     a = ap.parse_args()
     music = sorted((ROOT / "music").glob("*.mp3"))[0]
     mm = analyze_music(music)
@@ -67,17 +69,23 @@ def main() -> None:
     for w in real.words():
         for x in real.windows(w):
             pool.add(Window(x.word_id, x.clip_id, x.path, x.start, x.length, x.license, x.author, x.page_url, x.offset))
-    times, rungs = [], []
+    times, rungs, cpu = [], [], []
     for v in range(a.videos):
         t = time.perf_counter()
+        c0 = time.process_time()
         show = Show(mm, 1000 + v, log=ParamLog(), store=store, pool=pool, video_id=f"sim{v}")
         plans = show.plan_all()
         show.commit_genomes(plans)
         show.commit()
         times.append(time.perf_counter() - t)
+        cpu.append(time.process_time() - c0)
         rungs.append([c.rung for c in show.footage.values()])
+        if (v + 1) % a.log_every == 0:
+            print(f"  .. {v + 1} videos, last {np.mean(times[-a.log_every:]):.2f}s/video (cpu {np.mean(cpu[-a.log_every:]):.2f}s)", flush=True)
     r = np.array(rungs)
-    print(f"planner: {a.videos} videos, {np.mean(times):.2f}s mean / {np.max(times):.2f}s max per video (limit 2 s)")
+    print(f"planner: {a.videos} videos, {np.mean(times):.2f}s wall mean / {np.max(times):.2f}s max / cpu {np.mean(cpu):.2f}s mean per video (limit 2 s); first 100: {np.mean(times[:100]):.2f}s, last 100: {np.mean(times[-100:]):.2f}s")
+    allr = np.array(rungs)
+    print("  total rung counts over the run: " + ", ".join(f"{k}={int((allr == k).sum())}" for k in range(1, 6)) + f"  ({allr.shape[1]} blocks per video)")
     for lo in range(0, a.videos, max(a.videos // 5, 1)):
         seg = r[lo:lo + max(a.videos // 5, 1)]
         print(f"  videos {lo:5d}-{lo + len(seg) - 1:5d}: rung shares " + " ".join(f"{k}:{(seg == k).mean() * 100:4.0f}%" for k in range(1, 6)))

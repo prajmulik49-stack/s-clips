@@ -116,17 +116,21 @@ def build_object(word: str = typer.Option(None, help="word id, e.g. a_apple"),
 
 @app.command("make")
 def make_cmd(music: str = typer.Option(None, help="music file (default: least recently used in music/)"),
-             seed: int = typer.Option(None, help="reproduce a run exactly (default: random)"),
-             cast: str = typer.Option("mixed", help="boys|girls|mixed"),
-             theme: str = typer.Option("any", help="animals|food|vehicles|any (lyric-free songs only)"),
-             pin: str = typer.Option("", help="e.g. A=apple,B=ball (lyric-free songs only)"),
-             target_minutes: float = typer.Option(None, help="instrumental songs only"),
+             seed: int = typer.Option(None, help="reproduce a run exactly (default: random from os.urandom)"),
              draft: bool = typer.Option(False, help="960x540"),
-             keep_work: bool = typer.Option(False, help="keep .work/<run>/ after success")) -> None:
-    """ONE command: song from music/ -> ONE finished video in out/. No questions asked."""
-    from engine.make.run import make
-    res = make(music, seed, cast, theme, pin, target_minutes, draft, keep_work)
-    if res is None:
+             limit_s: float = typer.Option(None, help="render only the first N seconds (testing)"),
+             keep_work: bool = typer.Option(False, help="keep .work/<run>/ after success"),
+             replace_out: bool = typer.Option(False, help="delete the other .mp4 files in out/ after success"),
+             out_dir: Path = typer.Option(None, help="default: out/"),
+             skip_gate: bool = typer.Option(False, help="skip the novelty gate (no preview render)")) -> None:
+    """ONE command: song from music/ -> ONE finished, never-repeating video in out/. No questions asked; no ML model is loaded."""
+    from engine.make3.run import make
+    res = make(seed, music, draft, limit_s, out_dir, keep_work, replace_out, skip_gate=skip_gate, log=typer.echo)
+    typer.echo(f"rungs {res.rungs}  macro share {res.macro_share}  stock blocks {res.stock_blocks}  re-plans {len(res.replans)}  plan {res.plan_s}s preview {res.preview_s}s "
+               f"render {res.render_s}s total {res.total_s}s")
+    for n in res.notes:
+        typer.echo(f"note: {n}")
+    if not res.ok:
         raise typer.Exit(1)
 
 
@@ -276,12 +280,13 @@ def footage_import(all_clips: bool = typer.Option(False, "--all", help="also imp
 
 @app.command("footage-grow")
 def footage_grow(word: str = typer.Option(..., help="word to find footage for, e.g. apple"), max: int = typer.Option(10, "--max", help="windows to add"),
-                 category: str = typer.Option("object"), clip: bool = typer.Option(False, help="CLIP check (ML model - disabled until approved)")) -> None:
+                 category: str = typer.Option("object"), clip: bool = typer.Option(False, help="offline CLIP filter: the word must be top-k among the catalog words"),
+                 clip_top_k: int = typer.Option(1, help="rank the word must reach with --clip")) -> None:
     """Search Pexels/Pixabay for one word (rate-limited, cached), download a few good clips, cut windows into the pool."""
     from engine.footage.grow import grow
     from engine.footage.pool import Pool
     pool = Pool()
-    n = grow(word, max, pool, category, clip, log=typer.echo)
+    n = grow(word, max, pool, category, clip, log=typer.echo, clip_top_k=clip_top_k)
     typer.echo(f"added {n} window(s) for '{word}'; pool has {pool.count()} total")
 
 
@@ -313,10 +318,25 @@ def plan() -> None:
 
 
 @app.command("batch")
-def batch() -> None:
-    """Resumable batch render — M6."""
-    typer.echo("`batch` is implemented in M6; not part of M0–M2.")
-    raise typer.Exit(2)
+def batch(count: int = typer.Option(..., help="videos to make"), draft: bool = typer.Option(False), out_dir: Path = typer.Option(Path("out/batch")),
+          limit_s: float = typer.Option(None, help="testing: first N seconds of each video")) -> None:
+    """Make N videos one after another (each a fresh random seed, each different from all earlier ones). Resumable: finished runs are listed in
+    .work/batch_state.json, so a restart with the same --count only makes the remainder."""
+    import json
+
+    from engine.make3.run import make
+    state_p = Path(".work/batch_state.json")
+    state = json.loads(state_p.read_text("utf-8")) if state_p.exists() else {"done": []}
+    todo = max(count - len(state["done"]), 0)
+    typer.echo(f"{len(state['done'])} done, {todo} to make")
+    for i in range(todo):
+        res = make(None, None, draft, limit_s, out_dir, log=typer.echo)
+        typer.echo(f"[batch {len(state['done']) + 1}/{count}] ok={res.ok} {res.path} rungs {res.rungs} {res.total_s}s")
+        if not res.ok:
+            raise typer.Exit(1)
+        state["done"].append({"path": res.path, "seed": res.seed, "total_s": res.total_s, "rungs": res.rungs})
+        state_p.parent.mkdir(exist_ok=True)
+        state_p.write_text(json.dumps(state, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

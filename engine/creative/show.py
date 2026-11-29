@@ -12,7 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from catalog.grammars import load_all
-from engine.core.consts import CAND_K, FPS, MIN_DANCE_FRAMES, MIN_LYRIC_LETTERS
+from engine.core.consts import CAND_K, FPS, MIN_DANCE_FRAMES, MIN_LYRIC_LETTERS, NOVELTY_FRAMES
 from engine.core.params import P, build_context
 from engine.core.seedtree import SeedTree
 from engine.core.variation import ParamLog
@@ -65,6 +65,7 @@ class Show:
         with build_context(self.tree.node("video/stagegroup"), self.log):
             self.group = P((3, 6), "blocks_per_stage", integer=True)
         self.stage_gs: dict[int, dict] = {}
+        self._plans: dict[int, object] = {}                       # block plans actually used (preview and render share them)
         self.segments = self._segments()
         self.footage: dict[int, Choice] = self._plan_footage()
 
@@ -98,16 +99,32 @@ class Show:
 
     # ── footage ladder (spec section 5) ─────────────────────────────────────
     def _plan_footage(self) -> dict[int, Choice]:
-        """One ladder choice per block, in song order; earlier choices of this video count as used for the later ones."""
+        """One ladder choice per block, in song order. Two per-video rules sit on top of the ladder:
+        * stock footage is never used for the same word twice in one video (the second sung occurrence is always the 3D macro shot);
+        * of the blocks that could show stock (first occurrence of a word that has pool footage), a per-video share of 30-50 % (sampled)
+          is rendered as the 3D macro shot as well - chosen at random from the seed tree."""
         out: dict[int, Choice] = {}
-        extra: dict[str, list[tuple]] = {}
+        self.footage_why: dict[int, str] = {}
+        first: dict[str, int] = {}
+        for s in self.slots:
+            first.setdefault(norm(s.lyric.entry.word), s.k)
+        eligible = [k for w, k in first.items() if self.pool is not None and self.pool.windows(w)]
+        with build_context(self.tree.node("video/footage_plan"), self.log):
+            self.macro_share = P((0.3, 0.5), "macro_share")
+        n_macro = int(round(self.macro_share * len(eligible)))
+        rng = self.tree.node("video/footage_plan").rng
+        macro = {int(k) for k in rng.choice(eligible, size=n_macro, replace=False)} if n_macro else set()
         for s in self.slots:
             wid = norm(s.lyric.entry.word)
-            ch = choose_footage(wid, self.pool, self.tree.node(f"video/block/{s.k}/footage").rng, extra.get(wid)) if self.pool is not None else Choice(MACRO_RUNG, None, BASE_ID)
-            out[s.k] = ch
-            self.log.record(f"video/block/{s.k}/footage/rung", ch.rung)
-            if ch.triple:
-                extra.setdefault(wid, []).append(ch.triple)
+            if self.pool is None or first[wid] != s.k:
+                out[s.k], why = Choice(MACRO_RUNG, None, BASE_ID), "second occurrence of the word" if self.pool is not None else "no pool"
+            elif s.k in macro:
+                out[s.k], why = Choice(MACRO_RUNG, None, BASE_ID), "per-video macro share"
+            else:
+                out[s.k] = choose_footage(wid, self.pool, self.tree.node(f"video/block/{s.k}/footage").rng)
+                why = "ladder" if out[s.k].window is not None else "no footage in the pool"
+            self.footage_why[s.k] = why
+            self.log.record(f"video/block/{s.k}/footage/rung", out[s.k].rung)
         return out
 
     def commit(self) -> None:
@@ -120,9 +137,10 @@ class Show:
 
     def footage_report(self) -> list[str]:
         lines = [f"block {k:2d} {self.slots[k].lyric.letter} {self.slots[k].lyric.word:10s} rung {c.rung} ({RUNG_NAMES[c.rung]})"
-                 + (f"  {c.window.clip_id} {c.variant_id}" if c.window else "") for k, c in self.footage.items()]
+                 + (f"  {c.window.clip_id} {c.variant_id}" if c.window else f"  [{self.footage_why[k]}]") for k, c in self.footage.items()]
         counts = {r: sum(c.rung == r for c in self.footage.values()) for r in RUNG_NAMES}
-        return [*lines, "rungs: " + ", ".join(f"{r}={n}" for r, n in counts.items())]
+        why = {w: sum(v == w for v in self.footage_why.values()) for w in sorted(set(self.footage_why.values()))}
+        return [*lines, "rungs: " + ", ".join(f"{r}={n}" for r, n in counts.items()), f"macro share {self.macro_share:.2f}; reasons: {why}"]
 
     def credits(self) -> str:
         seen, out = set(), []
@@ -152,6 +170,9 @@ class Show:
                                         seg.slot.bpm, fp_fn=None, timeline=seg.slot.timeline))
         return plans
 
+    def used_plans(self) -> list:
+        return [self._plans[k] for k in sorted(self._plans)]
+
     def commit_genomes(self, plans: list) -> None:
         from engine.creative.director import commit_plan
         if self.store is not None:
@@ -161,6 +182,8 @@ class Show:
 
     def block_plan(self, seg: Segment, tr: ToyRenderer, ga: GL):
         s = seg.slot
+        if s.k in self._plans:
+            return self._plans[s.k]
         from engine.geom.grammar import GRAMMARS
         from engine.render.objects3d import fingerprint_object
         ent = s.lyric.entry
@@ -168,8 +191,10 @@ class Show:
 
         def fp(genome):
             return fingerprint_object(ga, tr, gr, genome, ent.word)
-        return plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
+        plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
                           fp_fn=fp, timeline=s.timeline)
+        self._plans[s.k] = plan
+        return plan
 
     # ── rendering ───────────────────────────────────────────────────────────
     def renderer(self, seg: Segment, tr: ToyRenderer, ga: GL, gb: GL):
@@ -178,6 +203,21 @@ class Show:
             plan = self.block_plan(seg, tr, ga)
             return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
         return DanceScene(tr, self.tree, self.log, ga, gb, self.mm, self.stage_genome(seg.stage_idx), seg.f0, seg.f1, key=seg.key, title=seg.title)
+
+    def preview(self, tr: ToyRenderer, ga: GL, gb: GL, k: int = NOVELTY_FRAMES) -> list[np.ndarray]:
+        """``k`` RGB frames spread evenly over the whole video (for the novelty gate), rendered at the size of ``ga``; builds each segment once."""
+        out: list[np.ndarray] = []
+        cur: tuple[Segment, object] | None = None
+        for f in sorted(int((i + 0.5) * self.total_frames / k) for i in range(k)):
+            seg = next(sg for sg in self.segments if sg.f0 <= f < sg.f1)
+            if cur is None or cur[0] is not seg:
+                if cur is not None:
+                    cur[1].release()
+                cur = (seg, self.renderer(seg, tr, ga, gb))
+            out.append(np.ascontiguousarray(cur[1].render(f - seg.f0)[::-1, :, :3]))
+        if cur is not None:
+            cur[1].release()
+        return out
 
     def frames(self, tr: ToyRenderer, ga: GL, gb: GL, f_from: int = 0, f_to: int | None = None):
         """Yield ``(frame_number, nv12 buffer)`` for the requested absolute range, one segment's renderer alive at a time."""

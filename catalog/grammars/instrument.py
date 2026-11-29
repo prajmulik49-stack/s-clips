@@ -25,8 +25,8 @@ class Instrument(Grammar):
     required_parts = ("body", "neck", "string")
     spec = Spec([
         P(KINDS, "kind", w=0.0001), P(STYLES, "style", w=1.0),
-        P((0.42, 0.52), "upper_w"), P((0.52, 0.64), "lower_w"), P((0.38, 0.48), "upper_h"), P((0.5, 0.62), "lower_h"), P((0.8, 0.95), "waist", w=0.6), P((0.08, 0.14), "depth", w=0.5),
-        P((0.4, 0.55), "neck_l"), P((0.12, 0.16), "neck_w", w=0.6), P((5, 9), "frets", integer=True, w=0.5), P((0.18, 0.26), "head_l", w=0.5), P((0.0, 1.0), "pickguard", w=0.4),
+        P((0.3, 0.36), "upper_w"), P((0.4, 0.48), "lower_w"), P((0.28, 0.34), "upper_h"), P((0.38, 0.46), "lower_h"), P((0.8, 0.95), "waist", w=0.6), P((0.08, 0.14), "depth", w=0.5),
+        P((0.8, 1.0), "neck_l"), P((0.09, 0.12), "neck_w", w=0.6), P((5, 9), "frets", integer=True, w=0.5), P((0.18, 0.24), "head_l", w=0.5), P((0.0, 1.0), "pickguard", w=0.4),
         P((0.0, 1.0), "tilt", w=0.4), P((0.0, 1.0), "burst", w=0.5),
         P.hue([(0.0, 1.0)], "hue1"), P.hue([(0.0, 1.0)], "hue2"), P((0.5, 1.0), "sat1", w=0.5), P((0.5, 1.0), "val1", w=0.5), P((0.0, 1.0), "wood", w=0.8),
         P((0.85, 1.3), "eye_scale", w=0.5), P((0.85, 1.25), "eye_gap", w=0.4), P((-0.7, 0.7), "pupil_x", w=0.2), P((-0.6, 0.5), "pupil_y", w=0.2),
@@ -46,7 +46,7 @@ class Instrument(Grammar):
         D = g["depth"] * (P((0.5, 0.7), "el.thin") if elec else 1.0)
         uw, lw, uh, lh = g["upper_w"], g["lower_w"], g["upper_h"], g["lower_h"]
         lower_c = np.array([0.0, lh, 0.0])
-        upper_c = np.array([0.0, lh + uh - min(lh, uh) * P((0.03, 0.1), "waist.ov") * (2.0 - g["waist"]), 0.0])
+        upper_c = np.array([0.0, lh + uh - min(lh, uh) * P((0.3, 0.5), "waist.ov"), 0.0])       # the bouts overlap by a third: a clear waist
         out: list[Part] = []
         body_meshes = []
         for c, rx, ry in ((lower_c, lw, lh), (upper_c, uw, uh)):

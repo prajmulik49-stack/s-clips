@@ -155,6 +155,8 @@ class ObjectLathe(Grammar):
         ti = int(np.clip(g["eye_y"] * (RING_L - 1), 0, RING_L - 1))
         rr = float(r0[ti])
         eye_r = P((0.1, 0.14), "eye.base") * g["eye_scale"] * max(P((0.55, 0.65), "eye.lo"), min(P((1.2, 1.4), "eye.hi"), rr * 2.0))
+        if kind == "rocket":                                 # a rocket is slim: size its eyes from the body width, not the ring radius
+            eye_r = Wd * P((0.17, 0.24), "rk.eye") * g["eye_scale"]
         eye_pos = np.array([0.0, float(rings[ti][0, 1]), rr * P((0.9, 0.96), "eye.z") + eye_r * P((0.2, 0.3), "eye.out")])
         out, ep, er, eg, s = normalise(out, eye_pos, eye_r, eye_r * P((2.1, 2.45), "eye.gapk"))
         return Built(out, ep, er, eg, pupil=(g["pupil_x"], g["pupil_y"]), meta={"scale": s, "word": word})

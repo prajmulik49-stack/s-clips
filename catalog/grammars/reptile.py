@@ -206,8 +206,10 @@ class Reptile(Grammar):
     def _dinosaur(self, g, c1, c2, belly, word):
         plan, s = g["plan"], g["size"]
         quad = plan != "trex"
-        leg = g["leg_len"] * P((1.2, 1.6), "lift.k") * (P((0.704, 0.896), "k209c56") if quad else P((1.056, 1.344), "k209c73"))
+        leg = g["leg_len"] * P((1.2, 1.6), "lift.k") * (P((0.704, 0.896), "k209c56") if quad else P((1.056, 1.344), "k209c73") * (P((1.35, 1.7), "trex.leg") if plan == "trex" else 1.0))
         bl, bh, bw = P((0.9, 1.1), "b.l") * s, P((0.5, 0.65), "b.h") * s * g["stout"], P((0.4, 0.55), "b.w") * s
+        if plan == "trex":                                       # the t-rex is a big upright animal, not a long low one
+            bh, bw = bh * P((1.2, 1.4), "trex.bh"), bw * P((1.15, 1.3), "trex.bw")
         pitch = 0.0 if quad else P((8.0, 22.0), "b.pitch")
         body_c = np.array([0.0, leg + bh / 2, 0.0])
         body = shapes.ell(body_c, (bw / 2, bh / 2, bl / 2), c1, "body", e=(P((0.8, 1.0), "b.e"), 1.0), rot=(-pitch, 0, 0))
@@ -235,7 +237,7 @@ class Reptile(Grammar):
                     out.append(Part(shapes.cone_at((sgn * hw * P((0.55, 0.7), "tooth.x"), head_c[1] - hh * P((0.2, 0.3), "tooth.y"), z), hw * P((0.06, 0.09), "tooth.r"), hh * P((0.2, 0.32), "tooth.h"),
                                                    (P((0.92, 1.0), "tooth.c"),) * 3, "tooth", rot=(HALF_TURN, 0, 0)), kit.matte("tooth.mat"), "tooth"))
         # tail: heavy, tapering, slightly lifted
-        tl = bl * (P((0.5, 0.7), "k237c19") + P((0.5, 0.8), "k237c25") * g["tail_len"]) * P((0.8, 1.0), "tail.k")
+        tl = bl * (P((0.5, 0.7), "k237c19") + P((0.5, 0.8), "k237c25") * g["tail_len"]) * P((0.8, 1.0), "tail.k") * (P((0.55, 0.7), "trex.tail") if plan == "trex" else 1.0)
         root = body_c + np.array([0.0, -bh * P((0.0, 0.1), "tail.y0"), -bl * P((0.4, 0.46), "tail.z0")])
         tail = np.array([root, root + [0, bh * P((-0.1, 0.1), "tail.a"), -tl * P((0.2904, 0.3696), "k239c79")], root + [P((-0.1, 0.1), "tail.sx") * tl, bh * P((-0.05, 0.25), "tail.b"), -tl * P((0.5808, 0.7392), "k239c165")],
                          root + [P((-0.15, 0.15), "tail.ex") * tl, bh * P((0.0, 0.4), "tail.c"), -tl]])

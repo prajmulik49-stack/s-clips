@@ -17,7 +17,7 @@ from engine.unique import genome as G
 
 DB = ROOT / "registry.sqlite"
 HISTORY_WINDOW = 2000          # genomes of one (kind, word, grammar) a new pick is compared against: the most recent ones (keeps planning O(1) per video)
-KIND_WINDOW = {"camera": 400, "motion": 600}     # kinds that add dozens of genomes per video get a shorter window
+KIND_WINDOW: dict[str, int] = {}                 # per-kind overrides of HISTORY_WINDOW (camera and motion use the full 2,000 too)
 
 
 def window_of(kind: str) -> int:
@@ -38,6 +38,7 @@ class GenomeStore:
             id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, kind TEXT, word TEXT, grammar TEXT,
             genome TEXT, vec BLOB, dhash TEXT)""")
         self.con.execute("CREATE INDEX IF NOT EXISTS genomes_word ON genomes(kind, word, grammar)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS music_use (sha TEXT PRIMARY KEY, path TEXT, last_used REAL, uses INTEGER)")
         self.con.execute("CREATE TABLE IF NOT EXISTS videos (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, fingerprint TEXT)")
         self._cache: dict[tuple, np.ndarray] = {}
 
@@ -98,6 +99,14 @@ class GenomeStore:
         if key in self._cache:
             h = np.vstack([self._cache[key], v.astype(np.float64)[None, :]])
             self._cache[key] = h[-window_of(kind):] if len(h) > 2 * window_of(kind) else h
+
+    def music_last_used(self, sha: str) -> float:
+        r = self.con.execute("SELECT last_used FROM music_use WHERE sha=?", (sha,)).fetchone()
+        return float(r[0]) if r else 0.0
+
+    def mark_music(self, sha: str, path: str) -> None:
+        self.con.execute("INSERT INTO music_use (sha, path, last_used, uses) VALUES (?,?,?,1) ON CONFLICT(sha) DO UPDATE SET last_used=?, uses=uses+1", (sha, path, time.time(), time.time()))
+        self.con.commit()
 
     def add_video(self, video: str, fingerprint_json: str) -> None:
         self.con.execute("INSERT INTO videos (ts, video, fingerprint) VALUES (?,?,?)", (time.time(), video, fingerprint_json))
