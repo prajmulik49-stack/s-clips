@@ -8,7 +8,7 @@ from engine.make import registry, variety
 from engine.make.plan import draw_plan
 from engine.music.analysis import analyze_music
 
-SONGS = sorted((ROOT / "music").glob("*.mp3"))
+SONGS = sorted((ROOT / "music").glob("WhatsApp*.mp3"))      # the original full-alphabet song
 needs_song = pytest.mark.skipif(not SONGS, reason="needs a song in music/")
 
 

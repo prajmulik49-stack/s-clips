@@ -7,7 +7,7 @@ from engine.make.plan import NEVER, draw_plan
 from engine.music.analysis import analyze_music
 from engine.stock import runtime as RT
 
-SONGS = sorted((ROOT / "music").glob("*.mp3"))
+SONGS = sorted((ROOT / "music").glob("WhatsApp*.mp3"))      # the original full-alphabet song
 needs_song = pytest.mark.skipif(not SONGS, reason="needs a song in music/")
 
 
