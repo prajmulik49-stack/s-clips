@@ -46,7 +46,7 @@ from engine.render.yuv import YuvPacker
 
 
 class Block3D:
-    def __init__(self, tr: ToyRenderer, plan: BlockPlan, tree: SeedTree, log: ParamLog | None, gl_a: GL, gl_b: GL):
+    def __init__(self, tr: ToyRenderer, plan: BlockPlan, tree: SeedTree, log: ParamLog | None, gl_a: GL, gl_b: GL, footage=None):
         self.tr, self.plan, self.gl_a, self.gl_b = tr, plan, gl_a, gl_b
         ctx = tr.ctx
         node = lambda n: tree.node(plan.nodes[n])  # noqa: E731
@@ -76,6 +76,8 @@ class Block3D:
         font = next(p for p in font_paths() if p.stem == c.font)
         self.cap_tex, self.cap_aspect = make_texture(ctx, [(f"{plan.letter.upper()}{c.sep}{plan.letter.lower()}", c.colors[0]), (plan.word, c.colors[1])], c.px, font, c.stroke)
         self.W, self.H = gl_a.W, gl_a.H
+        self.footage = footage                                       # FootageShot (ladder rungs 1-4) or None = 3D macro shot (rung 5)
+        self.foot_tex = ctx.texture((self.W, self.H), 3) if footage is not None else None
         self.out_tex = ctx.texture((self.W, self.H), RGBA)
         self.out_fbo = ctx.framebuffer([self.out_tex])
         self._buf = np.empty((self.H, self.W, RGBA), np.uint8)
@@ -227,6 +229,11 @@ class Block3D:
                 y = max(lay.cap_y + lay.cap_bob * np.sin(f / self.beat * TAU), CAP_FLOOR + h / 2)
                 tr.draw_overlay(self.cap_tex, 0.0, y, w, h, 1.0, lay.cap_roll)
             ga.end()
+        if wu > 0.0 and self.footage is not None:
+            fr = self.footage.frame(max(f - self.f_wipe, 0))
+            self.foot_tex.write(np.ascontiguousarray(fr[::-1]).tobytes())
+            tr.composite(ga.tex, self.foot_tex, wt, pl.layout.wipe_kind, self.out_fbo, 0.0)
+            return
         if wu > 0.0:
             mac = pl.macro
             tm = f - self.f_wipe
@@ -243,6 +250,9 @@ class Block3D:
             p.gpu.release()
         release_parts(self.obj_parts)
         self.cap_tex.release()
+        if self.footage is not None:
+            self.footage.close()
+            self.foot_tex.release()
         self.yuv.release()
         self.out_fbo.release()
         self.out_tex.release()

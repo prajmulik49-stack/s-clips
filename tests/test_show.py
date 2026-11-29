@@ -56,11 +56,9 @@ def test_lexicon_exact_alias_fuzzy_and_unknown_never_fail():
 
 
 def test_every_lexicon_grammar_exists():
-    import catalog.grammars.animal_toy  # noqa: F401
-    import catalog.grammars.fruit_round  # noqa: F401
-    import catalog.grammars.object_lathe  # noqa: F401
-    import catalog.grammars.vehicle  # noqa: F401
+    import catalog.grammars
     from engine.geom.grammar import GRAMMARS
+    catalog.grammars.load_all()
     assert {e.grammar for e in load_lexicon().entries} <= set(GRAMMARS)
 
 

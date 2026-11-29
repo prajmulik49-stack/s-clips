@@ -20,6 +20,7 @@ import cv2  # noqa: E402
 
 from engine.core.consts import FPS  # noqa: E402
 from engine.creative.show import Show  # noqa: E402
+from engine.footage.pool import Pool  # noqa: E402
 from engine.music.analysis import analyze_music  # noqa: E402
 from engine.render.encode import FrameSink  # noqa: E402
 from engine.render.gl import GL  # noqa: E402
@@ -35,10 +36,13 @@ def main() -> None:
     ap.add_argument("--h", type=int, default=1080)
     ap.add_argument("--msaa", type=int, default=4)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--pool", action="store_true", help="use the footage pool + repeat ladder (and record the usage)")
+    ap.add_argument("--commit", action="store_true", help="with --pool: write the usage to registry.sqlite")
     a = ap.parse_args()
     music = sorted((ROOT / "music").glob("*.mp3"))[0]
     mm = analyze_music(music)
-    show = Show(mm, a.seed)
+    pool = Pool() if a.pool else None
+    show = Show(mm, a.seed, pool=pool, video_id=f"m4{a.tag}-{a.seed}")
     last = show.slots[min(a.blocks, len(show.slots)) - 1]
     f_to = last.f1
     print("\n".join(show.describe()[: a.blocks + 3]))
@@ -46,7 +50,7 @@ def main() -> None:
     gb = GL(a.w, a.h, a.msaa, ctx=ga.ctx)
     tr = ToyRenderer(ga)
     out = ROOT / ".work" / f"m4_show{a.tag}.mp4"
-    sink = FrameSink(out, a.w, a.h, FPS, None, audio=music, audio_ss=0.0, audio_t=f_to / FPS, comment=f"abc-engine v3 seed={a.seed}")
+    sink = FrameSink(out, a.w, a.h, FPS, None, audio=music, audio_ss=0.0, audio_t=f_to / FPS, comment=f"abc-engine v3 seed={a.seed}. {show.credits()}"[:3000])
     marks = {}
     t0 = time.time()
     n = 0
@@ -56,6 +60,8 @@ def main() -> None:
         if f % 45 == 0:
             marks[f] = None
     sink.close()
+    if a.commit:
+        show.commit()
     wall = time.time() - t0
     # contact sheet from the encoded video
     cap = cv2.VideoCapture(str(out))

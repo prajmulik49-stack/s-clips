@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import functools
 import math
+from functools import lru_cache
 from pathlib import Path
 
 import mapbox_earcut as earcut
@@ -20,14 +21,23 @@ from engine.geom.mesh import Mesh, smooth_normals
 
 
 def font_paths() -> list[Path]:
-    """Every font available to the engine: ``fonts/`` (drop yours here) and the bundled ``assets/fonts/``."""
+    """Every font available to the engine: ``fonts/`` (drop yours here) and the bundled ``assets/fonts/``. Scanned once per process
+    (``font_paths.cache_clear()`` after adding fonts)."""
+    return list(_scan_fonts())
+
+
+@lru_cache(maxsize=1)
+def _scan_fonts() -> tuple[Path, ...]:
     found: dict[str, Path] = {}
     for d in (ROOT / "assets/fonts", ROOT / "fonts"):
         if d.exists():
             for p in sorted(d.iterdir()):
                 if p.suffix.lower() in (".ttf", ".otf"):
                     found[p.stem.lower()] = p
-    return [found[k] for k in sorted(found)]
+    return tuple(found[k] for k in sorted(found))
+
+
+font_paths.cache_clear = _scan_fonts.cache_clear  # type: ignore[attr-defined]
 
 
 class _FlatPen(BasePen):

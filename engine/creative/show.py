@@ -21,7 +21,12 @@ from engine.creative.dance_scene import DanceScene
 from engine.creative.director import plan_block
 from engine.creative.schedule import Slot, schedule_blocks
 from engine.creative.stage import STAGE_SPEC
-from engine.lexicon import Lexicon, load_lexicon
+from engine.footage.ladder import MACRO_RUNG, RUNG_NAMES, Choice
+from engine.footage.ladder import choose as choose_footage
+from engine.footage.pool import Pool
+from engine.footage.shot import FootageShot
+from engine.footage.variant import BASE_ID, Variant, realise
+from engine.lexicon import Lexicon, load_lexicon, norm
 from engine.music.lyrics import LyricBlock, find_lyric_blocks, grid_blocks
 from engine.render.gl import GL
 from engine.render.toy import ToyRenderer
@@ -46,10 +51,10 @@ class Segment:
 
 
 class Show:
-    def __init__(self, mm, seed: int, lex: Lexicon | None = None, log: ParamLog | None = None, store=None):
+    def __init__(self, mm, seed: int, lex: Lexicon | None = None, log: ParamLog | None = None, store=None, pool: Pool | None = None, video_id: str = ""):
         self.mm, self.tree, self.log = mm, SeedTree(seed), log if log is not None else ParamLog()
         self.lex = lex or load_lexicon()
-        self.store = store
+        self.store, self.pool, self.video_id = store, pool, video_id
         words = [w for w in mm.words]
         self.lyrics: list[LyricBlock] = find_lyric_blocks(words, self.lex) if words else []
         self.lyric_mode = len({b.letter for b in self.lyrics}) >= MIN_LYRIC_LETTERS
@@ -61,6 +66,7 @@ class Show:
             self.group = P((3, 6), "blocks_per_stage", integer=True)
         self.stage_gs: dict[int, dict] = {}
         self.segments = self._segments()
+        self.footage: dict[int, Choice] = self._plan_footage()
 
     # ── planning ────────────────────────────────────────────────────────────
     def stage_genome(self, idx: int) -> dict:
@@ -90,6 +96,69 @@ class Show:
             segs.append(Segment("dance", cur, self.total_frames, key=f"video/dance{len(segs)}", stage_idx=len(self.slots) // self.group))
         return segs
 
+    # ── footage ladder (spec section 5) ─────────────────────────────────────
+    def _plan_footage(self) -> dict[int, Choice]:
+        """One ladder choice per block, in song order; earlier choices of this video count as used for the later ones."""
+        out: dict[int, Choice] = {}
+        extra: dict[str, list[tuple]] = {}
+        for s in self.slots:
+            wid = norm(s.lyric.entry.word)
+            ch = choose_footage(wid, self.pool, self.tree.node(f"video/block/{s.k}/footage").rng, extra.get(wid)) if self.pool is not None else Choice(MACRO_RUNG, None, BASE_ID)
+            out[s.k] = ch
+            self.log.record(f"video/block/{s.k}/footage/rung", ch.rung)
+            if ch.triple:
+                extra.setdefault(wid, []).append(ch.triple)
+        return out
+
+    def commit(self) -> None:
+        """Record this video's footage usage in the registry (call after the video rendered successfully)."""
+        if self.pool is None:
+            return
+        for k, ch in self.footage.items():
+            if ch.window is not None:
+                self.pool.record_use(ch.window, ch.variant_id, self.video_id)
+
+    def footage_report(self) -> list[str]:
+        lines = [f"block {k:2d} {self.slots[k].lyric.letter} {self.slots[k].lyric.word:10s} rung {c.rung} ({RUNG_NAMES[c.rung]})"
+                 + (f"  {c.window.clip_id} {c.variant_id}" if c.window else "") for k, c in self.footage.items()]
+        counts = {r: sum(c.rung == r for c in self.footage.values()) for r in RUNG_NAMES}
+        return [*lines, "rungs: " + ", ".join(f"{r}={n}" for r, n in counts.items())]
+
+    def credits(self) -> str:
+        seen, out = set(), []
+        for c in self.footage.values():
+            if c.window and c.window.clip_id not in seen:
+                seen.add(c.window.clip_id)
+                out.append(f"{c.window.author or 'unknown'} ({c.window.source}) {c.window.page_url}".strip())
+        return "Footage: " + "; ".join(out) if out else ""
+
+    def _shot(self, seg: Segment, plan, ga: GL):
+        ch = self.footage.get(seg.slot.k)
+        if ch is None or ch.window is None:
+            return None
+        node = self.tree.node(f"video/block/{seg.slot.k}/footage/variant")
+        with build_context(node, self.log):
+            params = realise(Variant.parse(ch.variant_id))
+        n = max(seg.slot.timeline.frames["n"] - seg.slot.timeline.frames["wipe"], 1)
+        return FootageShot(ch.window, params, ga.W, ga.H, n)
+
+    def plan_all(self) -> list:
+        """Plan every block (genomes, motion, layout, timeline ...) WITHOUT building or rendering anything - the planner alone."""
+        plans = []
+        for seg in self.segments:
+            if seg.kind == "block":
+                ent = seg.slot.lyric.entry
+                plans.append(plan_block(self.tree, seg.slot.k, seg.slot.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log,
+                                        seg.slot.bpm, fp_fn=None, timeline=seg.slot.timeline))
+        return plans
+
+    def commit_genomes(self, plans: list) -> None:
+        from engine.creative.director import commit_plan
+        if self.store is not None:
+            with self.store.batch():
+                for p in plans:
+                    commit_plan(self.store, p, self.video_id)
+
     def block_plan(self, seg: Segment, tr: ToyRenderer, ga: GL):
         s = seg.slot
         from engine.geom.grammar import GRAMMARS
@@ -106,7 +175,8 @@ class Show:
     def renderer(self, seg: Segment, tr: ToyRenderer, ga: GL, gb: GL):
         """Build the renderer for one segment (caller releases it)."""
         if seg.kind == "block":
-            return Block3D(tr, self.block_plan(seg, tr, ga), self.tree, self.log, ga, gb)
+            plan = self.block_plan(seg, tr, ga)
+            return Block3D(tr, plan, self.tree, self.log, ga, gb, footage=self._shot(seg, plan, ga))
         return DanceScene(tr, self.tree, self.log, ga, gb, self.mm, self.stage_genome(seg.stage_idx), seg.f0, seg.f1, key=seg.key, title=seg.title)
 
     def frames(self, tr: ToyRenderer, ga: GL, gb: GL, f_from: int = 0, f_to: int | None = None):

@@ -262,3 +262,24 @@ M3 at 1080p MSAA4 (h264_qsv, user's jobs running): 124 frames, 28.8-31.6 fps end
   needs your explicit OK first (see the report).
 - **Weak spots after review (honest):** guitar body still reads blobbier than a guitar; igloo is a low dome; yak is mostly a dark horned animal with a skirt;
   t-rex is small; rocket eyes are tiny. The word is identifiable by parts, less so by pure silhouette at thumbnail size.
+
+### v3 M5 - footage pool + repeat ladder (2026-11-29)
+- **Policy change, as your v3 §5 asks:** a *persistent* footage pool (`footage/<word>/`, gitignored, windows + licence data in `registry.sqlite`) replaces the v2 rule
+  "download at run time, store nothing". Delete `footage/` and the `footage_*` tables any time and the engine falls back to the 3D macro shot.
+- **Pool** (`engine/footage/pool.py`): a *window* = a 2.6 s slice of a pooled 720p clip with source, id, author, page url and licence. `abc footage-import` put the 38
+  approved windows of the v2 stored library into the pool without any download (igloo has none; quilt got 3 via `footage-grow`).
+- **`abc footage-grow --word W --max N`** (`engine/footage/grow.py`): Pexels + Pixabay search through the existing rate-limited, 24 h-cached client; only landscape,
+  >= 720p, >= 4 s clips whose title/tags name the word; dark clips rejected; up to 3 non-overlapping high-motion windows (no hard cut) cut to 1280x720 30 fps; the
+  raw download is deleted. Live run: quilt +3 windows from one clip; igloo found no clip passing the filters. **The CLIP check is an ML model, so it is OFF**
+  (`--clip` refuses with a message until you approve and install it).
+- **Variants** (`engine/footage/variant.py`): mirror x crop 1.00-1.18 (4 steps) x pan direction (4) x speed 0.9-1.1 (3) x colour grade (4) = **384 cells per window**;
+  the numbers inside a cell are sampled per video (logged), so a re-used cell still looks slightly different.
+- **Ladder** (`engine/footage/ladder.py`): 1 unused clip -> 2 unused window -> 3 unused variant -> 4 least-recently-used triple -> 5 3D macro shot. Choices made earlier in the
+  same video count as used (every word is sung twice). Usage is written to `footage_usage` only when a video completes (`Show.commit`).
+- **Rendering:** a block's last shot (the wipe) shows the chosen footage when rungs 1-4 apply (`FootageShot`: decode, mirror, crop+pan, speed, LUT colour grade),
+  otherwise the 3D macro scene. Credits of the used clips go into the MP4 comment; `Show.footage_report()` prints the rung of every block.
+- **Findings from building it:** all windows cut from one clip shared `start = 0`, so the uniqueness key silently dropped two of three (found by the live run; window
+  identity is now the source start time, playback offset separate); float HSV grading was 5x slower than 8-bit LUTs; the planner was 5 s/video (per-row commits, repeated
+  font scans) and is now ~1.8 s/video.
+- **Honest limit:** the pool is thin. 41 windows over 25 words (1-3 each) means a typical word reaches rung 3 (variants) from the second video on, and the first rung-4 reuse
+  comes after a few hundred videos. More footage needs `footage-grow` runs (a little at a time, per the API terms).

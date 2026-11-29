@@ -135,9 +135,16 @@ def reads_mask(font: Path, ch: str, bucket: str, mask) -> bool:
     return _ops_mem[key]
 
 
+_LEGIBLE: dict[tuple, list[Path]] = {}
+
+
 def legible_fonts(ch: str) -> list[Path]:
-    """Fonts that have the glyph and pass the OCR gate for it."""
-    return [f for f in font_paths() if has_glyph(f, ch) and is_legible(f, ch)]
+    """Fonts that have the glyph and pass the OCR gate for it (memoised per process and font set)."""
+    fonts = font_paths()
+    key = (ch, tuple(p.stem for p in fonts))
+    if key not in _LEGIBLE:
+        _LEGIBLE[key] = [f for f in fonts if has_glyph(f, ch) and is_legible(f, ch)]
+    return list(_LEGIBLE[key])
 
 
 def check_all(chars: str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", log=print) -> dict:

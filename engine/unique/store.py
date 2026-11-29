@@ -66,13 +66,28 @@ class GenomeStore:
         return int(self.con.execute(q, a).fetchone()[0])
 
     # ── writes ──────────────────────────────────────────────────────────────
+    def batch(self):
+        """``with store.batch():`` - every add inside commits once at the end (a video commits ~400 rows)."""
+        import contextlib
+
+        @contextlib.contextmanager
+        def cm():
+            self._defer = True
+            try:
+                yield
+            finally:
+                self._defer = False
+                self.con.commit()
+        return cm()
+
     def add(self, kind: str, word: str, grammar: str, spec: G.Spec, genome: G.Genome, dhash: int | None = None,
             video: str = "") -> None:
         v = G.encode(spec, genome).astype(np.float32)
         self.con.execute("INSERT INTO genomes (ts, video, kind, word, grammar, genome, vec, dhash) VALUES (?,?,?,?,?,?,?,?)",
                          (time.time(), video, kind, word, grammar, json.dumps(genome, default=_jsonable), v.tobytes(),
                           None if dhash is None else f"{dhash:016x}"))
-        self.con.commit()
+        if not getattr(self, "_defer", False):
+            self.con.commit()
         key = (kind, word, grammar, spec.dim)
         if key in self._cache:
             self._cache[key] = np.vstack([self._cache[key], v.astype(np.float64)[None, :]])

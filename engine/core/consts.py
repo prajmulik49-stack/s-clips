@@ -90,3 +90,10 @@ POSE_LIMITS = {"yaw": (-35.0, 35.0), "turn": (-40.0, 40.0), "lean": (-25.0, 30.0
                "htilt": (-25.0, 25.0), "sh_x": (-60.0, 150.0), "sh_z": (-10.0, 150.0), "el": (0.0, 130.0), "hip_x": (-45.0, 75.0), "hip_z": (-10.0, 40.0),
                "kn": (0.0, 110.0), "hop": (0.0, 0.2), "sway": (-0.15, 0.15)}
 RECOGNISE_TRIES = 4             # micro redraws of a build that fails its identity rules (engine/geom/recognise.py)
+
+# footage engine (spec section 5)
+FOOTAGE_ZOOM = (1.0, 1.18)       # variant crop range
+FOOTAGE_SPEED = (0.9, 1.1)       # variant speed range
+VARIANT_BINS = {"zoom": 4, "pan": 4, "speed": 3, "grade": 4}
+FOOTAGE_WINDOW_S = 2.6           # one pooled window (matches the v2 cuts)
+FOOTAGE_W, FOOTAGE_H = 1280, 720

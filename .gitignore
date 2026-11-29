@@ -25,3 +25,5 @@ manifests/
 *.mp4
 *.sqlite
 .history/
+
+footage/

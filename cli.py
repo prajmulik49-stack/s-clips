@@ -265,6 +265,36 @@ def qa(video: Path) -> None:
         raise typer.Exit(1)
 
 
+@app.command("footage-import")
+def footage_import(all_clips: bool = typer.Option(False, "--all", help="also import clips the v2 review did not approve")) -> None:
+    """Put the v2 stored stock windows (assets/stock, approved ones) into the v3 footage pool - no downloads."""
+    from engine.footage.pool import Pool
+    pool = Pool()
+    n = pool.import_v2(approved_only=not all_clips)
+    typer.echo(f"imported {n} window(s); pool now has {pool.count()} window(s) for {len(pool.words())} word(s)")
+
+
+@app.command("footage-grow")
+def footage_grow(word: str = typer.Option(..., help="word to find footage for, e.g. apple"), max: int = typer.Option(10, "--max", help="windows to add"),
+                 category: str = typer.Option("object"), clip: bool = typer.Option(False, help="CLIP check (ML model - disabled until approved)")) -> None:
+    """Search Pexels/Pixabay for one word (rate-limited, cached), download a few good clips, cut windows into the pool."""
+    from engine.footage.grow import grow
+    from engine.footage.pool import Pool
+    pool = Pool()
+    n = grow(word, max, pool, category, clip, log=typer.echo)
+    typer.echo(f"added {n} window(s) for '{word}'; pool has {pool.count()} total")
+
+
+@app.command("footage-report")
+def footage_report() -> None:
+    """Windows per word and usage counts."""
+    from engine.footage.pool import Pool
+    pool = Pool()
+    for w, n in sorted(pool.words().items()):
+        typer.echo(f"{w:14s} windows {n:3d}  uses {len(pool.usage(w))}")
+    typer.echo(f"total {pool.count()} window(s)")
+
+
 @app.command("audit-variation")
 def audit_variation(a: Path, b: Path, limit: float = typer.Option(0.01, help="max fraction of identical creative parameters")) -> None:
     """Compare two videos' variation reports (v3 spec §0.7): fails when more than 1 % of continuous creative parameters match."""
