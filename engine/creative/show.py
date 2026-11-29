@@ -11,11 +11,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-import catalog.grammars.animal_toy  # noqa: F401
-import catalog.grammars.fruit_round  # noqa: F401
-import catalog.grammars.generic_toy  # noqa: F401
-import catalog.grammars.object_lathe  # noqa: F401
-import catalog.grammars.vehicle  # noqa: F401
+from catalog.grammars import load_all
 from engine.core.consts import CAND_K, FPS, MIN_DANCE_FRAMES, MIN_LYRIC_LETTERS
 from engine.core.params import P, build_context
 from engine.core.seedtree import SeedTree
@@ -30,6 +26,8 @@ from engine.music.lyrics import LyricBlock, find_lyric_blocks, grid_blocks
 from engine.render.gl import GL
 from engine.render.toy import ToyRenderer
 from engine.unique.store import choose
+
+load_all()
 
 
 @dataclass

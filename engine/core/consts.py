@@ -25,7 +25,7 @@ EPS = 1e-9
 
 # identity checks (kept deliberately loose: they reject broken builds, not unusual-but-valid designs)
 IDENTITY_ASPECT = (0.2, 3.6)       # max(bbox x, z) / bbox y after normalisation
-IDENTITY_MIN_PARTS = 2
+IDENTITY_MIN_PARTS = 1
 
 FULL_TURN = 360.0
 QUARTER_TURN = 90.0
@@ -89,3 +89,4 @@ CAP_MAX_H, CAP_FLOOR = 0.34, -0.96     # caption strip: max height and lowest ed
 POSE_LIMITS = {"yaw": (-35.0, 35.0), "turn": (-40.0, 40.0), "lean": (-25.0, 30.0), "twist": (-30.0, 30.0), "tilt": (-18.0, 18.0), "nod": (-25.0, 30.0),
                "htilt": (-25.0, 25.0), "sh_x": (-60.0, 150.0), "sh_z": (-10.0, 150.0), "el": (0.0, 130.0), "hip_x": (-45.0, 75.0), "hip_z": (-10.0, 40.0),
                "kn": (0.0, 110.0), "hop": (0.0, 0.2), "sway": (-0.15, 0.15)}
+RECOGNISE_TRIES = 4             # micro redraws of a build that fails its identity rules (engine/geom/recognise.py)

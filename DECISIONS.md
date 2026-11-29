@@ -239,3 +239,26 @@ M3 at 1080p MSAA4 (h264_qsv, user's jobs running): 124 frames, 28.8-31.6 fps end
 - **Measured (1080p, user's jobs running):** intro + blocks A-D with the song's audio (28.6 s) rendered in 26.4 s = 32.6 fps end to end, peak RSS 538 MB,
   6,319 sampled creative parameters.
 - **Not yet (by plan):** A-Z recital letters, outro/goodbye, chorus confetti, the 3 other intro variants, letters-with-limbs, kids inside letter blocks.
+
+### v3 M6 - dedicated grammar for every one of the 26 song words + recognisability check (2026-11-29)
+- **Coverage:** all 26 song words now map to a dedicated grammar (none uses `generic_toy`). New grammars: `winged` (eagle, parrot, butterfly),
+  `reptile` (snake, turtle, frog, dinosaur: t-rex / stegosaurus / sauropod plans), `tentacle` (octopus, jellyfish), `machine` (motorcycle, built side-on),
+  `landscape` (igloo, volcano, waterfall), `object_box` (quilt, zipper, x-ray: ribs or hand, nose), `instrument` (guitar: acoustic / electric),
+  `biped_toy` (kangaroo). Extended: `animal_toy` (unicorn with a spiral horn, yak with a shaggy skirt, a long-legged horse), `object_lathe` (rocket, jelly).
+  **"jelly" is the wobbly dessert (a mould on a plate with a cherry)**, not a jellyfish - the song's sound word for it is "Wobble"; jellyfish is separate.
+- **Everything is still literal-free.** `engine/creative/shapes.py` holds shared helpers; `tools/auto_param.py` turns any leftover design number into a
+  +-12 % sampled range so the lint stays clean without hand-wrapping dozens of values. `catalog/grammars/__init__.py` auto-registers every grammar module.
+- **Recognisability check** (`engine/geom/recognise.py`, rules in `catalog/identity.yaml`; no ML): a build must satisfy its word's *identity rules* -
+  required part counts (an octopus has exactly 8 tentacles, a motorcycle 2 wheels), a part whitelist (an apple has only body/stem/leaf), part relations
+  ("head above body", "beak in front of head"), proportion ratios (a horse's legs at least 0.7x the body height, a long muzzle) and silhouette descriptors from the
+  front / side / top (aspect, fill, solidity, protrusions, holes, symmetry, top-heaviness). `Grammar.build` redraws the micro variation up to 4 times when a rule
+  fails; the last failures are recorded in `built.meta["recognition"]`, never silently accepted.
+- **Evidence it discriminates (not just passes):** first-try pass 99.7 % mean (min 96.7 %, waterfall). `tools/recognise_matrix.py` judges builds of word A by the rules of word B. Own-word acceptance 100 %,
+  other-word acceptance 0 % (n = 20 builds x 26 words x 26 rule sets). Getting there found real bugs: the T-rex had no legs; lemon and apple were
+  interchangeable (now: apple needs a stem, lemon none); snake rules accepted every quadruped (now: no legs/ears/wings); OpenCV `fillPoly` uses an even-odd
+  rule, which silently cancelled overlapping front/back faces in the silhouettes (replaced by a sampled rasteriser).
+- **What the check cannot tell you:** it proves a build has the parts and proportions that define the word and is distinguishable from the other 25. It
+  cannot judge whether a human sees an apple (colour/finish are free). A CLIP-style zero-shot model would be the next level of evidence; that is an ML model, so it
+  needs your explicit OK first (see the report).
+- **Weak spots after review (honest):** guitar body still reads blobbier than a guitar; igloo is a low dome; yak is mostly a dark horned animal with a skirt;
+  t-rex is small; rocket eyes are tiny. The word is identifiable by parts, less so by pure silhouette at thumbnail size.

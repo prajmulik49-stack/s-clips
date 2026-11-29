@@ -10,13 +10,13 @@ import numpy as np
 
 from engine.core.consts import EPS, HALF_TURN, RING_L, RING_XS, SEG_L, SEG_M, SEG_S, TAU
 from engine.core.params import P
-from engine.creative import kit, parts
+from engine.creative import kit, parts, shapes
 from engine.creative.recipe import shape_with_recipe
 from engine.geom import primitives as prim
 from engine.geom.grammar import Built, Grammar, Part, hash3, hsv, normalise, register, vcolor
 from engine.unique.genome import Spec
 
-KINDS = ["ball", "balloon", "cup", "drum"]
+KINDS = ["ball", "balloon", "cup", "drum", "rocket", "jelly"]
 BALL_PATTERNS = ["solid", "stripes", "panels", "dots", "wedges", "swirl"]
 ANY = P.hue([(0.0, 1.0)], "h")
 
@@ -41,6 +41,10 @@ class ObjectLathe(Grammar):
             r.update({"h": P((1.1, 1.3), "x"), "taper": P((0.12, 0.3), "x"), "pattern": ["solid", "stripes", "dots", "swirl"]})
         elif word == "cup":
             r.update({"h": P((0.85, 1.1), "x"), "taper": P((-0.25, -0.05), "x"), "pattern": ["solid", "stripes", "dots"]})
+        elif word == "rocket":
+            r.update({"h": P((1.5, 1.9), "x"), "w": P((0.45, 0.6), "x"), "taper": P((-0.05, 0.05), "x"), "pattern": ["solid", "stripes", "wedges"], "bands": P((2, 3), "x", integer=True)})
+        elif word == "jelly":
+            r.update({"h": P((0.8, 1.0), "x"), "w": P((1.0, 1.2), "x"), "taper": P((0.15, 0.3), "x"), "pattern": ["solid"], "gloss": P((0.8, 1.0), "x"), "sat": P((0.7, 1.0), "x"), "val": P((0.75, 1.0), "x")})
         else:
             r.update({"h": P((0.8, 0.95), "x"), "taper": P((-0.05, 0.05), "x"), "pattern": ["solid", "stripes", "wedges"]})
         return r
@@ -59,10 +63,19 @@ class ObjectLathe(Grammar):
             r0 = 0.5 * Wd * base * np.clip(1.0 - g["taper"] * (t - 0.5) * 2.0, P((0.3, 0.4), "wmin"), P((1.5, 1.8), "wmax"))
         elif kind == "cup":
             r0 = 0.5 * Wd * (P((0.78, 0.92), "cup.in") + (P((0.2, 0.32), "cup.out") - g["taper"] * P((0.3, 0.6), "cup.k")) * t) * np.clip(np.sin(np.pi * np.clip(t * P((1.0, 1.04), "cup.cap") + P((0.0, 0.02), "cup.off"), 0, 1)) ** P((0.15, 0.3), "cup.edge"), 0, 1)
+        elif kind == "rocket":
+            ns = P((0.68, 0.78), "rk.nose")
+            ogive = np.sqrt(np.clip(1.0 - (np.clip((t - ns) / (1.0 - ns), 0, 1)) ** P((1.6, 2.4), "rk.ogive"), 0, 1))
+            r0 = 0.5 * Wd * np.where(t > ns, ogive, 1.0) * (1.0 - P((0.1, 0.25), "rk.base") * np.clip((P((0.12, 0.2), "rk.bt") - t) / P((0.12, 0.2), "rk.bt2"), 0, 1)) + EPS
+        elif kind == "jelly":
+            r0 = 0.5 * Wd * np.clip(np.sin(np.pi * t) ** P((0.15, 0.3), "jl.edge"), 0, 1) * (1.0 - g["taper"] * (t - 0.5) * 2.0)
         else:
             r0 = 0.5 * Wd * np.clip(np.sin(np.pi * t) ** P((0.12, 0.25), "drum.edge"), 0, 1) * (1.0 - g["taper"] * (t - 0.5))
         phi = np.linspace(0, TAU, S, endpoint=False)
-        rings = [np.stack([r0[k] * np.cos(phi), np.full(S, H_ * tt), r0[k] * np.sin(phi)], 1) for k, tt in enumerate(t)]
+        flute = P((0.04, 0.09), "jl.flute") if kind == "jelly" else 0.0
+        n_fl = P((6, 12), "jl.n", integer=True) if kind == "jelly" else 1
+        fl = 1.0 + flute * np.cos(phi * n_fl)
+        rings = [np.stack([r0[k] * fl * np.cos(phi), np.full(S, H_ * tt), r0[k] * fl * np.sin(phi)], 1) for k, tt in enumerate(t)]
         body = prim.rings_to_mesh([np.array([0.0, 0.0, 0.0]), *rings, np.array([0.0, H_, 0.0])])
         body, _rec = shape_with_recipe(body, ["bend", "taper", "inflate", "squash"], "body.recipe", g["recipe_strength"] * P((0.1, 0.35), "recipe.k"), [1])
         pat, ps, amt = g["pattern"], g["pat_scale"], g["pat_amount"]
@@ -123,6 +136,22 @@ class ObjectLathe(Grammar):
                 band = kit.put(prim.torus(Wd * P((0.46, 0.5), "bd.r"), P((0.012, 0.022), "bd.t")) if hasattr(prim, "torus") else prim.capsule(P((0.01, 0.02), "bd.t"), P((0.0, 0.01), "bd.l"), SEG_S, 3),
                                (0, y, 0), (0, 0, 0), (1, 1, 1), "band", 0.0)
                 out.append(Part(band.colored(c3), kit.metal("bd.mat"), "band"))
+        elif kind == "rocket":
+            n_fin = P((3, 4), "fin.n", integer=True)
+            rb = Wd * P((0.42, 0.5), "fin.r")
+            for i in range(n_fin):
+                a = TAU * i / n_fin + P((-0.1, 0.1), "fin.j")
+                fl_ = Wd * P((0.35, 0.55), "fin.l")
+                out.append(Part(shapes.box((np.cos(a) * (rb + fl_ / 2), H_ * P((0.1, 0.16), "fin.y"), np.sin(a) * (rb + fl_ / 2)), (Wd * P((0.04, 0.07), "fin.t"), H_ * P((0.2, 0.3), "fin.h"), fl_), c2, "fin", rnd=P((0.2, 0.4), "fin.r2"),
+                                           rot=(0, P((79.2, 100.8), "k146c51") - np.degrees(a), 0)), kit.glossy("fin.mat"), "fin"))
+            wy = H_ * P((0.5, 0.62), "win.y")
+            wz = float(np.interp(wy / max(H_, EPS), t, r0)) * P((0.95, 1.0), "win.z")
+            out.append(Part(shapes.blob((0, wy, wz), Wd * P((0.12, 0.17), "win.r"), (P((0.5, 0.7), "win.cr"), P((0.8, 0.95), "win.cg"), P((0.95, 1.0), "win.cb")), "window"), kit.glossy("win.mat"), "window"))
+            out.append(Part(shapes.ring((0, wy, wz * P((0.98, 1.02), "wrim.z")), Wd * P((0.14, 0.19), "wrim.r"), Wd * P((0.02, 0.035), "wrim.t"), c3, "rim", plane="xy"), kit.metal("wrim.mat"), "window_rim"))
+            out.append(Part(shapes.cone_at((0, 0.0, 0), Wd * P((0.14, 0.2), "fl.r"), H_ * P((0.18, 0.28), "fl.h"), (P((0.95, 1.0), "fl.cr"), P((0.5, 0.7), "fl.cg"), P((0.05, 0.2), "fl.cb")), "flame", rot=(P((158.4, 201.6), "k151c205"), 0, 0)), kit.glow("fl.mat"), "flame"))
+        elif kind == "jelly":
+            out.append(Part(shapes.ell((0, -P((0.005, 0.02), "pl.y"), 0), (Wd * P((0.62, 0.78), "pl.w"), P((0.02, 0.04), "pl.h"), Wd * P((0.62, 0.78), "pl.d")), (P((0.9, 1.0), "pl.c"),) * 3, "plate"), kit.glossy("pl.mat"), "plate"))
+            out.append(Part(shapes.blob((0, H_ * P((0.97, 1.03), "ch.y"), 0), Wd * P((0.07, 0.1), "ch.r"), (P((0.75, 0.95), "ch.cr"), P((0.05, 0.15), "ch.cg"), P((0.05, 0.15), "ch.cb")), "cherry"), kit.glossy("ch.mat"), "cherry"))
         ti = int(np.clip(g["eye_y"] * (RING_L - 1), 0, RING_L - 1))
         rr = float(r0[ti])
         eye_r = P((0.1, 0.14), "eye.base") * g["eye_scale"] * max(P((0.55, 0.65), "eye.lo"), min(P((1.2, 1.4), "eye.hi"), rr * 2.0))

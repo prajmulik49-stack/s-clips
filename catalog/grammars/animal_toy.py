@@ -39,14 +39,21 @@ SPECIES: dict[str, dict] = {
             "trunk": ["none"], "b_len": P((0.95, 1.3), "x"), "leg_len": P((0.12, 0.25), "x"), "hue1": P.hue([(0.96, 1.02, 3), (0.0, 1.0, 1)], "h")},
     "cow": {"ear_type": ["round", "floppy"], "tail_type": ["thin_tuft"], "snout_len": P((0.2, 0.35), "x"), "horn": ["short", "curved", "none"],
             "mane": ["none"], "trunk": ["none"], "pattern": ["patches", "spots", "solid"], "b_len": P((1.0, 1.4), "x"), "hue1": ANY_HUE},
-    "horse": {"ear_type": ["pointy", "tall_pointy"], "tail_type": ["long", "bushy"], "snout_len": P((0.4, 0.6), "x"), "horn": ["none"],
-              "mane": ["ring", "none"], "trunk": ["none"], "leg_len": P((0.38, 0.55), "x"), "b_len": P((1.05, 1.4), "x"),
-              "neck": P((0.12, 0.25), "x"), "hue1": P.hue([(0.05, 0.10, 3), (0.0, 1.0, 1)], "h")},
+    "horse": {"ear_type": ["pointy", "tall_pointy"], "tail_type": ["long", "bushy"], "snout_len": P((0.5, 0.7), "x"), "horn": ["none"],
+              "mane": ["ring"], "trunk": ["none"], "leg_len": P((0.5, 0.65), "x"), "leg_thick": P((0.06, 0.09), "x"), "b_len": P((1.05, 1.35), "x"),
+              "b_h": P((0.55, 0.72), "x"), "b_w": P((0.45, 0.6), "x"), "h_size": P((0.5, 0.68), "x"), "h_wide": P((0.75, 0.95), "x"), "neck": P((0.22, 0.32), "x"),
+              "hue1": P.hue([(0.05, 0.10, 3), (0.0, 1.0, 1)], "h"), "pattern": ["solid", "socks", "gradient"]},
     "lion": {"ear_type": ["small_round", "round"], "tail_type": ["thin_tuft"], "snout_len": P((0.1, 0.25), "x"), "horn": ["none"],
              "mane": ["fluffy", "ring"], "trunk": ["none"], "hue1": P.hue([(0.09, 0.13, 3), (0.0, 1.0, 1)], "h")},
     "elephant": {"ear_type": ["big_round", "floppy"], "tail_type": ["thin_tuft", "stub"], "snout_len": P((0.0, 0.1), "x"), "horn": ["none"],
                  "mane": ["none"], "trunk": ["short", "long"], "ear_size": P((0.4, 0.6), "x"), "leg_thick": P((0.14, 0.2), "x"),
                  "b_h": P((0.85, 1.0), "x"), "hue1": P.hue([(0.58, 0.64, 3), (0.0, 1.0, 1)], "h")},
+    "unicorn": {"ear_type": ["pointy", "tall_pointy"], "tail_type": ["bushy", "long"], "snout_len": P((0.4, 0.6), "x"), "horn": ["none"], "mane": ["fluffy", "ring"], "trunk": ["none"],
+                "leg_len": P((0.38, 0.55), "x"), "b_len": P((1.05, 1.4), "x"), "neck": P((0.12, 0.25), "x"), "pattern": ["solid", "gradient"], "sat1": P((0.0, 0.3), "x"),
+                "val1": P((0.88, 1.0), "x"), "hue1": ANY_HUE, "sat2": P((0.35, 0.8), "x"), "val2": P((0.8, 1.0), "x")},
+    "yak": {"ear_type": ["round", "small_round"], "tail_type": ["thin_tuft"], "snout_len": P((0.15, 0.3), "x"), "horn": ["curved"], "mane": ["none"], "trunk": ["none"],
+            "b_h": P((0.8, 1.0), "x"), "b_len": P((1.0, 1.3), "x"), "leg_len": P((0.1, 0.22), "x"), "pattern": ["solid", "patches"],
+            "hue1": P.hue([(0.05, 0.1, 3), (0.0, 1.0, 1)], "h"), "sat1": P((0.2, 0.6), "x"), "val1": P((0.15, 0.45), "x")},
     "monkey": {"ear_type": ["round", "big_round"], "tail_type": ["long", "curly"], "snout_len": P((0.05, 0.18), "x"), "horn": ["none"],
                "mane": ["none"], "trunk": ["none"], "hue1": P.hue([(0.06, 0.10, 3), (0.0, 1.0, 1)], "h")},
     "tiger": {"ear_type": ["small_round", "round"], "tail_type": ["long"], "snout_len": P((0.12, 0.25), "x"), "horn": ["none"],
@@ -198,6 +205,21 @@ class AnimalToy(Grammar):
             out += parts.mane(g["mane"], head_c, ha, hb, hc, g["mane_size"] * hs * P((1.45, 1.75), "mane.k"), fur2, "mane")
         if g["trunk"] != "none":
             out.append(parts.trunk(g["trunk"], head_c, hb, hc, hs, fur, "trunk"))
+        if word == "unicorn":                                # one spiral horn on the forehead
+            hl_ = hs * P((0.6, 0.85), "uni.l")
+            horn = kit.put(parts.cone(hs * P((0.07, 0.1), "uni.r"), hl_, "unihorn"), head_c + [0, hb * P((0.82, 0.92), "uni.y"), hc * P((0.35, 0.5), "uni.z")], (P((10.0, 25.0), "uni.lean"), 0, 0), (1, 1, 1), "unihorn.put", 0.0)
+            gold, pearl = np.array(kit.tint(hsv(P((0.1, 0.15), "uni.h"), P((0.4, 0.8), "uni.s"), P((0.9, 1.0), "uni.v")), "unic")), np.array((P((0.93, 1.0), "uni.p"),) * 3)
+            band = P((5.0, 9.0), "uni.band")
+            vcolor(horn, lambda pos, nrm: np.where((np.sin((pos[:, 1] - head_c[1]) * band / max(hl_, EPS) * 2.0 + np.arctan2(pos[:, 0], pos[:, 2]) * 2.0) > 0)[:, None], gold, pearl))
+            out.append(Part(horn, kit.glossy("uni.mat"), "horn"))
+        if word == "yak":                                    # long shaggy skirt hanging from the belly
+            n_sk = P((6, 10), "yak.n", integer=True)
+            for i in range(n_sk):
+                side = -1.0 if i % 2 == 0 else 1.0
+                z = bl * (-P((0.352, 0.448), "k218c27") + P((0.704, 0.896), "k218c33") * (i // 2) / max(n_sk // 2 - 1, 1))
+                sk = kit.put(parts.sphere(RING_S, SEG_M), (side * bw * P((0.38, 0.48), "yak.x"), leg_len + bh * P((0.0, 0.2), "yak.y"), z), (0, 0, side * P((5.0, 15.0), "yak.t")),
+                             (bw * P((0.08, 0.13), "yak.w"), bh * P((0.28, 0.4), "yak.h"), bl * P((0.07, 0.11), "yak.d")), "yakskirt", 0.0)
+                out.append(Part(sk.colored(kit.tint(tuple(P((0.7, 0.9), "yak.dk") * x for x in fur), "yak.c")), kit.matte("yak.mat"), "fringe"))
         # eyes on the head front
         er = hs * P((0.15, 0.19), "eye.k") * g["eye_scale"]
         ey = head_c[1] + hb * (P((0.15, 0.25), "eye.low") + g["eye_y"] * P((0.5, 0.7), "eye.span"))

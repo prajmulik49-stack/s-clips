@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from engine.core.consts import IDENTITY_ASPECT, IDENTITY_MIN_PARTS
+from engine.core.consts import IDENTITY_ASPECT, IDENTITY_MIN_PARTS, RECOGNISE_TRIES
 from engine.core.params import build_context
 from engine.core.seedtree import Node, SeedTree
 from engine.core.variation import ParamLog
@@ -63,8 +63,16 @@ class Grammar:
     def build(self, g: Genome, word: str, node: Node | None = None, log: ParamLog | None = None) -> Built:
         from engine.creative.eyes import draw_eye_style
         node = node or SeedTree(0).node(f"build/{self.name}/{word}")
+        from engine.geom.recognise import check
         with build_context(node, log):
-            built = self._build(g, word)
+            problems: list[str] = []
+            for attempt in range(RECOGNISE_TRIES):          # a build that fails its identity rules is redrawn (fresh micro variation)
+                built = self._build(g, word)
+                problems = check(built, word)
+                if not problems:
+                    break
+            built.meta["recognition"] = problems
+            built.meta["recognition_tries"] = attempt + 1
             built.eye_style = draw_eye_style("eyes")
             es = built.eye_style
             built.eye_radius *= es.size_mul

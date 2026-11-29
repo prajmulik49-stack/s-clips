@@ -1,0 +1,114 @@
+# Identity rules: what must still be true for a build to READ as the word (engine/geom/recognise.py).
+# These are NOT looks - colours, patterns, proportions inside the ranges, ears, tails ... all stay free. They say what makes an apple an
+# apple. parts: {name: [min, max]} counts of named parts; relations: "A above|below|front|behind B", "A wider|taller|longer|narrower B"
+# (part centres / sizes); views: silhouette descriptor ranges of the whole object from the front (x-y), side (z-y) and top (x-z):
+# only: [names] is a whitelist of part names. aspect (w/h), fill, solidity, extremities (protrusions), holes, symmetry (left-right), mass_top (area share in the top third).
+# Written by hand for the user's 26 song words; add a block for any new word (words without a block are not checked).
+
+apple:
+  only: [body, stem, leaf, dimple]
+  parts: {body: [1, 1], stem: [1, 1]}
+  relations: ["stem above body"]
+  views: {front: {aspect: [0.7, 1.4], solidity: [0.7, 1.2], extremities: [1, 5]}, top: {aspect: [0.9, 1.1]}}
+lemon:
+  only: [body, leaf, tip]
+  parts: {body: [1, 1], stem: [0, 0], leg: [0, 0], bump: [0, 0], plate: [0, 0], cherry: [0, 0]}
+  views: {front: {aspect: [0.7, 1.5], solidity: [0.55, 1.2], extremities: [1, 4], symmetry: [0.65, 1.0]}, top: {aspect: [0.9, 1.1]}}
+butterfly:
+  parts: {wing: [4, 4], antenna: [2, 4], head: [1, 1], body: [1, 3]}
+  relations: ["head above body"]
+  views: {front: {aspect: [0.7, 1.7], symmetry: [0.6, 1.0], extremities: [3, 9]}, side: {aspect: [0.0, 0.5]}}
+car:
+  parts: {tyre: [4, 4], cabin: [1, 1], chassis: [1, 1], window: [1, 10]}
+  relations: ["cabin above chassis", "tyre below chassis"]
+  views: {side: {aspect: [1.3, 3.0]}, front: {symmetry: [0.6, 1.0]}}
+dinosaur:
+  parts: {tail: [1, 1], head: [1, 1], neck: [1, 1], leg: [2, 4], body: [1, 1], shell_rim: [0, 0], wing: [0, 0], bump: [0, 0]}
+  relations: ["tail behind body", "head front body"]
+  views: {side: {aspect: [1.1, 3.6]}, top: {aspect: [0.0, 0.7]}}
+eagle:
+  parts: {wing: [2, 14], beak: [1, 2], head: [1, 1], leg: [2, 2], tail: [3, 6]}
+  relations: ["head above body", "beak front head", "wing wider body"]
+  views: {front: {aspect: [1.1, 3.3], extremities: [3, 9]}}
+parrot:
+  parts: {wing: [2, 2], beak: [1, 2], head: [1, 1], leg: [2, 2], tail: [3, 6], crest: [0, 5]}
+  relations: ["head above body", "beak front head", "tail behind body"]
+  views: {front: {aspect: [0.35, 1.2]}}
+frog:
+  parts: {bump: [2, 2], leg: [4, 8], foot: [2, 4], mouth: [1, 1], head: [1, 1]}
+  relations: ["bump above body", "mouth front body"]
+  views: {front: {aspect: [1.0, 2.8]}, side: {aspect: [0.6, 1.6]}}
+guitar:
+  parts: {body: [1, 1], neck: [1, 1], headstock: [1, 1], string: [1, 1], bridge: [1, 1], fretboard: [1, 1]}
+  relations: ["neck above body", "headstock above neck", "neck narrower body"]
+  views: {front: {aspect: [0.2, 0.9], extremities: [2, 4]}, side: {aspect: [0.0, 0.35]}}
+horse:
+  parts: {leg: [4, 4], head: [1, 1], ear: [2, 2], tail: [1, 1], snout: [1, 1], horn: [0, 0], arm: [0, 0], pouch: [0, 0]}
+  relations: ["head above body", "head front body", "tail behind body", "ear above head"]
+  ratios: [{a: leg.y, b: body.y, range: [0.7, 3.0]}, {a: snout.z, b: head.z, range: [0.45, 3.0]}]
+  views: {side: {aspect: [0.8, 2.2]}}
+igloo:
+  parts: {body: [1, 1], tunnel: [1, 1], door: [1, 1]}
+  relations: ["tunnel front body", "door front tunnel"]
+  views: {front: {aspect: [1.1, 2.6], mass_top: [0.0, 0.4]}}
+jelly:
+  only: [body, plate, cherry]
+  parts: {body: [1, 1], plate: [1, 1], cherry: [1, 1]}
+  relations: ["cherry above body", "body above plate"]
+  views: {front: {aspect: [0.9, 2.3], fill: [0.3, 1.0]}}
+kangaroo:
+  parts: {leg: [4, 4], foot: [2, 2], arm: [2, 4], ear: [2, 2], tail: [1, 1], head: [1, 1], snout: [1, 1]}
+  relations: ["head above body", "tail behind body", "ear above head"]
+  views: {front: {aspect: [0.2, 0.9]}}
+motorcycle:
+  parts: {tyre: [2, 2], fork: [2, 4], tank: [1, 1], seat: [1, 1], headlight: [1, 1], engine: [1, 1], frame: [2, 6]}
+  relations: ["tank above engine", "tank above tyre"]
+  views: {front: {aspect: [1.0, 2.8], holes: [1, 8]}}
+nose:
+  parts: {nostril: [2, 2], tip: [1, 1], bridge: [1, 1], wing: [2, 2], body: [1, 1]}
+  relations: ["bridge above tip", "nostril front body", "nostril below bridge"]
+  views: {front: {aspect: [0.6, 1.7]}}
+octopus:
+  parts: {tentacle: [8, 8], body: [1, 1]}
+  relations: ["body above tentacle"]
+  views: {front: {aspect: [0.5, 3.6]}, top: {extremities: [7, 14]}}
+quilt:
+  only: [body, backing, binding]
+  parts: {binding: [4, 4], body: [1, 1], backing: [1, 1]}
+  views: {front: {aspect: [0.6, 1.7], fill: [0.6, 1.0]}, side: {aspect: [0.0, 0.55]}}
+rocket:
+  parts: {fin: [3, 4], window: [1, 1], flame: [1, 1], body: [1, 1]}
+  relations: ["window above fin", "body above flame"]
+  views: {front: {aspect: [0.2, 0.65]}, top: {extremities: [3, 9]}}
+snake:
+  parts: {body: [1, 1], head: [1, 1], leg: [0, 0], ear: [0, 0], wing: [0, 0], tail: [0, 0], foot: [0, 0], arm: [0, 0]}
+  relations: ["head above body"]
+  views: {front: {aspect: [0.25, 1.1], solidity: [0.3, 0.8]}}
+turtle:
+  parts: {body: [1, 1], head: [1, 1], leg: [4, 4], tail: [1, 1], shell_rim: [1, 1], neck: [1, 1]}
+  relations: ["body above leg", "head front body"]
+  views: {front: {aspect: [1.1, 2.8], fill: [0.45, 1.0]}, side: {aspect: [1.4, 3.5]}}
+unicorn:
+  parts: {horn: [1, 1], ear: [2, 2], leg: [4, 4], head: [1, 1], tail: [1, 1], arm: [0, 0], pouch: [0, 0]}
+  relations: ["horn above head", "head above body", "tail behind body"]
+  views: {side: {aspect: [0.8, 2.2]}}
+volcano:
+  parts: {body: [1, 1], lava: [3, 6], smoke: [2, 6]}
+  relations: ["smoke above body"]
+  views: {front: {aspect: [0.6, 2.0]}}
+waterfall:
+  parts: {water: [2, 12], pool: [1, 1], cliff: [1, 5], rock: [2, 8]}
+  relations: ["cliff above pool", "water above pool"]
+  views: {front: {aspect: [0.7, 2.2]}}
+x-ray:
+  only: [body, frame, bone, stand]
+  parts: {frame: [4, 4], bone: [1, 1], body: [1, 1], stand: [1, 1]}
+  views: {front: {aspect: [0.55, 1.5], fill: [0.6, 1.0]}, side: {aspect: [0.0, 0.4]}}
+yak:
+  parts: {horn: [2, 2], fringe: [6, 12], leg: [4, 4], ear: [2, 2], head: [1, 1], arm: [0, 0], pouch: [0, 0]}
+  relations: ["horn above head", "head above body"]
+  views: {side: {aspect: [0.8, 2.2]}}
+zipper:
+  parts: {teeth: [1, 1], slider: [1, 1], pull: [1, 1], stop: [1, 1], body: [1, 1]}
+  relations: ["pull below slider", "slider above stop"]
+  views: {front: {aspect: [0.2, 0.9], extremities: [2, 5]}, side: {aspect: [0.0, 0.4]}}

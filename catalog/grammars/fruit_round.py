@@ -43,7 +43,7 @@ SHAPES: dict[str, dict] = {
                "dtop": P((0.0, 0.06), "dt"), "stem": ["none", "knob", "stick"], "pattern": ["solid", "speckle", "blush"],
                "lobes": P([0, 0, 0, 4, 5], "l")},
     "lemon": {"h": P((0.85, 1.0), "h"), "taper": P((-0.1, 0.1), "t"), "round": P((0.6, 0.9), "r"), "belly": P((0.45, 0.55), "b"),
-              "dtop": P((0.0, 0.05), "dt"), "stem": ["none", "knob"], "pattern": ["solid", "speckle", "blush"]},
+              "dtop": P((0.0, 0.05), "dt"), "stem": ["none"], "pattern": ["solid", "speckle", "blush"]},
     "tomato": {"h": P((0.72, 0.95), "h"), "taper": P((-0.1, 0.1), "t"), "round": P((0.6, 0.9), "r"), "belly": P((0.45, 0.58), "b"),
                "dtop": P((0.05, 0.2), "dt"), "lobes": P([0, 0, 3, 4, 5], "l"), "stem": ["twig", "knob", "stick"]},
     "pear": {"h": P((1.15, 1.45), "h"), "taper": P((0.28, 0.55), "t"), "belly": P((0.3, 0.45), "b"), "stem": ["stick", "curved", "twig"]},
