@@ -283,3 +283,12 @@ M3 at 1080p MSAA4 (h264_qsv, user's jobs running): 124 frames, 28.8-31.6 fps end
   font scans) and is now ~1.8 s/video.
 - **Honest limit:** the pool is thin. 41 windows over 25 words (1-3 each) means a typical word reaches rung 3 (variants) from the second video on, and the first rung-4 reuse
   comes after a few hundred videos. More footage needs `footage-grow` runs (a little at a time, per the API terms).
+
+### Planner speed and history windows (2026-11-29)
+- The planner (all 52 blocks of a video: genomes, motion, layout, footage ladder, genome commits, no rendering) takes **~1.8 s per video on a quiet machine**. It was 5 s
+  before batching the registry commits, caching the font scan / legibility results and vectorising the Gower distance per column group.
+- A new pick is compared with the **most recent 2,000 genomes** of its (kind, word, grammar) (camera 400, motion 600), not the whole registry: per-video CPU time stays flat
+  as the registry grows instead of growing linearly. Trade-off: a genome can recur once it is older than the window; per-word object genomes (2 per video) are covered for
+  ~1,000 videos, camera/motion genomes only for a few videos.
+- Measured with your other jobs running (~80 % CPU busy) the same planner needs 4.5-6 s CPU per video, so the 2 s target holds only on an idle machine. The 5,000-video
+  *planner* simulation was not run to completion (the background run hung); 40 videos were. The 5,000-video *ladder* simulation did run: 7.5 s total.

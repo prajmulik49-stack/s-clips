@@ -16,6 +16,12 @@ from engine.config import ROOT
 from engine.unique import genome as G
 
 DB = ROOT / "registry.sqlite"
+HISTORY_WINDOW = 2000          # genomes of one (kind, word, grammar) a new pick is compared against: the most recent ones (keeps planning O(1) per video)
+KIND_WINDOW = {"camera": 400, "motion": 600}     # kinds that add dozens of genomes per video get a shorter window
+
+
+def window_of(kind: str) -> int:
+    return KIND_WINDOW.get(kind, HISTORY_WINDOW)
 
 
 def _path(path: Path | None = None) -> Path:
@@ -46,7 +52,7 @@ class GenomeStore:
             rows = self.con.execute("SELECT vec FROM genomes WHERE kind=? AND word=? AND grammar=?",
                                     (kind, word, grammar)).fetchall()
             vs = [np.frombuffer(r[0], np.float32).astype(np.float64) for r in rows]
-            vs = [v for v in vs if len(v) == spec.dim]
+            vs = [v for v in vs if len(v) == spec.dim][-window_of(kind):]
             self._cache[key] = np.stack(vs) if vs else np.zeros((0, spec.dim))
         return self._cache[key]
 
@@ -90,7 +96,8 @@ class GenomeStore:
             self.con.commit()
         key = (kind, word, grammar, spec.dim)
         if key in self._cache:
-            self._cache[key] = np.vstack([self._cache[key], v.astype(np.float64)[None, :]])
+            h = np.vstack([self._cache[key], v.astype(np.float64)[None, :]])
+            self._cache[key] = h[-window_of(kind):] if len(h) > 2 * window_of(kind) else h
 
     def add_video(self, video: str, fingerprint_json: str) -> None:
         self.con.execute("INSERT INTO videos (ts, video, fingerprint) VALUES (?,?,?)", (time.time(), video, fingerprint_json))

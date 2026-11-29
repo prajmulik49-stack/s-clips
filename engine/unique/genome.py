@@ -34,6 +34,11 @@ class Spec:
         self.weights = np.array([p.w for p in self.params], np.float64)
         self.lo = np.array([p.lo for p in self.params], np.float64)
         self.span = np.array([max(p.hi - p.lo, 1e-9) for p in self.params], np.float64)
+        self.i_h = np.flatnonzero(self.kinds == "h")                                  # column groups for the Gower distance
+        self.i_cat = np.flatnonzero((self.kinds == "c") | (self.kinds == "b"))
+        self.i_num = np.flatnonzero((self.kinds == "f") | (self.kinds == "i"))
+        self.w_h, self.w_cat, self.w_num = self.weights[self.i_h], self.weights[self.i_cat], self.weights[self.i_num]
+        self.w_total = float(self.weights.sum())
 
     @property
     def dim(self) -> int:
@@ -84,14 +89,18 @@ def decode(spec: Spec, v: np.ndarray) -> Genome:
 
 
 def distances(spec: Spec, v: np.ndarray, mat: np.ndarray) -> np.ndarray:
-    """Normalised Gower distance from vector ``v`` to every row of ``mat`` (N, D) -> (N,)."""
+    """Normalised Gower distance from vector ``v`` to every row of ``mat`` (N, D) -> (N,). Computed per column group (numeric / hue /
+    categorical) so no (N, D) temporary is rewritten in place."""
     mat = np.atleast_2d(mat)
-    d = np.abs(mat - v[None, :])
-    is_h = spec.kinds == "h"
-    is_cat = (spec.kinds == "c") | (spec.kinds == "b")
-    d[:, is_h] = np.minimum(d[:, is_h], 1.0 - d[:, is_h]) * 2.0
-    d[:, is_cat] = (d[:, is_cat] > 0.5).astype(np.float64)
-    return (d * spec.weights[None, :]).sum(1) / spec.weights.sum()
+    out = np.zeros(len(mat))
+    if spec.i_num.size:
+        out += np.abs(mat[:, spec.i_num] - v[spec.i_num]) @ spec.w_num
+    if spec.i_h.size:
+        d = np.abs(mat[:, spec.i_h] - v[spec.i_h])
+        out += (np.minimum(d, 1.0 - d) * 2.0) @ spec.w_h
+    if spec.i_cat.size:
+        out += (np.abs(mat[:, spec.i_cat] - v[spec.i_cat]) > 0.5).astype(np.float64) @ spec.w_cat
+    return out / spec.w_total
 
 
 def distance(spec: Spec, a: Genome, b: Genome) -> float:
