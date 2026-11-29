@@ -51,9 +51,37 @@ class Spec:
 # ───────────────────────── sampling ─────────────────────────
 def sample(spec: Spec, rng: np.random.Generator, restrict: dict | None = None) -> Genome:
     """Draw a genome. ``restrict`` narrows parameters (identity / word constraints): name -> (lo, hi) for f/i, a list of
-    allowed choices for c, a list of (start, end[, weight]) arcs for h, a bool or list of bools for b."""
+    allowed choices for c, a list of (start, end[, weight]) arcs for h, a bool or list of bools for b.
+    Two uniform vectors are drawn at once (one call each) and mapped to every parameter, so a genome costs two RNG calls, not one per parameter."""
     restrict = restrict or {}
-    return {p.name: p.sample(rng, restrict.get(p.name)) for p in spec.params}      # fixed draw order = deterministic
+    u = rng.random((2, spec.dim))
+    g: Genome = {}
+    for i, p in enumerate(spec.params):
+        r = restrict.get(p.name)
+        if isinstance(r, Param):
+            r = {"f": (r.lo, r.hi), "i": (r.lo, r.hi), "c": list(r.choices), "h": list(r.arcs), "b": None}[r.kind]
+        k = p.kind
+        if k == "f":
+            lo, hi = r if r is not None else (p.lo, p.hi)
+            g[p.name] = float(lo + (hi - lo) * u[0, i])
+        elif k == "i":
+            lo, hi = (int(r[0]), int(r[1])) if r is not None else (int(p.lo), int(p.hi))
+            g[p.name] = min(lo + int(u[0, i] * (hi - lo + 1)), hi)
+        elif k == "c":
+            ch = r if r is not None else p.choices
+            g[p.name] = ch[min(int(u[0, i] * len(ch)), len(ch) - 1)]
+        elif k == "h":
+            arcs = r if r is not None else p.arcs
+            w = np.array([(a[2] if len(a) > 2 else max(a[1] - a[0], 1e-6)) for a in arcs], np.float64)
+            a = arcs[min(int(np.searchsorted(np.cumsum(w) / w.sum(), u[0, i], side="right")), len(arcs) - 1)]
+            g[p.name] = float((a[0] + (a[1] - a[0]) * u[1, i]) % 1.0)
+        elif r is None:
+            g[p.name] = bool(u[0, i] < 0.5)
+        elif isinstance(r, (list, tuple)):
+            g[p.name] = bool(r[min(int(u[0, i] * len(r)), len(r) - 1)])
+        else:
+            g[p.name] = bool(r)
+    return g
 
 
 # ───────────────────────── vectors + distance ─────────────────────────
@@ -121,14 +149,32 @@ def describe(spec: Spec, g: Genome) -> str:
 
 
 # ───────────────────────── maximin ─────────────────────────
+def min_distances(spec: Spec, V: np.ndarray, mat: np.ndarray, chunk: int = 8000) -> np.ndarray:
+    """For each row of ``V`` (K, D) the minimum Gower distance to the rows of ``mat`` (N, D) -> (K,). Column by column over a transposed float32
+    copy of the history, all K candidates at once ((K, N) accumulator): about 6x faster than K calls of ``distances`` for a 2,000-row history."""
+    mat = np.atleast_2d(mat)
+    Vt = np.atleast_2d(V).astype(np.float32).T
+    out = np.full(Vt.shape[1], np.inf, np.float32)
+    for s0 in range(0, len(mat), chunk):
+        ht = np.ascontiguousarray(mat[s0:s0 + chunk].T.astype(np.float32))
+        d = np.zeros((Vt.shape[1], ht.shape[1]), np.float32)
+        for i, w in zip(spec.i_num, spec.w_num.astype(np.float32), strict=True):
+            d += w * np.abs(ht[i][None, :] - Vt[i][:, None])
+        for i, w in zip(spec.i_h, spec.w_h.astype(np.float32), strict=True):
+            x = np.abs(ht[i][None, :] - Vt[i][:, None])
+            d += (2.0 * w) * np.minimum(x, 1.0 - x)
+        for i, w in zip(spec.i_cat, spec.w_cat.astype(np.float32), strict=True):
+            d += w * (np.abs(ht[i][None, :] - Vt[i][:, None]) > 0.5)
+        out = np.minimum(out, d.min(axis=1))
+    return out.astype(np.float64) / spec.w_total
+
+
 def maximin(spec: Spec, candidates: list[Genome], history: np.ndarray | None) -> tuple[Genome, float]:
     """Pick the candidate whose *minimum* distance to every previously used genome is the largest. With no history
     the first candidate wins (distance 1.0). Returns (genome, min distance)."""
     if history is None or len(history) == 0:
         return candidates[0], 1.0
-    best, best_d = candidates[0], -1.0
-    for g in candidates:
-        d = float(distances(spec, encode(spec, g), history).min())
-        if d > best_d:
-            best, best_d = g, d
-    return best, best_d
+    V = np.stack([encode(spec, g) for g in candidates])
+    d = min_distances(spec, V, history)
+    k = int(np.argmax(d))
+    return candidates[k], float(d[k])

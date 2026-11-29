@@ -55,7 +55,7 @@ def main() -> None:
     ap.add_argument("--no-render", action="store_true", help="accepted for clarity: the simulation never renders (no GL context is created)")
     ap.add_argument("--log-every", type=int, default=100, help="progress line every N videos")
     a = ap.parse_args()
-    music = sorted((ROOT / "music").glob("*.mp3"))[0]
+    music = sorted((ROOT / "music").glob("WhatsApp*.mp3"))[0]
     mm = analyze_music(music)
     real = Pool()
     if a.ladder_only:
