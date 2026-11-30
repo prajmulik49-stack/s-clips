@@ -107,3 +107,15 @@ def test_make_end_to_end_is_deterministic_cleans_up_and_two_seeds_pass_the_audit
     assert _frame_hashes(va) != _frame_hashes(vb)
     r = audit(next(repa.glob("*_variation_report.json")), next(repb.glob("*_variation_report.json")))
     assert r["ok"] and r["identical_fraction"] < 0.01
+
+
+def test_probe_reads_non_ascii_metadata(tmp_path):
+    """Footage credits in the MP4 comment contain characters cp1252 cannot decode (author names); ffprobe output must be read as UTF-8."""
+    from engine.config import find_exe
+    ff = find_exe("ffmpeg")
+    if not ff:
+        pytest.skip("no ffmpeg")
+    out = tmp_path / "c.mp4"
+    subprocess.run([ff, "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=64x64:d=0.2:r=10", "-metadata", "comment=Clip by Zoë “Ψ” ” 鴀",
+                    "-pix_fmt", "yuv420p", str(out), "-y"], check=True)
+    assert probe(out)["streams"]

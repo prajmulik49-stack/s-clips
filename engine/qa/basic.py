@@ -16,7 +16,7 @@ def probe(video: Path) -> dict:
     if not exe:
         raise RuntimeError("ffprobe not found")
     r = subprocess.run([exe, "-v", "error", "-show_streams", "-show_format", "-of", "json",
-                        str(video)], capture_output=True, text=True, check=True)
+                        str(video)], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
     return json.loads(r.stdout)
 
 
