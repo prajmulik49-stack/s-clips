@@ -224,13 +224,13 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
     rep_dir.mkdir(parents=True, exist_ok=True)
     show.log.entity("video/seed", str(seed))
     show.log.save(rep_dir / f"{final.stem}_variation_report.json")
-    summary = {**{k: v for k, v in asdict(res).items() if k not in ("qa",)}, "path": str(final), "qa_checks": res.qa["checks"], "footage": show.footage_report()}
-    (rep_dir / f"{final.stem}_summary.json").write_text(json.dumps(summary, indent=1, default=str), encoding="utf-8")
     res.report = str(rep_dir / f"{final.stem}_variation_report.json")
     res.path, res.ok = str(final), True
     if not keep_work:
         shutil.rmtree(work, ignore_errors=True)
     res.total_s = round(time.time() - t_all, 1)
+    summary = {**{k: v for k, v in asdict(res).items() if k not in ("qa",)}, "path": str(final), "qa_checks": res.qa["checks"], "footage": show.footage_report()}
+    (rep_dir / f"{final.stem}_summary.json").write_text(json.dumps(summary, indent=1, default=str), encoding="utf-8")
     log(f"[make] done: {final.name}  {res.seconds_video:.0f}s video in {res.total_s:.0f}s  ({res.fps_render} fps render)  peak {res.peak_rss_mb:.0f} MB  {res.params} params")
     return res
 
