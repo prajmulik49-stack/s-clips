@@ -70,3 +70,8 @@ extra fonts (tools/more_fonts.py). Tests: tests/test_variety.py. Libraries grow 
 | M5 footage pool + repeat ladder | done | `.work/m4_show_sheet_m5b.jpg` (footage in the wipe), `tools/planner_sim.py`, `tests/test_footage.py` (9) |
 | M7 abc make / QA / novelty gate / batch | done (full 1080p run + 5,000-video planner sim: see report) | `tests/test_make3.py` (5), `cli.py make`, `cli.py batch` |
 | section 0 (no constants, seed tree, audit, novelty gate) | done | `tests/test_core.py` (7), lint clean, `abc audit-variation` |
+
+## 2026-11-30 — M7 + lexicon verified
+- Lexicon: 393 words from 11 songs, identity rules for all, 68 still `generic_toy` (DECISIONS.md).
+- Planner: ~1.4 s/video after vectorising sampling and maximin. 5,000-video `--no-render` simulation: 2.04 s wall / 1.76 s CPU mean per video; rungs 3=15,744, 4=59,188, 5=185,027 (pool of 41 windows is spent by video ~2,000).
+- Full 1080p `abc make` (302.8 s song, 9,084 frames, machine ~55% busy with other jobs): total 618 s = plan 9.6 s + preview/gate 93.9 s + render 378 s (24 fps); peak 689 MB; QA pass; rungs 1=14, 3=3, 5=35; macro share 0.33; 68,229 params.
