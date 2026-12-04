@@ -4,8 +4,7 @@
 name: upload-queue
 
 on:
-  schedule:
-    - cron: "20 */3 * * *"
+  # schedule removed 2026-12-04: Sourav Joshi uploads stopped on both channels.
   workflow_dispatch:
 
 concurrency:
