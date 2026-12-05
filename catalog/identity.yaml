@@ -137,12 +137,14 @@ _grammar_emoji_extrude:
 "basket": {same_as: _grammar_emoji_extrude}   # emoji 1f9fa
 "bear": {"parts": {"leg": [4, 4], "head": [1, 1], "ear": [2, 2], "tail": [1, 1], "body": [1, 1], "trunk": [0, 0], "horn": [0, 0]}, "relations": ["head above body", "ear above head"]}
 "bee": {same_as: _grammar_emoji_extrude}   # emoji 1f41d
+"bell ding dong": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "bird": {same_as: _grammar_emoji_extrude}   # emoji 1f426
 "boat": {same_as: _grammar_emoji_extrude}   # emoji 26f5
 "book": {same_as: _grammar_emoji_extrude}   # emoji 1f4d5
 "bottle": {same_as: _grammar_emoji_extrude}   # emoji 1f37c
 "broccoli": {same_as: _grammar_emoji_extrude}   # emoji 1f966
 "brush": {same_as: _grammar_emoji_extrude}   # emoji 1f58c
+"bubble": {same_as: _grammar_emoji_extrude}   # emoji 1fae7
 "bus": {"parts": {"tyre": [4, 6], "cabin": [1, 1], "chassis": [1, 1], "window": [1, 14]}, "relations": ["cabin above chassis", "tyre below chassis"]}
 "cactus": {same_as: _grammar_emoji_extrude}   # emoji 1f335
 "cake": {same_as: _grammar_emoji_extrude}   # emoji 1f382
@@ -159,6 +161,7 @@ _grammar_emoji_extrude:
 "crab": {same_as: _grammar_emoji_extrude}   # emoji 1f980
 "cup": {"only": ["body", "handle"], "parts": {"body": [1, 1]}, "views": {"front": {"aspect": [0.4, 1.8]}}}
 "cupcake": {same_as: _grammar_emoji_extrude}   # emoji 1f9c1
+"daisy": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "dandelion": {same_as: _grammar_emoji_extrude}   # emoji 1f33c
 "deer": {same_as: _grammar_emoji_extrude}   # emoji 1f98c
 "dentist": {same_as: _grammar_emoji_extrude}   # emoji 1f9b7
@@ -175,8 +178,10 @@ _grammar_emoji_extrude:
 "drum": {"only": ["body", "band"], "parts": {"body": [1, 1]}, "views": {"front": {"aspect": [0.4, 1.8]}}}
 "duck": {same_as: _grammar_emoji_extrude}   # emoji 1f986
 "dumpling": {same_as: _grammar_emoji_extrude}   # emoji 1f95f
+"dustbin'": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "ear": {same_as: _grammar_emoji_extrude}   # emoji 1f442
 "earth": {same_as: _grammar_emoji_extrude}   # emoji 1f30d
+"easel": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "eel": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "egg": {"only": ["body", "stem", "leaf", "dimple"], "parts": {"body": [1, 1]}, "views": {"front": {"aspect": [0.25, 1.7], "solidity": [0.5, 1.2]}}}
 "eggplant": {same_as: _grammar_emoji_extrude}   # emoji 1f346
@@ -188,8 +193,10 @@ _grammar_emoji_extrude:
 "envelope": {same_as: _grammar_emoji_extrude}   # emoji 2709
 "escalator": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "exit sign": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"eye": {same_as: _grammar_emoji_extrude}   # emoji 1f441
 "eyeball": {same_as: _grammar_emoji_extrude}   # emoji 1f441
 "eyeglasses": {same_as: _grammar_emoji_extrude}   # emoji 1f453
+"fairy": {same_as: _grammar_emoji_extrude}   # emoji 1f9da
 "falcon": {same_as: eagle}
 "fan": {same_as: _grammar_emoji_extrude}   # emoji 1faad
 "feather": {same_as: _grammar_emoji_extrude}   # emoji 1fab6
@@ -205,15 +212,20 @@ _grammar_emoji_extrude:
 "football": {same_as: _grammar_emoji_extrude}   # emoji 1f3c9
 "fork": {same_as: _grammar_emoji_extrude}   # emoji 1f374
 "fountain": {same_as: _grammar_emoji_extrude}   # emoji 26f2
+"frame": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"fridge": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "fudge": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"funnel": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "garage": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "garlic": {same_as: _grammar_emoji_extrude}   # emoji 1f9c4
 "gate": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "gears": {same_as: _grammar_emoji_extrude}   # emoji 2699
+"giants": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "gift": {same_as: _grammar_emoji_extrude}   # emoji 1f381
 "giraffe": {same_as: _grammar_emoji_extrude}   # emoji 1f992
 "glasses": {same_as: _grammar_emoji_extrude}   # emoji 1f453
 "globe": {same_as: _grammar_emoji_extrude}   # emoji 1f310
+"glow": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "goat": {same_as: _grammar_emoji_extrude}   # emoji 1f410
 "gong": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "goose": {same_as: _grammar_emoji_extrude}   # emoji 1fabf
@@ -229,48 +241,64 @@ _grammar_emoji_extrude:
 "hedgehog": {same_as: _grammar_emoji_extrude}   # emoji 1f994
 "helicopter": {same_as: _grammar_emoji_extrude}   # emoji 1f681
 "hen": {same_as: _grammar_emoji_extrude}   # emoji 1f414
+"highway": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "hippo": {same_as: _grammar_emoji_extrude}   # emoji 1f99b
 "honey": {same_as: _grammar_emoji_extrude}   # emoji 1f36f
 "hoof": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "horn": {same_as: _grammar_emoji_extrude}   # emoji 1f4ef
+"hot air balloon": {same_as: _grammar_emoji_extrude}   # emoji 1f4ac
 "house": {same_as: _grammar_emoji_extrude}   # emoji 1f3e0
+"hummingbird": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "hurdle": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "ibex": {same_as: _grammar_emoji_extrude}   # emoji 1f410
 "ice axe": {same_as: _grammar_emoji_extrude}   # emoji 1fa93
 "ice cream": {same_as: _grammar_emoji_extrude}   # emoji 1f368
 "ice cream truck": {"parts": {"tyre": [4, 6], "cabin": [1, 1], "chassis": [1, 1]}, "relations": ["cabin above chassis", "tyre below chassis"]}
 "ice cube": {same_as: _grammar_emoji_extrude}   # emoji 1f9ca
+"icicle": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"idly steam seam": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "iguana": {same_as: _grammar_emoji_extrude}   # emoji 1f98e
 "inchworm": {same_as: _grammar_emoji_extrude}   # emoji 1fab1
+"indigo": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "ink": {same_as: _grammar_emoji_extrude}   # emoji 2712
 "inkwell": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "insect": {same_as: _grammar_emoji_extrude}   # emoji 1f41b
+"internet": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "invitation": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "iron": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "ironing board": {same_as: _grammar_emoji_extrude}   # emoji 1f3ac
 "island": {same_as: _grammar_emoji_extrude}   # emoji 1f3dd
 "jack in the box": {same_as: _grammar_emoji_extrude}   # emoji 1f371
+"jackal": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "jacket": {same_as: _grammar_emoji_extrude}   # emoji 1f9e5
 "jackfruit": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "jaguar": {same_as: _grammar_emoji_extrude}   # emoji 1f406
 "jam": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "jar": {same_as: _grammar_emoji_extrude}   # emoji 1fad9
+"jasmine": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "jeans": {same_as: _grammar_emoji_extrude}   # emoji 1f456
 "jeep": {"parts": {"tyre": [4, 4], "cabin": [1, 1], "chassis": [1, 1]}, "relations": ["cabin above chassis", "tyre below chassis"]}
 "jellyfish": {"parts": {"body": [1, 1], "tentacle": [6, 30]}, "relations": ["body above tentacle"], "views": {"front": {"aspect": [0.3, 1.6]}}}
 "jester": {same_as: _grammar_emoji_extrude}   # emoji 1f921
 "jet": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"jigsaw": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "jigsaw puzzle": {same_as: _grammar_emoji_extrude}   # emoji 1f9e9
 "joystick": {same_as: _grammar_emoji_extrude}   # emoji 1f579
 "jug": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"juggler": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "juice": {same_as: _grammar_emoji_extrude}   # emoji 1f9c3
 "jump rope": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"cool": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"curdle": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"kaleidoscope": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "karate": {same_as: _grammar_emoji_extrude}   # emoji 1f94b
+"kayak": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "kennel": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "kettle": {same_as: _grammar_emoji_extrude}   # emoji 1fad6
 "key": {same_as: _grammar_emoji_extrude}   # emoji 1f511
 "keyboard": {same_as: _grammar_emoji_extrude}   # emoji 2328
 "king": {same_as: _grammar_emoji_extrude}   # emoji 1f451
+"kingfish and": {same_as: _grammar_emoji_extrude}   # emoji 1f529
 "kitchen": {same_as: _grammar_emoji_extrude}   # emoji 1f52a
 "kite": {same_as: _grammar_emoji_extrude}   # emoji 1fa81
 "kitten": {"parts": {"leg": [4, 4], "head": [1, 1], "ear": [2, 2], "tail": [1, 1], "body": [1, 1], "trunk": [0, 0], "horn": [0, 0]}, "relations": ["head above body", "ear above head"]}
@@ -284,8 +312,10 @@ _grammar_emoji_extrude:
 "lamp": {same_as: _grammar_emoji_extrude}   # emoji 1fa94
 "lantern": {same_as: _grammar_emoji_extrude}   # emoji 1f3ee
 "laptop": {same_as: _grammar_emoji_extrude}   # emoji 1f4bb
+"laugh": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "lawnmower": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "leaf": {same_as: _grammar_emoji_extrude}   # emoji 1f341
+"lemonade": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "letter": {same_as: _grammar_emoji_extrude}   # emoji 1f48c
 "lifeguard": {same_as: _grammar_emoji_extrude}   # emoji 1f6df
 "line": {same_as: _grammar_emoji_extrude}   # emoji 1fae5
@@ -294,10 +324,14 @@ _grammar_emoji_extrude:
 "lobster": {same_as: _grammar_emoji_extrude}   # emoji 1f99e
 "locomotive": {same_as: _grammar_emoji_extrude}   # emoji 1f682
 "lollipop": {same_as: _grammar_emoji_extrude}   # emoji 1f36d
+"lotus": {same_as: _grammar_emoji_extrude}   # emoji 1fab7
+"lunch": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "lychee": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"magic wand abra kadabra": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "magnet": {same_as: _grammar_emoji_extrude}   # emoji 1f9f2
 "mango": {same_as: _grammar_emoji_extrude}   # emoji 1f96d
 "map": {same_as: _grammar_emoji_extrude}   # emoji 1f5fa
+"mat": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "microphone": {same_as: _grammar_emoji_extrude}   # emoji 1f3a4
 "milk": {same_as: _grammar_emoji_extrude}   # emoji 1f95b
 "mittens": {same_as: _grammar_emoji_extrude}   # emoji 1f9e4
@@ -310,15 +344,18 @@ _grammar_emoji_extrude:
 "muffin": {same_as: _grammar_emoji_extrude}   # emoji 1f9c1
 "mushroom": {same_as: _grammar_emoji_extrude}   # emoji 1f344
 "nail": {same_as: _grammar_emoji_extrude}   # emoji 1f485
+"napkin": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "narwhal": {same_as: _grammar_emoji_extrude}   # emoji 1f40b
 "necklace": {same_as: _grammar_emoji_extrude}   # emoji 1f4ff
 "nectarine": {same_as: _grammar_emoji_extrude}   # emoji 1f351
 "needle": {same_as: _grammar_emoji_extrude}   # emoji 1faa1
 "nest": {same_as: _grammar_emoji_extrude}   # emoji 1fab9
 "net": {same_as: _grammar_emoji_extrude}   # emoji 1f945
+"newspaper": {same_as: _grammar_emoji_extrude}   # emoji 1f4f0
 "newt": {same_as: _grammar_emoji_extrude}   # emoji 1f98e
 "nickel": {same_as: _grammar_emoji_extrude}   # emoji 1fa99
 "night light": {same_as: _grammar_emoji_extrude}   # emoji 1f6a8
+"night shh": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "noisemaker": {same_as: _grammar_emoji_extrude}   # emoji 1f389
 "noodles": {same_as: _grammar_emoji_extrude}   # emoji 1f35c
 "nut": {same_as: _grammar_emoji_extrude}   # emoji 1f529
@@ -336,10 +373,13 @@ _grammar_emoji_extrude:
 "otter": {same_as: _grammar_emoji_extrude}   # emoji 1f9a6
 "oven": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "owl": {same_as: _grammar_emoji_extrude}   # emoji 1f989
+"oyster": {same_as: _grammar_emoji_extrude}   # emoji 1f9aa
+"paint": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "pan": {same_as: _grammar_emoji_extrude}   # emoji 1f958
 "panda": {same_as: _grammar_emoji_extrude}   # emoji 1f43c
 "park": {same_as: _grammar_emoji_extrude}   # emoji 1f3de
 "pasta": {same_as: _grammar_emoji_extrude}   # emoji 1f35d
+"peacock": {same_as: _grammar_emoji_extrude}   # emoji 1f99a
 "pear": {"only": ["body", "stem", "leaf", "dimple"], "parts": {"body": [1, 1]}, "views": {"front": {"aspect": [0.25, 1.7], "solidity": [0.5, 1.2]}}}
 "pencil": {same_as: _grammar_emoji_extrude}   # emoji 270f
 "penguin": {same_as: _grammar_emoji_extrude}   # emoji 1f427
@@ -351,9 +391,12 @@ _grammar_emoji_extrude:
 "pizza": {same_as: _grammar_emoji_extrude}   # emoji 1f355
 "pony": {same_as: horse}
 "pot": {same_as: _grammar_emoji_extrude}   # emoji 1f36f
+"puddle": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "pumpkin": {"only": ["body", "stem", "leaf", "dimple"], "parts": {"body": [1, 1]}, "views": {"front": {"aspect": [0.25, 1.7], "solidity": [0.5, 1.2]}}}
+"puppy": {"parts": {"leg": [4, 4], "head": [1, 1], "ear": [2, 2], "tail": [1, 1], "body": [1, 1], "trunk": [0, 0], "horn": [0, 0]}, "relations": ["head above body", "ear above head"]}
 "quad bike": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "quail": {same_as: _grammar_emoji_extrude}   # emoji 1f426
+"quake": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "quarter": {same_as: _grammar_emoji_extrude}   # emoji 1f317
 "quarterback": {same_as: _grammar_emoji_extrude}   # emoji 1f3c8
 "quartz": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
@@ -364,6 +407,7 @@ _grammar_emoji_extrude:
 "quicksand": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "quill": {same_as: _grammar_emoji_extrude}   # emoji 1fab6
 "quince": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"quiver": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "quokka": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "rabbit": {"parts": {"leg": [4, 4], "head": [1, 1], "ear": [2, 2], "tail": [1, 1], "body": [1, 1], "trunk": [0, 0], "horn": [0, 0]}, "relations": ["head above body", "ear above head"]}
 "raccoon": {same_as: _grammar_emoji_extrude}   # emoji 1f99d
@@ -373,14 +417,18 @@ _grammar_emoji_extrude:
 "reindeer": {same_as: _grammar_emoji_extrude}   # emoji 1f98c
 "rhino": {same_as: _grammar_emoji_extrude}   # emoji 1f98f
 "ring": {same_as: _grammar_emoji_extrude}   # emoji 1f48d
+"river": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "robot": {same_as: _grammar_emoji_extrude}   # emoji 1f916
 "roller": {same_as: _grammar_emoji_extrude}   # emoji 1f6fc
 "roof": {same_as: _grammar_emoji_extrude}   # emoji 1f3e0
 "rooster": {same_as: _grammar_emoji_extrude}   # emoji 1f413
+"rope": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "rose": {same_as: _grammar_emoji_extrude}   # emoji 1f339
+"rug": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "sandwich": {same_as: _grammar_emoji_extrude}   # emoji 1f96a
 "saw": {same_as: _grammar_emoji_extrude}   # emoji 1fa9a
 "scissors": {same_as: _grammar_emoji_extrude}   # emoji 2702
+"scooter": {same_as: _grammar_emoji_extrude}   # emoji 1f6f4
 "seal": {same_as: _grammar_emoji_extrude}   # emoji 1f9ad
 "shark": {same_as: _grammar_emoji_extrude}   # emoji 1f988
 "ship": {same_as: _grammar_emoji_extrude}   # emoji 1f6a2
@@ -388,12 +436,15 @@ _grammar_emoji_extrude:
 "sled": {same_as: _grammar_emoji_extrude}   # emoji 1f6f7
 "snail": {same_as: _grammar_emoji_extrude}   # emoji 1f40c
 "sock": {same_as: _grammar_emoji_extrude}   # emoji 1f9e6
+"sofa": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "soup": {same_as: _grammar_emoji_extrude}   # emoji 1f372
 "spider": {same_as: _grammar_emoji_extrude}   # emoji 1f577
 "spoon": {same_as: _grammar_emoji_extrude}   # emoji 1f944
+"squirrel": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "star": {same_as: _grammar_emoji_extrude}   # emoji 2b50
 "strawberry": {same_as: _grammar_emoji_extrude}   # emoji 1f353
 "sun": {same_as: _grammar_emoji_extrude}   # emoji 2600
+"tampering": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "teddy bear": {"parts": {"leg": [4, 4], "head": [1, 1], "ear": [2, 2], "tail": [1, 1], "body": [1, 1], "trunk": [0, 0], "horn": [0, 0]}, "relations": ["head above body", "ear above head"]}
 "tent": {same_as: _grammar_emoji_extrude}   # emoji 26fa
 "tiger": {"parts": {"leg": [4, 4], "head": [1, 1], "ear": [2, 2], "tail": [1, 1], "body": [1, 1], "trunk": [0, 0], "horn": [0, 0]}, "relations": ["head above body", "ear above head"]}
@@ -407,6 +458,8 @@ _grammar_emoji_extrude:
 "tree": {same_as: _grammar_emoji_extrude}   # emoji 1f334
 "tricycle": {same_as: _grammar_emoji_extrude}   # emoji 1f6b2
 "truck": {"parts": {"tyre": [4, 6], "cabin": [1, 1], "chassis": [1, 1]}, "relations": ["cabin above chassis", "tyre below chassis"]}
+"trumpet": {same_as: _grammar_emoji_extrude}   # emoji 1f3ba
+"tulip": {same_as: _grammar_emoji_extrude}   # emoji 1f337
 "ufo": {same_as: _grammar_emoji_extrude}   # emoji 1f6f8
 "sea urchin": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "u-turn sign": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
@@ -417,9 +470,13 @@ _grammar_emoji_extrude:
 "underground train": {same_as: _grammar_emoji_extrude}   # emoji 1f685
 "unicycle": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "uniform": {same_as: _grammar_emoji_extrude}   # emoji 1f94b
+"unlock": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"update": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "upright piano": {same_as: _grammar_emoji_extrude}   # emoji 1f3b9
 "urn": {same_as: _grammar_emoji_extrude}   # emoji 26b1
 "utensils": {same_as: _grammar_emoji_extrude}   # emoji 1f374
+"utopia": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"utta pop": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "vacuum cleaner": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "van": {"parts": {"tyre": [4, 4], "cabin": [1, 1], "chassis": [1, 1]}, "relations": ["cabin above chassis", "tyre below chassis"]}
 "vanilla": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
@@ -427,15 +484,20 @@ _grammar_emoji_extrude:
 "vault": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "vegetables": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "velvet": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"vendor": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"vessel": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "vest": {same_as: _grammar_emoji_extrude}   # emoji 1f9ba
 "video camera": {same_as: _grammar_emoji_extrude}   # emoji 1f4f9
 "village": {same_as: _grammar_emoji_extrude}   # emoji 1f3d8
 "vine": {same_as: _grammar_emoji_extrude}   # emoji 1f331
 "viola": {same_as: _grammar_emoji_extrude}   # emoji 1f3bb
 "violin": {same_as: _grammar_emoji_extrude}   # emoji 1f3bb
+"vitamin": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"vowel": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "vulture": {same_as: _grammar_emoji_extrude}   # emoji 1f426
 "wagon": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "wallet": {same_as: _grammar_emoji_extrude}   # emoji 1f45b
+"walnut": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "walrus": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "wasp": {same_as: _grammar_emoji_extrude}   # emoji 1f41d
 "watch": {same_as: _grammar_emoji_extrude}   # emoji 231a
@@ -449,10 +511,13 @@ _grammar_emoji_extrude:
 "wig": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "windmill": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "window": {same_as: _grammar_emoji_extrude}   # emoji 1fa9f
+"wish": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "wolf": {same_as: _grammar_emoji_extrude}   # emoji 1f43a
 "woodpecker": {same_as: _grammar_emoji_extrude}   # emoji 1f426
+"wool": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "worm": {same_as: _grammar_emoji_extrude}   # emoji 1fab1
 "box": {same_as: _grammar_emoji_extrude}   # emoji 1f4e6
+"boxer": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "christmas tree": {same_as: _grammar_emoji_extrude}   # emoji 1f384
 "fox": {same_as: _grammar_emoji_extrude}   # emoji 1f98a
 "ox": {same_as: _grammar_emoji_extrude}   # emoji 1f402
@@ -469,22 +534,29 @@ _grammar_emoji_extrude:
 "yard": {same_as: _grammar_emoji_extrude}   # emoji 1f3e1
 "yardstick": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "yarn": {same_as: _grammar_emoji_extrude}   # emoji 1f9f6
+"yeah": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"yell": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "yellow bus": {"parts": {"tyre": [4, 6], "cabin": [1, 1], "chassis": [1, 1], "window": [1, 14]}, "relations": ["cabin above chassis", "tyre below chassis"]}
 "yellow flower": {same_as: _grammar_emoji_extrude}   # emoji 1f4ae
 "yeti": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"yippie": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "yo-yo": {same_as: _grammar_emoji_extrude}   # emoji 1fa80
 "yodeler": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "yoga": {same_as: _grammar_emoji_extrude}   # emoji 1f9d8
 "yogurt": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"yoke": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "yolk": {same_as: _grammar_emoji_extrude}   # emoji 1f373
 "zebra": {"parts": {"leg": [4, 4], "head": [1, 1], "ear": [2, 2], "tail": [1, 1], "body": [1, 1], "trunk": [0, 0], "horn": [0, 0]}, "relations": ["head above body", "ear above head"]}
 "zebra finch": {same_as: _grammar_emoji_extrude}   # emoji 1f426
+"zephyr": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "zeppelin": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "zero": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "zest": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "zigzag": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
+"zing": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "zinnia": {same_as: _grammar_emoji_extrude}   # emoji 1f33c
 "zipline": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "zither": {same_as: _grammar_emoji_extrude}   # emoji 1fa95
+"zone": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "zoo": {parts: {body: [1, 1]}}   # generic_toy: only 'a body exists' can be checked
 "zucchini": {same_as: _grammar_emoji_extrude}   # emoji 1f952

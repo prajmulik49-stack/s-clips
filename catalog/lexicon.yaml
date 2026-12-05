@@ -18,12 +18,14 @@ words:
 - {word: 'basket', letter: B, category: object, grammar: emoji_extrude, emoji: '1f9fa'}
 - {word: 'bear', letter: B, category: animal, grammar: animal_toy}
 - {word: 'bee', letter: B, category: animal, grammar: emoji_extrude, emoji: '1f41d'}
+- {word: 'bell ding dong', letter: B, category: object, grammar: generic_toy}
 - {word: 'bird', letter: B, category: animal, grammar: emoji_extrude, emoji: '1f426'}
 - {word: 'boat', letter: B, category: vehicle, grammar: emoji_extrude, emoji: '26f5'}
 - {word: 'book', letter: B, category: object, grammar: emoji_extrude, emoji: '1f4d5'}
 - {word: 'bottle', letter: B, category: object, grammar: emoji_extrude, emoji: '1f37c'}
 - {word: 'broccoli', letter: B, category: object, grammar: emoji_extrude, emoji: '1f966'}
 - {word: 'brush', letter: B, category: object, grammar: emoji_extrude, emoji: '1f58c'}
+- {word: 'bubble', letter: B, category: object, grammar: emoji_extrude, emoji: '1fae7'}
 - {word: 'bus', letter: B, category: vehicle, grammar: vehicle}
 - {word: 'butterfly', letter: B, category: animal, grammar: winged}
 - {word: 'cactus', letter: C, category: object, grammar: emoji_extrude, emoji: '1f335'}
@@ -42,6 +44,7 @@ words:
 - {word: 'crab', letter: C, category: animal, grammar: emoji_extrude, emoji: '1f980'}
 - {word: 'cup', letter: C, category: object, grammar: object_lathe}
 - {word: 'cupcake', letter: C, category: food, grammar: emoji_extrude, emoji: '1f9c1'}
+- {word: 'daisy', letter: D, category: object, grammar: generic_toy}
 - {word: 'dandelion', letter: D, category: object, grammar: emoji_extrude, emoji: '1f33c'}
 - {word: 'deer', letter: D, category: animal, grammar: emoji_extrude, emoji: '1f98c'}
 - {word: 'dentist', letter: D, category: object, grammar: emoji_extrude, emoji: '1f9b7'}
@@ -59,9 +62,11 @@ words:
 - {word: 'drum', letter: D, category: instrument, grammar: object_lathe}
 - {word: 'duck', letter: D, category: animal, grammar: emoji_extrude, emoji: '1f986'}
 - {word: 'dumpling', letter: D, category: object, grammar: emoji_extrude, emoji: '1f95f'}
+- {word: "dustbin'", letter: D, category: object, grammar: generic_toy}
 - {word: 'eagle', letter: E, category: animal, grammar: winged}
 - {word: 'ear', letter: E, category: person, grammar: emoji_extrude, emoji: '1f442'}
 - {word: 'earth', letter: E, category: nature, grammar: emoji_extrude, emoji: '1f30d'}
+- {word: 'easel', letter: E, category: object, grammar: generic_toy}
 - {word: 'eel', letter: E, category: animal, grammar: generic_toy}
 - {word: 'egg', letter: E, category: food, grammar: fruit_round}
 - {word: 'eggplant', letter: E, category: food, grammar: emoji_extrude, emoji: '1f346'}
@@ -73,8 +78,10 @@ words:
 - {word: 'envelope', letter: E, category: object, grammar: emoji_extrude, emoji: '2709'}
 - {word: 'escalator', letter: E, category: object, grammar: generic_toy}
 - {word: 'exit sign', letter: E, category: object, grammar: generic_toy}
+- {word: 'eye', letter: E, category: object, grammar: emoji_extrude, emoji: '1f441'}
 - {word: 'eyeball', letter: E, category: object, grammar: emoji_extrude, emoji: '1f441'}
 - {word: 'eyeglasses', letter: E, category: object, grammar: emoji_extrude, emoji: '1f453'}
+- {word: 'fairy', letter: F, category: object, grammar: emoji_extrude, emoji: '1f9da'}
 - {word: 'falcon', letter: F, category: animal, grammar: winged, build_as: eagle}
 - {word: 'fan', letter: F, category: object, grammar: emoji_extrude, emoji: '1faad'}
 - {word: 'feather', letter: F, category: object, grammar: emoji_extrude, emoji: '1fab6'}
@@ -90,16 +97,21 @@ words:
 - {word: 'football', letter: F, category: object, grammar: emoji_extrude, emoji: '1f3c9'}
 - {word: 'fork', letter: F, category: object, grammar: emoji_extrude, emoji: '1f374'}
 - {word: 'fountain', letter: F, category: object, grammar: emoji_extrude, emoji: '26f2'}
+- {word: 'frame', letter: F, category: object, grammar: generic_toy}
+- {word: 'fridge', letter: F, category: object, grammar: generic_toy}
 - {word: 'frog', letter: F, category: animal, grammar: reptile}
 - {word: 'fudge', letter: F, category: object, grammar: generic_toy}
+- {word: 'funnel', letter: F, category: object, grammar: generic_toy}
 - {word: 'garage', letter: G, category: object, grammar: generic_toy}
 - {word: 'garlic', letter: G, category: object, grammar: emoji_extrude, emoji: '1f9c4'}
 - {word: 'gate', letter: G, category: object, grammar: generic_toy}
 - {word: 'gears', letter: G, category: object, grammar: emoji_extrude, emoji: '2699'}
+- {word: 'giants', letter: G, category: object, grammar: generic_toy}
 - {word: 'gift', letter: G, category: object, grammar: emoji_extrude, emoji: '1f381'}
 - {word: 'giraffe', letter: G, category: animal, grammar: emoji_extrude, emoji: '1f992'}
 - {word: 'glasses', letter: G, category: object, grammar: emoji_extrude, emoji: '1f453'}
 - {word: 'globe', letter: G, category: object, grammar: emoji_extrude, emoji: '1f310'}
+- {word: 'glow', letter: G, category: object, grammar: generic_toy}
 - {word: 'goat', letter: G, category: animal, grammar: emoji_extrude, emoji: '1f410'}
 - {word: 'gong', letter: G, category: object, grammar: generic_toy}
 - {word: 'goose', letter: G, category: animal, grammar: emoji_extrude, emoji: '1fabf'}
@@ -116,52 +128,68 @@ words:
 - {word: 'hedgehog', letter: H, category: animal, grammar: emoji_extrude, emoji: '1f994'}
 - {word: 'helicopter', letter: H, category: vehicle, grammar: emoji_extrude, emoji: '1f681'}
 - {word: 'hen', letter: H, category: animal, grammar: emoji_extrude, emoji: '1f414'}
+- {word: 'highway', letter: H, category: object, grammar: generic_toy}
 - {word: 'hippo', letter: H, category: animal, grammar: emoji_extrude, emoji: '1f99b'}
 - {word: 'honey', letter: H, category: food, grammar: emoji_extrude, emoji: '1f36f'}
 - {word: 'hoof', letter: H, category: object, grammar: generic_toy}
 - {word: 'horn', letter: H, category: object, grammar: emoji_extrude, emoji: '1f4ef'}
 - {word: 'horse', letter: H, category: animal, grammar: animal_toy}
+- {word: 'hot air balloon', letter: H, category: object, grammar: emoji_extrude, emoji: '1f4ac'}
 - {word: 'house', letter: H, category: object, grammar: emoji_extrude, emoji: '1f3e0'}
+- {word: 'hummingbird', letter: H, category: object, grammar: generic_toy}
 - {word: 'hurdle', letter: H, category: object, grammar: generic_toy}
 - {word: 'ibex', letter: I, category: animal, grammar: emoji_extrude, emoji: '1f410'}
 - {word: 'ice axe', letter: I, category: object, grammar: emoji_extrude, emoji: '1fa93'}
 - {word: 'ice cream', letter: I, category: food, grammar: emoji_extrude, aliases: ['icecream'], emoji: '1f368'}
 - {word: 'ice cream truck', letter: I, category: vehicle, grammar: vehicle, build_as: truck}
 - {word: 'ice cube', letter: I, category: food, grammar: emoji_extrude, emoji: '1f9ca'}
+- {word: 'icicle', letter: I, category: object, grammar: generic_toy}
+- {word: 'idly steam seam', letter: I, category: object, grammar: generic_toy}
 - {word: 'igloo', letter: I, category: nature, grammar: landscape}
 - {word: 'iguana', letter: I, category: animal, grammar: emoji_extrude, emoji: '1f98e'}
 - {word: 'inchworm', letter: I, category: animal, grammar: emoji_extrude, emoji: '1fab1'}
+- {word: 'indigo', letter: I, category: object, grammar: generic_toy}
 - {word: 'ink', letter: I, category: object, grammar: emoji_extrude, emoji: '2712'}
 - {word: 'inkwell', letter: I, category: object, grammar: generic_toy}
 - {word: 'insect', letter: I, category: animal, grammar: emoji_extrude, emoji: '1f41b'}
+- {word: 'internet', letter: I, category: object, grammar: generic_toy}
 - {word: 'invitation', letter: I, category: object, grammar: generic_toy}
 - {word: 'iron', letter: I, category: object, grammar: generic_toy}
 - {word: 'ironing board', letter: I, category: object, grammar: emoji_extrude, emoji: '1f3ac'}
 - {word: 'island', letter: I, category: nature, grammar: emoji_extrude, emoji: '1f3dd'}
 - {word: 'jack in the box', letter: J, category: object, grammar: emoji_extrude, emoji: '1f371'}
+- {word: 'jackal', letter: J, category: object, grammar: generic_toy}
 - {word: 'jacket', letter: J, category: object, grammar: emoji_extrude, emoji: '1f9e5'}
 - {word: 'jackfruit', letter: J, category: object, grammar: generic_toy}
 - {word: 'jaguar', letter: J, category: animal, grammar: emoji_extrude, emoji: '1f406'}
 - {word: 'jam', letter: J, category: food, grammar: generic_toy}
 - {word: 'jar', letter: J, category: object, grammar: emoji_extrude, emoji: '1fad9'}
+- {word: 'jasmine', letter: J, category: object, grammar: generic_toy}
 - {word: 'jeans', letter: J, category: object, grammar: emoji_extrude, emoji: '1f456'}
 - {word: 'jeep', letter: J, category: vehicle, grammar: vehicle}
 - {word: 'jelly', letter: J, category: food, grammar: object_lathe, aliases: ['jello', 'jelly mould']}
 - {word: 'jellyfish', letter: J, category: animal, grammar: tentacle}
 - {word: 'jester', letter: J, category: object, grammar: emoji_extrude, emoji: '1f921'}
 - {word: 'jet', letter: J, category: vehicle, grammar: generic_toy}
+- {word: 'jigsaw', letter: J, category: object, grammar: generic_toy}
 - {word: 'jigsaw puzzle', letter: J, category: object, grammar: emoji_extrude, emoji: '1f9e9'}
 - {word: 'joystick', letter: J, category: object, grammar: emoji_extrude, emoji: '1f579'}
 - {word: 'jug', letter: J, category: object, grammar: generic_toy}
+- {word: 'juggler', letter: J, category: object, grammar: generic_toy}
 - {word: 'juice', letter: J, category: food, grammar: emoji_extrude, emoji: '1f9c3'}
 - {word: 'jump rope', letter: J, category: object, grammar: generic_toy}
+- {word: 'cool', letter: K, category: object, grammar: generic_toy}
+- {word: 'curdle', letter: K, category: object, grammar: generic_toy}
+- {word: 'kaleidoscope', letter: K, category: object, grammar: generic_toy}
 - {word: 'kangaroo', letter: K, category: animal, grammar: biped_toy}
 - {word: 'karate', letter: K, category: object, grammar: emoji_extrude, emoji: '1f94b'}
+- {word: 'kayak', letter: K, category: object, grammar: generic_toy}
 - {word: 'kennel', letter: K, category: object, grammar: generic_toy}
 - {word: 'kettle', letter: K, category: object, grammar: emoji_extrude, emoji: '1fad6'}
 - {word: 'key', letter: K, category: object, grammar: emoji_extrude, emoji: '1f511'}
 - {word: 'keyboard', letter: K, category: object, grammar: emoji_extrude, emoji: '2328'}
 - {word: 'king', letter: K, category: person, grammar: emoji_extrude, emoji: '1f451'}
+- {word: 'kingfish and', letter: K, category: object, grammar: emoji_extrude, emoji: '1f529'}
 - {word: 'kitchen', letter: K, category: object, grammar: emoji_extrude, emoji: '1f52a'}
 - {word: 'kite', letter: K, category: object, grammar: emoji_extrude, emoji: '1fa81'}
 - {word: 'kitten', letter: K, category: animal, grammar: animal_toy, build_as: cat}
@@ -175,9 +203,11 @@ words:
 - {word: 'lamp', letter: L, category: object, grammar: emoji_extrude, emoji: '1fa94'}
 - {word: 'lantern', letter: L, category: object, grammar: emoji_extrude, emoji: '1f3ee'}
 - {word: 'laptop', letter: L, category: object, grammar: emoji_extrude, emoji: '1f4bb'}
+- {word: 'laugh', letter: L, category: object, grammar: generic_toy}
 - {word: 'lawnmower', letter: L, category: object, grammar: generic_toy}
 - {word: 'leaf', letter: L, category: nature, grammar: emoji_extrude, emoji: '1f341'}
 - {word: 'lemon', letter: L, category: food, grammar: fruit_round}
+- {word: 'lemonade', letter: L, category: object, grammar: generic_toy}
 - {word: 'letter', letter: L, category: object, grammar: emoji_extrude, emoji: '1f48c'}
 - {word: 'lifeguard', letter: L, category: object, grammar: emoji_extrude, emoji: '1f6df'}
 - {word: 'line', letter: L, category: object, grammar: emoji_extrude, emoji: '1fae5'}
@@ -186,10 +216,14 @@ words:
 - {word: 'lobster', letter: L, category: animal, grammar: emoji_extrude, emoji: '1f99e'}
 - {word: 'locomotive', letter: L, category: object, grammar: emoji_extrude, emoji: '1f682'}
 - {word: 'lollipop', letter: L, category: food, grammar: emoji_extrude, emoji: '1f36d'}
+- {word: 'lotus', letter: L, category: object, grammar: emoji_extrude, emoji: '1fab7'}
+- {word: 'lunch', letter: L, category: object, grammar: generic_toy}
 - {word: 'lychee', letter: L, category: object, grammar: generic_toy}
+- {word: 'magic wand abra kadabra', letter: M, category: object, grammar: generic_toy}
 - {word: 'magnet', letter: M, category: object, grammar: emoji_extrude, emoji: '1f9f2'}
 - {word: 'mango', letter: M, category: food, grammar: emoji_extrude, emoji: '1f96d'}
 - {word: 'map', letter: M, category: object, grammar: emoji_extrude, emoji: '1f5fa'}
+- {word: 'mat', letter: M, category: object, grammar: generic_toy}
 - {word: 'microphone', letter: M, category: object, grammar: emoji_extrude, emoji: '1f3a4'}
 - {word: 'milk', letter: M, category: food, grammar: emoji_extrude, emoji: '1f95b'}
 - {word: 'mittens', letter: M, category: object, grammar: emoji_extrude, emoji: '1f9e4'}
@@ -203,15 +237,18 @@ words:
 - {word: 'muffin', letter: M, category: food, grammar: emoji_extrude, emoji: '1f9c1'}
 - {word: 'mushroom', letter: M, category: food, grammar: emoji_extrude, emoji: '1f344'}
 - {word: 'nail', letter: N, category: object, grammar: emoji_extrude, emoji: '1f485'}
+- {word: 'napkin', letter: N, category: object, grammar: generic_toy}
 - {word: 'narwhal', letter: N, category: animal, grammar: emoji_extrude, emoji: '1f40b'}
 - {word: 'necklace', letter: N, category: object, grammar: emoji_extrude, emoji: '1f4ff'}
 - {word: 'nectarine', letter: N, category: object, grammar: emoji_extrude, emoji: '1f351'}
 - {word: 'needle', letter: N, category: object, grammar: emoji_extrude, emoji: '1faa1'}
 - {word: 'nest', letter: N, category: nature, grammar: emoji_extrude, emoji: '1fab9'}
 - {word: 'net', letter: N, category: object, grammar: emoji_extrude, emoji: '1f945'}
+- {word: 'newspaper', letter: N, category: object, grammar: emoji_extrude, emoji: '1f4f0'}
 - {word: 'newt', letter: N, category: animal, grammar: emoji_extrude, emoji: '1f98e'}
 - {word: 'nickel', letter: N, category: object, grammar: emoji_extrude, emoji: '1fa99'}
 - {word: 'night light', letter: N, category: object, grammar: emoji_extrude, emoji: '1f6a8'}
+- {word: 'night shh', letter: N, category: object, grammar: generic_toy}
 - {word: 'noisemaker', letter: N, category: object, grammar: emoji_extrude, emoji: '1f389'}
 - {word: 'noodles', letter: N, category: food, grammar: emoji_extrude, emoji: '1f35c'}
 - {word: 'nose', letter: N, category: person, grammar: object_box}
@@ -231,11 +268,14 @@ words:
 - {word: 'otter', letter: O, category: animal, grammar: emoji_extrude, emoji: '1f9a6'}
 - {word: 'oven', letter: O, category: object, grammar: generic_toy}
 - {word: 'owl', letter: O, category: animal, grammar: emoji_extrude, emoji: '1f989'}
+- {word: 'oyster', letter: O, category: object, grammar: emoji_extrude, emoji: '1f9aa'}
+- {word: 'paint', letter: P, category: object, grammar: generic_toy}
 - {word: 'pan', letter: P, category: object, grammar: emoji_extrude, emoji: '1f958'}
 - {word: 'panda', letter: P, category: animal, grammar: emoji_extrude, emoji: '1f43c'}
 - {word: 'park', letter: P, category: object, grammar: emoji_extrude, emoji: '1f3de'}
 - {word: 'parrot', letter: P, category: animal, grammar: winged}
 - {word: 'pasta', letter: P, category: object, grammar: emoji_extrude, emoji: '1f35d'}
+- {word: 'peacock', letter: P, category: object, grammar: emoji_extrude, emoji: '1f99a'}
 - {word: 'pear', letter: P, category: food, grammar: fruit_round}
 - {word: 'pencil', letter: P, category: object, grammar: emoji_extrude, emoji: '270f'}
 - {word: 'penguin', letter: P, category: animal, grammar: emoji_extrude, emoji: '1f427'}
@@ -247,9 +287,12 @@ words:
 - {word: 'pizza', letter: P, category: food, grammar: emoji_extrude, emoji: '1f355'}
 - {word: 'pony', letter: P, category: animal, grammar: animal_toy, build_as: horse}
 - {word: 'pot', letter: P, category: object, grammar: emoji_extrude, emoji: '1f36f'}
+- {word: 'puddle', letter: P, category: object, grammar: generic_toy}
 - {word: 'pumpkin', letter: P, category: food, grammar: fruit_round}
+- {word: 'puppy', letter: P, category: animal, grammar: animal_toy, build_as: dog}
 - {word: 'quad bike', letter: Q, category: object, grammar: generic_toy}
 - {word: 'quail', letter: Q, category: animal, grammar: emoji_extrude, emoji: '1f426'}
+- {word: 'quake', letter: Q, category: object, grammar: generic_toy}
 - {word: 'quarter', letter: Q, category: object, grammar: emoji_extrude, emoji: '1f317'}
 - {word: 'quarterback', letter: Q, category: object, grammar: emoji_extrude, emoji: '1f3c8'}
 - {word: 'quartz', letter: Q, category: nature, grammar: generic_toy}
@@ -261,6 +304,7 @@ words:
 - {word: 'quill', letter: Q, category: object, grammar: emoji_extrude, emoji: '1fab6'}
 - {word: 'quilt', letter: Q, category: object, grammar: object_box}
 - {word: 'quince', letter: Q, category: food, grammar: generic_toy}
+- {word: 'quiver', letter: Q, category: object, grammar: generic_toy}
 - {word: 'quokka', letter: Q, category: animal, grammar: generic_toy}
 - {word: 'rabbit', letter: R, category: animal, grammar: animal_toy}
 - {word: 'raccoon', letter: R, category: animal, grammar: emoji_extrude, emoji: '1f99d'}
@@ -270,15 +314,19 @@ words:
 - {word: 'reindeer', letter: R, category: object, grammar: emoji_extrude, emoji: '1f98c'}
 - {word: 'rhino', letter: R, category: animal, grammar: emoji_extrude, emoji: '1f98f'}
 - {word: 'ring', letter: R, category: object, grammar: emoji_extrude, emoji: '1f48d'}
+- {word: 'river', letter: R, category: object, grammar: generic_toy}
 - {word: 'robot', letter: R, category: object, grammar: emoji_extrude, emoji: '1f916'}
 - {word: 'rocket', letter: R, category: vehicle, grammar: object_lathe}
 - {word: 'roller', letter: R, category: object, grammar: emoji_extrude, emoji: '1f6fc'}
 - {word: 'roof', letter: R, category: object, grammar: emoji_extrude, emoji: '1f3e0'}
 - {word: 'rooster', letter: R, category: animal, grammar: emoji_extrude, emoji: '1f413'}
+- {word: 'rope', letter: R, category: object, grammar: generic_toy}
 - {word: 'rose', letter: R, category: nature, grammar: emoji_extrude, emoji: '1f339'}
+- {word: 'rug', letter: R, category: object, grammar: generic_toy}
 - {word: 'sandwich', letter: S, category: food, grammar: emoji_extrude, emoji: '1f96a'}
 - {word: 'saw', letter: S, category: object, grammar: emoji_extrude, emoji: '1fa9a'}
 - {word: 'scissors', letter: S, category: object, grammar: emoji_extrude, emoji: '2702'}
+- {word: 'scooter', letter: S, category: object, grammar: emoji_extrude, emoji: '1f6f4'}
 - {word: 'seal', letter: S, category: animal, grammar: emoji_extrude, emoji: '1f9ad'}
 - {word: 'shark', letter: S, category: object, grammar: emoji_extrude, emoji: '1f988'}
 - {word: 'ship', letter: S, category: vehicle, grammar: emoji_extrude, emoji: '1f6a2'}
@@ -287,12 +335,15 @@ words:
 - {word: 'snail', letter: S, category: animal, grammar: emoji_extrude, emoji: '1f40c'}
 - {word: 'snake', letter: S, category: animal, grammar: reptile}
 - {word: 'sock', letter: S, category: object, grammar: emoji_extrude, emoji: '1f9e6'}
+- {word: 'sofa', letter: S, category: object, grammar: generic_toy}
 - {word: 'soup', letter: S, category: object, grammar: emoji_extrude, emoji: '1f372'}
 - {word: 'spider', letter: S, category: animal, grammar: emoji_extrude, emoji: '1f577'}
 - {word: 'spoon', letter: S, category: object, grammar: emoji_extrude, emoji: '1f944'}
+- {word: 'squirrel', letter: S, category: object, grammar: generic_toy}
 - {word: 'star', letter: S, category: nature, grammar: emoji_extrude, emoji: '2b50'}
 - {word: 'strawberry', letter: S, category: food, grammar: emoji_extrude, emoji: '1f353'}
 - {word: 'sun', letter: S, category: nature, grammar: emoji_extrude, emoji: '2600'}
+- {word: 'tampering', letter: T, category: object, grammar: generic_toy}
 - {word: 'teddy bear', letter: T, category: animal, grammar: animal_toy, build_as: bear}
 - {word: 'tent', letter: T, category: object, grammar: emoji_extrude, emoji: '26fa'}
 - {word: 'tiger', letter: T, category: animal, grammar: animal_toy}
@@ -306,6 +357,8 @@ words:
 - {word: 'tree', letter: T, category: nature, grammar: emoji_extrude, emoji: '1f334'}
 - {word: 'tricycle', letter: T, category: object, grammar: emoji_extrude, emoji: '1f6b2'}
 - {word: 'truck', letter: T, category: vehicle, grammar: vehicle}
+- {word: 'trumpet', letter: T, category: object, grammar: emoji_extrude, emoji: '1f3ba'}
+- {word: 'tulip', letter: T, category: object, grammar: emoji_extrude, emoji: '1f337'}
 - {word: 'turtle', letter: T, category: animal, grammar: reptile}
 - {word: 'UFO', letter: U, category: vehicle, grammar: emoji_extrude, emoji: '1f6f8'}
 - {word: 'sea urchin', letter: U, category: animal, grammar: generic_toy}
@@ -318,9 +371,13 @@ words:
 - {word: 'unicorn', letter: U, category: animal, grammar: animal_toy}
 - {word: 'unicycle', letter: U, category: vehicle, grammar: generic_toy}
 - {word: 'uniform', letter: U, category: object, grammar: emoji_extrude, emoji: '1f94b'}
+- {word: 'unlock', letter: U, category: object, grammar: generic_toy}
+- {word: 'update', letter: U, category: object, grammar: generic_toy}
 - {word: 'upright piano', letter: U, category: object, grammar: emoji_extrude, emoji: '1f3b9'}
 - {word: 'urn', letter: U, category: object, grammar: emoji_extrude, emoji: '26b1'}
 - {word: 'utensils', letter: U, category: object, grammar: emoji_extrude, emoji: '1f374'}
+- {word: 'utopia', letter: U, category: object, grammar: generic_toy}
+- {word: 'utta pop', letter: U, category: object, grammar: generic_toy}
 - {word: 'vacuum cleaner', letter: V, category: object, grammar: generic_toy}
 - {word: 'van', letter: V, category: vehicle, grammar: vehicle}
 - {word: 'vanilla', letter: V, category: object, grammar: generic_toy}
@@ -328,16 +385,21 @@ words:
 - {word: 'vault', letter: V, category: object, grammar: generic_toy}
 - {word: 'vegetables', letter: V, category: food, grammar: generic_toy}
 - {word: 'velvet', letter: V, category: object, grammar: generic_toy}
+- {word: 'vendor', letter: V, category: object, grammar: generic_toy}
+- {word: 'vessel', letter: V, category: object, grammar: generic_toy}
 - {word: 'vest', letter: V, category: object, grammar: emoji_extrude, emoji: '1f9ba'}
 - {word: 'video camera', letter: V, category: object, grammar: emoji_extrude, emoji: '1f4f9'}
 - {word: 'village', letter: V, category: object, grammar: emoji_extrude, emoji: '1f3d8'}
 - {word: 'vine', letter: V, category: nature, grammar: emoji_extrude, emoji: '1f331'}
 - {word: 'viola', letter: V, category: instrument, grammar: emoji_extrude, emoji: '1f3bb'}
 - {word: 'violin', letter: V, category: instrument, grammar: emoji_extrude, emoji: '1f3bb'}
+- {word: 'vitamin', letter: V, category: object, grammar: generic_toy}
 - {word: 'volcano', letter: V, category: nature, grammar: landscape}
+- {word: 'vowel', letter: V, category: object, grammar: generic_toy}
 - {word: 'vulture', letter: V, category: animal, grammar: emoji_extrude, emoji: '1f426'}
 - {word: 'wagon', letter: W, category: vehicle, grammar: generic_toy}
 - {word: 'wallet', letter: W, category: object, grammar: emoji_extrude, emoji: '1f45b'}
+- {word: 'walnut', letter: W, category: object, grammar: generic_toy}
 - {word: 'walrus', letter: W, category: animal, grammar: generic_toy}
 - {word: 'wasp', letter: W, category: object, grammar: emoji_extrude, emoji: '1f41d'}
 - {word: 'watch', letter: W, category: object, grammar: emoji_extrude, emoji: '231a'}
@@ -352,10 +414,13 @@ words:
 - {word: 'wig', letter: W, category: object, grammar: generic_toy}
 - {word: 'windmill', letter: W, category: object, grammar: generic_toy}
 - {word: 'window', letter: W, category: object, grammar: emoji_extrude, emoji: '1fa9f'}
+- {word: 'wish', letter: W, category: object, grammar: generic_toy}
 - {word: 'wolf', letter: W, category: animal, grammar: emoji_extrude, emoji: '1f43a'}
 - {word: 'woodpecker', letter: W, category: object, grammar: emoji_extrude, emoji: '1f426'}
+- {word: 'wool', letter: W, category: object, grammar: generic_toy}
 - {word: 'worm', letter: W, category: animal, grammar: emoji_extrude, emoji: '1fab1'}
 - {word: 'box', letter: X, category: object, grammar: emoji_extrude, emoji: '1f4e6'}
+- {word: 'boxer', letter: X, category: object, grammar: generic_toy}
 - {word: 'christmas tree', letter: X, category: object, grammar: emoji_extrude, emoji: '1f384'}
 - {word: 'fox', letter: X, category: animal, grammar: emoji_extrude, emoji: '1f98a'}
 - {word: 'ox', letter: X, category: animal, grammar: emoji_extrude, emoji: '1f402'}
@@ -374,23 +439,30 @@ words:
 - {word: 'yard', letter: Y, category: object, grammar: emoji_extrude, emoji: '1f3e1'}
 - {word: 'yardstick', letter: Y, category: object, grammar: generic_toy}
 - {word: 'yarn', letter: Y, category: object, grammar: emoji_extrude, emoji: '1f9f6'}
+- {word: 'yeah', letter: Y, category: object, grammar: generic_toy}
+- {word: 'yell', letter: Y, category: object, grammar: generic_toy}
 - {word: 'yellow bus', letter: Y, category: vehicle, grammar: vehicle, build_as: bus}
 - {word: 'yellow flower', letter: Y, category: object, grammar: emoji_extrude, emoji: '1f4ae'}
 - {word: 'yeti', letter: Y, category: animal, grammar: generic_toy}
+- {word: 'yippie', letter: Y, category: object, grammar: generic_toy}
 - {word: 'yo-yo', letter: Y, category: object, grammar: emoji_extrude, emoji: '1fa80'}
 - {word: 'yodeler', letter: Y, category: object, grammar: generic_toy}
 - {word: 'yoga', letter: Y, category: person, grammar: emoji_extrude, emoji: '1f9d8'}
 - {word: 'yogurt', letter: Y, category: food, grammar: generic_toy}
+- {word: 'yoke', letter: Y, category: object, grammar: generic_toy}
 - {word: 'yolk', letter: Y, category: food, grammar: emoji_extrude, emoji: '1f373'}
 - {word: 'zebra', letter: Z, category: animal, grammar: animal_toy}
 - {word: 'zebra finch', letter: Z, category: animal, grammar: emoji_extrude, emoji: '1f426'}
+- {word: 'zephyr', letter: Z, category: object, grammar: generic_toy}
 - {word: 'zeppelin', letter: Z, category: vehicle, grammar: generic_toy}
 - {word: 'zero', letter: Z, category: object, grammar: generic_toy}
 - {word: 'zest', letter: Z, category: object, grammar: generic_toy}
 - {word: 'zigzag', letter: Z, category: object, grammar: generic_toy}
+- {word: 'zing', letter: Z, category: object, grammar: generic_toy}
 - {word: 'zinnia', letter: Z, category: nature, grammar: emoji_extrude, emoji: '1f33c'}
 - {word: 'zipline', letter: Z, category: object, grammar: generic_toy}
 - {word: 'zipper', letter: Z, category: object, grammar: object_box}
 - {word: 'zither', letter: Z, category: instrument, grammar: emoji_extrude, emoji: '1fa95'}
+- {word: 'zone', letter: Z, category: object, grammar: generic_toy}
 - {word: 'zoo', letter: Z, category: nature, grammar: generic_toy}
 - {word: 'zucchini', letter: Z, category: food, grammar: emoji_extrude, emoji: '1f952'}
