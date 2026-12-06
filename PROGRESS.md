@@ -75,3 +75,9 @@ extra fonts (tools/more_fonts.py). Tests: tests/test_variety.py. Libraries grow 
 - Lexicon: 393 words from 11 songs, identity rules for all, 68 still `generic_toy` (DECISIONS.md).
 - Planner: ~1.4 s/video after vectorising sampling and maximin. 5,000-video `--no-render` simulation: 2.04 s wall / 1.76 s CPU mean per video; rungs 3=15,744, 4=59,188, 5=185,027 (pool of 41 windows is spent by video ~2,000).
 - Full 1080p `abc make` (302.8 s song, 9,084 frames, machine ~55% busy with other jobs): total 618 s = plan 9.6 s + preview/gate 93.9 s + render 378 s (24 fps); peak 689 MB; QA pass; rungs 1=14, 3=3, 5=35; macro share 0.33; 68,229 params.
+
+## 2026-12-06 — re-arranged audio (option B)
+- 15 songs + the original in `music/`; lexicon 465 words (+72 from songs 11-15, many are Whisper filler: see the chat report).
+- New: Demucs stems per song, harmony analysis, procedural arranger, audio QA gates, maximin arrangement choice, `abc make` integration (child
+  process), `tests/test_arrange.py` (6). Song 1: 5 test arrangements all pass every gate; listening pack in `.work/arr/listen/`.
+- E2E draft make with arrangement: QA pass, peak 509 MB, arrangement 90-220 s.

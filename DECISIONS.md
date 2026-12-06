@@ -332,3 +332,33 @@ M3 at 1080p MSAA4 (h264_qsv, user's jobs running): 124 frames, 28.8-31.6 fps end
   fruit: part whitelist), `same_as` a kind (phrases share their kind's rules), or `same_as: _grammar_emoji_extrude`; generic_toy words only get "a body exists" (nothing more can be said).
   Verified by building all 393 words x 2: 0 crashes, 4 first-pass failures (banana aspect, bus window count) which led to two relaxed templates, 0 after the fix.
 - **Approximate mappings you may want to veto** are listed in the report (e.g. cake -> birthday cake emoji, bee -> honeybee, wasp -> honeybee, queen -> princess, guava -> green apple, x marks the spot -> red cross mark).
+
+### Re-arranged audio: your vocal, a new backing track every video (2026-12-06)
+- **Why:** you will upload 2-3 videos a day for 2-3 years from ~16-30 songs, so each song returns ~30-60 times. Visuals already never repeat; the
+  audio did. You approved option B ("re-arrangement") and Demucs (MIT, offline, once per song) and asked that music quality must not drop.
+  This changes the old rule "audio = the song exactly as it is": the vocal is still yours, untouched; everything under it is engine-made.
+- **Stems:** `tools/separate_stems.py` / `engine/music/stems.py` split each song once with Demucs `htdemucs_ft` (best quality model, ~2-8 min per
+  song on this CPU) into `music_stems/<song sha>/` (gitignored, persistent). `abc make` splits a new song on first use; Demucs runs in a
+  subprocess, so `abc make` itself still never imports torch.
+- **Harmony** (`engine/music/harmony.py`): beat grid tracked on the isolated drum stem and moved to each hit's physical transient start (measured:
+  median 1.9 ms, p90 < 10 ms between our kicks and the original's; 10 ms is where flams become audible); bar phase from snare/kick parity +
+  chord-change votes; key (Krumhansl); one chord per beat (24 triads, Viterbi, cheap changes on bar starts); vocal activity per beat.
+- **Arranger** (`engine/creative/arrange.py`, all creative numbers via `P`, lint clean): 12 groove families (`catalog/arrange/grooves.yaml`) with
+  per-video mutations; a synthesised drum kit (round-robin hits, kick choke); 8 bass styles x 6 bass tones; 9 chord instruments x 12 rhythms /
+  arpeggios with voice-led voicings; 5 pad beds; 5 sparkle lines; section dynamics follow the original song's energy; fills and crashes;
+  mix relative to the vocal level, reverb, sidechain, glue compression, tonal matching to the original instrumental (octave EQ, +-6 dB),
+  sub-rumble high-pass; sometimes (15-45 %) the original "other" stem underneath. Mastered to -14 LUFS, true peak -1 dBTP.
+  Instrument physics (bar/bell partial ratios, drawbars) are in `engine/audio/instruments.py`, DSP in `engine/audio/dsp.py`.
+- **Never the same backing for one song:** 32 candidate plans per video; the one farthest (weighted Hamming distance on groove, chord instrument,
+  rhythm, bass, bed, sparkle, hats, percussion, fill, intro) from this song's last 300 arrangements is rendered (`engine/music/rearrange.py`,
+  table `arrangements` in `registry.sqlite`, committed only after the video passes QA).
+- **Audio quality gates** (`engine/music/arrange_qa.py`, measured against your original song; a plan that fails is replaced by the next, after 3
+  failures the original song is used and the run says so): loudness, true peak, kick timing, chord agreement with the original instruments
+  (beat chroma cosine >= 0.70), vocal/backing agreement (>= 0.92 of the original's), vocal clarity in 1-4 kHz (no worse than -2.5 dB vs the
+  original mix), tonal balance (octave bands within 7 dB), fullness (the backing supports the voice at least 85 % as continuously as the original).
+- **Video sync:** the video's beat map is replaced by the snapped drum grid, and energy / onsets are re-read from the new mix, so dance hits and
+  cuts land on the new beat. Lyric timing is unchanged (the vocal is untouched).
+- **Cost:** ~90-220 s per video for the arrangement (CPU, depends on load), in a child process (peak RAM unchanged: 509 MB in the test run).
+- **Opt out:** `python cli.py make --original-audio`.
+- **Honest limit:** the gates prove timing, harmony, loudness, clarity and balance, not taste. Synthesised instruments are cleaner and simpler than
+  Suno's; the listening pack in `.work/arr/listen/` is the real check.
