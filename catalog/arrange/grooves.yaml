@@ -1,0 +1,57 @@
+# Groove families for the re-arranger (engine/creative/arrange.py).
+# One bar of 16 sixteenth steps per voice.  x = accent, o = normal hit, g = ghost, . = rest.
+# These are starting skeletons only: every video mutates them (ghost notes, hat density, dropped / added kicks,
+# swing, velocities, fills) with sampled parameters, and the kit sounds themselves are synthesised fresh each time.
+# A family may list several bar variants; the arranger alternates them (A A A B, A B A B, ...).
+families:
+  pop:
+    swing: [0.0, 0.12]
+    bars:
+      - {kick: "x.......x.o.....", snare: "....x.......x...", hat: "o.o.o.o.o.o.o.o."}
+      - {kick: "x.......x.....o.", snare: "....x.......x...", hat: "o.o.o.o.o.o.o.o."}
+  four_floor:
+    swing: [0.0, 0.08]
+    bars:
+      - {kick: "x...x...x...x...", clap: "....x.......x...", hat: "..o...o...o...o.", shaker: "oooooooooooooooo"}
+  bounce:
+    swing: [0.0, 0.1]
+    bars:
+      - {kick: "x..o..x...o.....", snare: "....x.......x...", hat: "o.o.o.o.o.o.o.o."}
+      - {kick: "x..o..x.......o.", snare: "....x.......x..g", hat: "o.o.o.o.o.o.o.o."}
+  dembow:
+    swing: [0.0, 0.05]
+    bars:
+      - {kick: "x...x...x...x...", snare: "...o..o....o..o.", hat: "o.o.o.o.o.o.o.o."}
+  march:
+    swing: [0.0, 0.0]
+    bars:
+      - {kick: "x.......x.......", snare: "..o.x.o...o.x.oo", hat: "x...x...x...x..."}
+  shuffle:
+    swing: [0.28, 0.4]
+    bars:
+      - {kick: "x.....o.x.......", snare: "....x.......x...", hat: "o.o.o.o.o.o.o.o."}
+      - {kick: "x.....o.x.o.....", snare: "....x.......x...", hat: "o.o.o.o.o.o.o.o."}
+  train:
+    swing: [0.0, 0.1]
+    bars:
+      - {kick: "x.......x.......", snare: "g.o.g.o.g.o.g.o.", hat: "o.o.o.o.o.o.o.o."}
+  halftime:
+    swing: [0.05, 0.2]
+    bars:
+      - {kick: "x......o..o.....", snare: "........x.......", hat: "o.o.o.o.o.o.o.o."}
+  afro:
+    swing: [0.0, 0.12]
+    bars:
+      - {kick: "x.....o...o.....", snare: "....x.......x...", shaker: "o.oo.oo.o.oo.oo.", hat: "..o...o...o...o."}
+  bossa:
+    swing: [0.0, 0.06]
+    bars:
+      - {kick: "x..ox..ox..ox..o", rim: "o..o..o...o..o..", shaker: "oooooooooooooooo"}
+  funk:
+    swing: [0.0, 0.1]
+    bars:
+      - {kick: "x..o..o...o..o..", snare: "....x..g.g..x...", hat: "oooooooooooooooo"}
+  clapalong:
+    swing: [0.0, 0.1]
+    bars:
+      - {kick: "x...o...x...o...", clap: "....x.......x...", tamb: "..o...o...o...o."}

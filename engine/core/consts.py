@@ -97,3 +97,16 @@ FOOTAGE_SPEED = (0.9, 1.1)       # variant speed range
 VARIANT_BINS = {"zoom": 4, "pan": 4, "speed": 3, "grade": 4}
 FOOTAGE_WINDOW_S = 2.6           # one pooled window (matches the v2 cuts)
 FOOTAGE_W, FOOTAGE_H = 1280, 720
+
+# re-arranger (engine/creative/arrange.py): structural music numbers
+STEPS_PER_BEAT = 4               # sixteenth-note grid
+STEPS_PER_BAR = 16
+PITCH_CLASSES = 12
+TRIADS = {"maj": (0, 4, 7), "min": (0, 3, 7)}
+ARR_LUFS = -14.0                 # YouTube loudness target (integrated)
+ARR_TRUE_PEAK_DB = -1.0
+ARR_ROUND_ROBIN = 4              # synthesised variants per drum hit (no machine-gun repeats)
+ARR_TAIL_S = 2.5                 # longest note tail rendered
+ARR_LEVELS = 4                   # energy levels 0..3 a bar can have
+DB = 20.0                        # amplitude <-> decibel
+EIGHTH_SWING_FROM = 0.25         # a groove family whose swing range exceeds this swings eighths (shuffle), others sixteenths
