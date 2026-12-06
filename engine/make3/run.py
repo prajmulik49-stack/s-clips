@@ -70,6 +70,8 @@ class MakeResult:
     params: int = 0
     report: str = ""
     notes: list = field(default_factory=list)
+    arrangement: dict = field(default_factory=dict)
+    arrange_s: float = 0.0
 
 
 def pick_music(store: GenomeStore, explicit: str | None = None) -> Path:
@@ -118,7 +120,8 @@ def _fingerprint(show: Show, frames: list[np.ndarray], plans: list) -> N.VideoFi
 
 def make(seed: int | None = None, music: str | None = None, draft: bool = False, limit_s: float | None = None, out_dir: Path | None = None,
          keep_work: bool = False, replace_out: bool = False, store: GenomeStore | None = None, log=print, width: int | None = None,
-         height: int | None = None, msaa: int = 4, skip_gate: bool = False, report_dir: Path | None = None) -> MakeResult:
+         height: int | None = None, msaa: int = 4, skip_gate: bool = False, report_dir: Path | None = None,
+         original_audio: bool = False) -> MakeResult:
     t_all = time.time()
     catalog.grammars.load_all()
     store = store or GenomeStore()
@@ -136,6 +139,21 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
     res.music = song.name
     log(f"[make] run {run_id}  song {song.name}  {W}x{H}")
     mm = analyze_music(song, log=log)
+    # ── audio: the song's own vocal over a backing track no earlier video of this song used ──────────────
+    arr = None
+    audio_src = song
+    if not original_audio:
+        from engine.music import rearrange as RA
+        arr = RA.rearrange(song, seed, store, work, log=log)
+        res.arrange_s = arr.seconds
+        if arr.ok:
+            RA.resync_music_map(mm, arr)
+            audio_src = arr.wav
+            res.arrangement = {"seed": arr.seed, "novelty": round(arr.novelty, 3), **arr.descriptor,
+                               "qa": {k: v for k, v in arr.qa.items() if k not in ("pass",)}}
+        else:
+            res.notes.append(f"re-arrangement: {len(arr.tries)} plans failed the audio gates "
+                             f"({[t['failed'] for t in arr.tries]}); the original song audio was used")
     known = [N.VideoFingerprint.from_json(s) for s in store.videos(NOVELTY_HISTORY)]
 
     # ── plan + novelty gate on a cheap preview ──────────────────────────────
@@ -177,8 +195,10 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
     gb = GL(W, H, msaa, ctx=ga.ctx)
     tr = ToyRenderer(ga)
     tmp_video = work / "video.mp4"
-    comment = f"abc-engine v3 seed={seed} attempt={res.attempt} music={song.name} run={run_id}. {show.credits()}"[:3500]
-    sink = FrameSink(tmp_video, W, H, FPS, pick_encoder(), audio=song, audio_ss=0.0, audio_t=f_to / FPS, comment=comment)
+    arr_note = (f" arrangement={arr.descriptor.get('groove')}/{arr.descriptor.get('comp')}/{arr.descriptor.get('bass')}"
+                if arr is not None and arr.ok else " arrangement=original")
+    comment = f"abc-engine v3 seed={seed} attempt={res.attempt} music={song.name}{arr_note} run={run_id}. {show.credits()}"[:3500]
+    sink = FrameSink(tmp_video, W, H, FPS, pick_encoder(), audio=audio_src, audio_ss=0.0, audio_t=f_to / FPS, comment=comment)
     t_r = time.time()
     peak = 0.0
     seg_marks = {sg.f0: sg for sg in show.segments}
@@ -220,6 +240,11 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
     show.commit_genomes(show.used_plans())
     show.commit()
     store.mark_music(file_sha(song), str(song))
+    if arr is not None and arr.ok:
+        RA.commit(store, name, arr)
+        for k, v in (arr.log.values.items() if arr.log else []):
+            show.log.record(f"audio/{k}", v)
+        show.log.entity("audio/arrangement", json.dumps(arr.descriptor, sort_keys=True))
     rep_dir = Path(report_dir) if report_dir else ROOT / "reports"
     rep_dir.mkdir(parents=True, exist_ok=True)
     show.log.entity("video/seed", str(seed))

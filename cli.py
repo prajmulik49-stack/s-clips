@@ -122,10 +122,16 @@ def make_cmd(music: str = typer.Option(None, help="music file (default: least re
              keep_work: bool = typer.Option(False, help="keep .work/<run>/ after success"),
              replace_out: bool = typer.Option(False, help="delete the other .mp4 files in out/ after success"),
              out_dir: Path = typer.Option(None, help="default: out/"),
-             skip_gate: bool = typer.Option(False, help="skip the novelty gate (no preview render)")) -> None:
-    """ONE command: song from music/ -> ONE finished, never-repeating video in out/. No questions asked; no ML model is loaded."""
+             skip_gate: bool = typer.Option(False, help="skip the novelty gate (no preview render)"),
+             original_audio: bool = typer.Option(False, help="use the song exactly as it is (no re-arranged backing)")
+             ) -> None:
+    """ONE command: song from music/ -> ONE finished, never-repeating video in out/. No questions asked. The song's own
+    vocal gets a backing track no earlier video of that song used (Demucs splits each song once, offline)."""
     from engine.make3.run import make
-    res = make(seed, music, draft, limit_s, out_dir, keep_work, replace_out, skip_gate=skip_gate, log=typer.echo)
+    res = make(seed, music, draft, limit_s, out_dir, keep_work, replace_out, skip_gate=skip_gate, log=typer.echo,
+               original_audio=original_audio)
+    if res.arrangement:
+        typer.echo(f"arrangement {res.arrangement}  ({res.arrange_s}s)")
     typer.echo(f"rungs {res.rungs}  macro share {res.macro_share}  stock blocks {res.stock_blocks}  re-plans {len(res.replans)}  plan {res.plan_s}s preview {res.preview_s}s "
                f"render {res.render_s}s total {res.total_s}s")
     for n in res.notes:

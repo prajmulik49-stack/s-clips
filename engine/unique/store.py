@@ -40,6 +40,8 @@ class GenomeStore:
         self.con.execute("CREATE INDEX IF NOT EXISTS genomes_word ON genomes(kind, word, grammar)")
         self.con.execute("CREATE TABLE IF NOT EXISTS music_use (sha TEXT PRIMARY KEY, path TEXT, last_used REAL, uses INTEGER)")
         self.con.execute("CREATE TABLE IF NOT EXISTS videos (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, fingerprint TEXT)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS arrangements (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, "
+                         "song_sha TEXT, seed INTEGER, descriptor TEXT)")
         self._cache: dict[tuple, np.ndarray] = {}
 
     def close(self) -> None:
@@ -111,6 +113,20 @@ class GenomeStore:
     def add_video(self, video: str, fingerprint_json: str) -> None:
         self.con.execute("INSERT INTO videos (ts, video, fingerprint) VALUES (?,?,?)", (time.time(), video, fingerprint_json))
         self.con.commit()
+
+    def add_arrangement(self, video: str, song_sha: str, seed: int, descriptor: dict) -> None:
+        self.con.execute("INSERT INTO arrangements (ts, video, song_sha, seed, descriptor) VALUES (?,?,?,?,?)",
+                         (time.time(), video, song_sha, int(seed), json.dumps(descriptor, sort_keys=True)))
+        self.con.commit()
+
+    def arrangements(self, song_sha: str | None = None, last: int = 300) -> list[dict]:
+        """Descriptors of the most recent re-arrangements (of one song, or of all songs)."""
+        if song_sha is None:
+            rows = self.con.execute("SELECT descriptor FROM arrangements ORDER BY id DESC LIMIT ?", (last,)).fetchall()
+        else:
+            rows = self.con.execute("SELECT descriptor FROM arrangements WHERE song_sha=? ORDER BY id DESC LIMIT ?",
+                                    (song_sha, last)).fetchall()
+        return [json.loads(r[0]) for r in rows]
 
     def videos(self, last: int = 400) -> list[str]:
         """Fingerprint JSON strings of the most recent videos."""
