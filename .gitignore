@@ -19,7 +19,7 @@ assets/kids/
 assets/models/
 assets/stock/
 assets/emoji/
-music/
+/music/
 reference/
 manifests/
 *.mp4
@@ -28,3 +28,4 @@ manifests/
 
 footage/
 reports/
+music_stems/
