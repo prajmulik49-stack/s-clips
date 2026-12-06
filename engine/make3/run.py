@@ -20,7 +20,7 @@ import psutil
 
 import catalog.grammars
 from engine.compose.render import pick_encoder
-from engine.config import ROOT
+from engine.config import ROOT, cfg
 from engine.core.consts import FPS, NOVELTY_HISTORY
 from engine.core.hashing import stable_int
 from engine.core.variation import ParamLog
@@ -64,6 +64,7 @@ class MakeResult:
     peak_rss_mb: float = 0.0
     rungs: dict = field(default_factory=dict)
     macro_share: float = 0.0
+    title: str = ""
     stock_blocks: int = 0
     replans: list = field(default_factory=list)
     qa: dict = field(default_factory=dict)
@@ -125,7 +126,7 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
     t_all = time.time()
     catalog.grammars.load_all()
     store = store or GenomeStore()
-    pool = Pool(store)
+    pool = Pool(store) if cfg().get("stock_footage", True) else None     # off: every block is the 3D macro shot
     seed = int.from_bytes(os.urandom(8), "little") >> 33 if seed is None else int(seed)
     run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{seed}"
     work = ROOT / ".work" / run_id
@@ -232,7 +233,8 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
     final = out_dir / name
     if replace_out:
         for old in sorted(out_dir.glob("*.mp4")):
-            old.unlink()
+            for side in (old, old.with_suffix(".txt"), old.with_suffix(".jpg")):      # the video and its upload kit
+                side.unlink(missing_ok=True)
     shutil.move(str(tmp_video), str(final))
     real_fp = N.make_fingerprint(_video_frames(final), G.encode(STAGE_SPEC, show.stage_genome(0)), [N.genome_id(p.word, p.obj_g) for p in show.used_plans()],
                                  [G.encode(MOTION_SPEC, p.motion_g[w]) for p in show.used_plans() for w in ("up", "lo", "obj")])
@@ -251,6 +253,13 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
     show.log.save(rep_dir / f"{final.stem}_variation_report.json")
     res.report = str(rep_dir / f"{final.stem}_variation_report.json")
     res.path, res.ok = str(final), True
+    try:                                       # upload kit next to the video: <name>.txt (title/description/tags) + <name>.jpg
+        from engine.publish.meta import build as build_upload_kit
+        kit = build_upload_kit(final, seed, [s for s in show.slots if s.f1 <= f_to], show.used_plans(), f_to / FPS, store)
+        res.title = kit.title
+        log(f"[make] title: {kit.title}")
+    except Exception as e:                     # never lose a finished video over its metadata
+        res.notes.append(f"upload kit failed: {e!r}")
     if not keep_work:
         shutil.rmtree(work, ignore_errors=True)
     res.total_s = round(time.time() - t_all, 1)

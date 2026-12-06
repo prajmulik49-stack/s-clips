@@ -362,3 +362,12 @@ M3 at 1080p MSAA4 (h264_qsv, user's jobs running): 124 frames, 28.8-31.6 fps end
 - **Opt out:** `python cli.py make --original-audio`.
 - **Honest limit:** the gates prove timing, harmony, loudness, clarity and balance, not taste. Synthesised instruments are cleaner and simpler than
   Suno's; the listening pack in `.work/arr/listen/` is the real check.
+
+## Monetization hardening: no stock footage, per-video upload kit (2026-12-06)
+- **Stock footage off** (`config.yaml: stock_footage: false`): `abc make` builds no footage pool, so every block is our own 3D macro
+  shot and every frame of every video is original. Set it back to `true` to use the Pexels/Pixabay pool again.
+- **Upload kit per video** (`engine/publish/meta.py`): next to each MP4, `<name>.txt` (title, description with chapters, tags,
+  "made for kids" reminder) and `<name>.jpg` (1280x720 thumbnail: one of the video's own frames, at the featured word, with big
+  text in the video's own caption font and random colours). Title shape and thumbnail text are chosen farthest from the last
+  500 videos' (table `publish`), never repeating the previous shapes. Honesty rules: only sung words are named, "A to Z" only when
+  >= 24 letters are covered, Whisper filler words are never featured. `--replace-out` also deletes the old `.txt`/`.jpg`.

@@ -42,6 +42,8 @@ class GenomeStore:
         self.con.execute("CREATE TABLE IF NOT EXISTS videos (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, fingerprint TEXT)")
         self.con.execute("CREATE TABLE IF NOT EXISTS arrangements (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, "
                          "song_sha TEXT, seed INTEGER, descriptor TEXT)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS publish (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, video TEXT, "
+                         "title TEXT, template TEXT, thumb_text TEXT)")
         self._cache: dict[tuple, np.ndarray] = {}
 
     def close(self) -> None:
@@ -127,6 +129,16 @@ class GenomeStore:
             rows = self.con.execute("SELECT descriptor FROM arrangements WHERE song_sha=? ORDER BY id DESC LIMIT ?",
                                     (song_sha, last)).fetchall()
         return [json.loads(r[0]) for r in rows]
+
+    def add_publish(self, video: str, title: str, template: str, thumb_text: str) -> None:
+        self.con.execute("INSERT INTO publish (ts, video, title, template, thumb_text) VALUES (?,?,?,?,?)",
+                         (time.time(), video, title, template, thumb_text))
+        self.con.commit()
+
+    def published(self, last: int = 500) -> list[tuple[str, str, str]]:
+        """(title, template, thumbnail text) of the most recent videos, newest first."""
+        return [tuple(r) for r in self.con.execute("SELECT title, template, thumb_text FROM publish ORDER BY id DESC LIMIT ?",
+                                                   (last,)).fetchall()]
 
     def videos(self, last: int = 400) -> list[str]:
         """Fingerprint JSON strings of the most recent videos."""

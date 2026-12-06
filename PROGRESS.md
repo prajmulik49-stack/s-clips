@@ -81,3 +81,9 @@ extra fonts (tools/more_fonts.py). Tests: tests/test_variety.py. Libraries grow 
 - New: Demucs stems per song, harmony analysis, procedural arranger, audio QA gates, maximin arrangement choice, `abc make` integration (child
   process), `tests/test_arrange.py` (6). Song 1: 5 test arrangements all pass every gate; listening pack in `.work/arr/listen/`.
 - E2E draft make with arrangement: QA pass, peak 509 MB, arrangement 90-220 s.
+
+## 2026-12-06 — same-song pair, stock off, upload kit
+- All 16 songs split + analysed (`music_stems/`, no failures).
+- Two full 1080p videos of `2.mp3` back to back: both QA pass; backings differ in every field (halftime / steel arp / square bass /
+  strings vs shuffle / kalimba arp / square eighths / no bed). Render ~6.5-8.5 min each, peak ~715 MB.
+- Stock footage off; upload kit (title / description / chapters / tags / thumbnail) per video; `tests/test_publish.py` (5). Full suite passes.
