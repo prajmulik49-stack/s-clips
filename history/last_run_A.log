@@ -1,35 +1,22 @@
-commit 1e08781  emoji svgs: 3751
-[daily] other channel's history not readable (HTTP Error 404: Not Found); using the local copy (0 rows)
-[daily] channel A  date 2026-12-11  count 2  history: own 0, other channel 0
+commit d997d6b  emoji svgs: 3751
+[daily] channel A  date 2026-12-11  count 1  history: own 2, other channel 2
 [daily] uploading to: Sourav Joshi gang
-[daily] video 1: seed 501259018115398963  song 1.mp3  (attempt 1)
-[make] run 20261211-093301_501259018115398963  song 1.mp3  1920x1080
-[make] arrangement clapalong / uke/arp:arp_dotted/up / octave_bounce/square / bed warm_pad  novelty 1.00  QA PASS
+[daily] video 3: seed 1014099481861734848  song 11.mp3  (attempt 1)
+[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
+[make] run 20261211-103314_1014099481861734848  song 11.mp3  1920x1080
+  demucs htdemucs_ft: 11.mp3 ...
+  harmony: 308 beats, bar phase 0 (drum parity None (conf 0.13), chord-change votes {0: 21, 1: 13, 2: 6, 3: 19})
+  harmony: key D maj, chord fit 1.02, 7 distinct chords
+[make] arrangement bounce / epiano/arp:arp8/down / root_quarters/saw / bed warm_pad  novelty 1.00  QA PASS
 MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=0, 2=0, 3=0, 4=0, 5=28
-macro share 0.46; reasons: {'no pool': 28}
-[make] block  0 A apple        8%  798 MB
-[make] block  8 I ironing board  24%  834 MB
-[make] block 16 Q queen       44%  853 MB
-[make] block 24 Y yellow bus  69%  856 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: ABC Learning for Kids ✨ | B is For Bottle | Preschool Learning Songs 🎨 | Learning Alphabet
-[make] done: ABC_20261211-0950_501259018115398963.mp4  176s video in 1053s  (6.8 fps render)  peak 865 MB  29889 params
-[daily] uploaded: https://youtu.be/PRX8SUkNS5Y  public  ABC Learning for Kids ✨ | B is For Bottle | Preschool Learning Songs 🎨 | Learning Alphabet
-[daily] video 2: seed 1040567570284509038  song 10.mp3  (attempt 1)
-[make] run 20261211-095038_1040567570284509038  song 10.mp3  1920x1080
-  demucs htdemucs_ft: 10.mp3 ...
-  harmony: 322 beats, bar phase 0 (drum parity 0 (conf 2.13), chord-change votes {0: 69, 2: 38})
-  harmony: key F maj, chord fit 1.04, 5 distinct chords
-[make] arrangement four_floor / epiano/rhythm:quarters / syncopated/square / bed organ_pad  novelty 1.00  QA PASS
 rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.43; reasons: {'no pool': 26}
-[make] block  0 A apple        3%  1150 MB
-[make] block  8 I ice cream truck  29%  1224 MB
-[make] block 16 Q cool to check it's  54%  1226 MB
-[make] block 24 Y yard        83%  1237 MB
+macro share 0.38; reasons: {'no footage in the pool': 10, 'no stock for this kind of word (people / objects)': 16}
+[make] block  0 A apple       11%  802 MB
+[make] block  8 I icicle      32%  871 MB
+[make] block 16 Q quilt       52%  879 MB
+[make] block 24 Y yippie      73%  882 MB
 [make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: The ABC Alphabet Song | Learn ABCD Video With Cartoon Vol | ABC Nursery Rhymes Video
-[make] done: ABC_20261211-1011_1040567570284509038.mp4  149s video in 1225s  (7.2 fps render)  peak 1237 MB  28198 params
-[daily] uploaded: https://youtu.be/CAOmiOFU2W0  scheduled 2026-12-11T18:11:04.000Z  The ABC Alphabet Song | Learn ABCD Video With Cartoon Vol | ABC Nursery Rhymes Video
-[daily] finished: 2/2 ok
+[make] title: M is For Mushroom, W is For Wool | ABC Nursery Rhymes Video | Preschool Learning Songs 🎈
+[make] done: ABC_20261211-1052_1014099481861734848.mp4  147s video in 1161s  (7.7 fps render)  peak 884 MB  23763 params
+[daily] uploaded: https://youtu.be/Dab7E8EF7ec  private  M is For Mushroom, W is For Wool | ABC Nursery Rhymes Video | Preschool Learning Songs 🎈
+[daily] finished: 1/1 ok
