@@ -65,6 +65,7 @@ class MakeResult:
     rungs: dict = field(default_factory=dict)
     macro_share: float = 0.0
     title: str = ""
+    kit: dict = field(default_factory=dict)
     stock_blocks: int = 0
     replans: list = field(default_factory=list)
     qa: dict = field(default_factory=dict)
@@ -257,6 +258,8 @@ def make(seed: int | None = None, music: str | None = None, draft: bool = False,
         from engine.publish.meta import build as build_upload_kit
         kit = build_upload_kit(final, seed, [s for s in show.slots if s.f1 <= f_to], show.used_plans(), f_to / FPS, store)
         res.title = kit.title
+        res.kit = {"title": kit.title, "description": kit.description, "tags": kit.tags, "thumbnail": str(kit.thumbnail),
+                   "template": kit.template}
         log(f"[make] title: {kit.title}")
     except Exception as e:                     # never lose a finished video over its metadata
         res.notes.append(f"upload kit failed: {e!r}")

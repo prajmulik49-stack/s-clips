@@ -30,23 +30,37 @@ THUMB_W, THUMB_H = 1280, 720
 NOT_FEATURED = {"yeah", "yippie", "laugh", "update", "unlock", "glow", "tampering", "kingfish", "night", "shh", "pop",
                 "the", "and", "you", "for"}
 
-TEMPLATES: dict[str, str] = {
-    "abc_more": "ABC Song for Kids | {L1} for {W1}, {L2} for {W2} & More",
-    "three_words": "{W1}, {W2} and {W3}! Alphabet Phonics Song for Toddlers",
-    "learn_with": "Learn Letters with {W1} and {W2} | ABC Phonics Song",
-    "is_for": "Sing the ABCs: {L1} Is for {W1} | Kids Alphabet Song",
-    "letter_trio": "Phonics Song for Kids: {L1} {L2} {L3} with {W1}, {W2} and {W3}",
-    "dance_party": "Alphabet Dance Party with {W1} & {W2} | ABC Song for Preschool",
-    "exclaim": "{L1} for {W1}! Fun ABC Song for Toddlers and Kids",
-    "baby": "Baby ABC Song with {W1} | Letter Sounds for Kids",
-    "dancing_letters": "Dancing Letters ABC Song | {W1}, {W2} & {W3}",
-    "sounds": "Letter Sounds Song | {L1} {W1}, {L2} {W2}, {L3} {W3} | Phonics for Kids",
-    "question": "What Starts with {L1}? {W1}! | ABC Phonics Song for Kids",
-    "singalong": "ABC Sing-Along for Kids with {W1}, {W2} and Friends",
-    "a_to_z": "Learn the Alphabet A to Z | {W1}, {W2}, {W3} | Kids ABC Song",
-    "a_to_z2": "ABC Phonics Song A to Z with {W1} and {W2} | Toddler Learning",
+# Titles are built ONLY from the phrases of the channel owner's three model titles:
+#   "The ABC Alphabet Song | ABC Nursery Rhymes Video | Learn ABCD Song For Toddlers | A is For Apple"
+#   "ABC Learning for Kids 🍎 | Master Alphabet Letters Sounds & First Words | Preschool Learning Songs 🌈"
+#   "A is For Apple | Learn ABCD Video With Cartoon Egg | ABC Nursery Rhymes Video | Learning Alphabet"
+# A title = 3-4 different phrases joined by " | " (first one a LEAD). The letter / word / emoji slots are filled from what this
+# video really shows, and the order + choice is picked farthest from every earlier title of BOTH channels (never an exact repeat).
+PHRASES: dict[str, str] = {
+    "alphabet_song": "The ABC Alphabet Song",
+    "nursery": "ABC Nursery Rhymes Video",
+    "learn_song": "Learn ABCD Song For Toddlers",
+    "is_for": "{L1} is For {W1}",
+    "is_for2": "{L1} is For {W1}, {L2} is For {W2}",
+    "learning_kids": "ABC Learning for Kids {E1}",
+    "master": "Master Alphabet Letters Sounds & First Words",
+    "preschool": "Preschool Learning Songs {E2}",
+    "cartoon": "Learn ABCD Video With Cartoon {W3}",
+    "learning_alpha": "Learning Alphabet",
 }
-FULL_ONLY = {"a_to_z", "a_to_z2"}
+LEADS = ("alphabet_song", "learning_kids", "is_for", "is_for2")
+TEMPLATES = PHRASES                       # kept for callers that list the template names
+FULL_ONLY: set[str] = set()
+EMOJI = {"apple": "🍎", "ball": "⚽", "bus": "🚌", "car": "🚗", "cat": "🐱", "dog": "🐶", "duck": "🦆", "egg": "🥚", "elephant": "🐘",
+         "fish": "🐟", "frog": "🐸", "grapes": "🍇", "guitar": "🎸", "hat": "🎩", "horse": "🐴", "ice": "🧊", "igloo": "🏠",
+         "jellyfish": "🪼", "kite": "🪁", "lion": "🦁", "lemon": "🍋", "monkey": "🐒", "moon": "🌙", "nest": "🪺", "octopus": "🐙",
+         "orange": "🍊", "owl": "🦉", "panda": "🐼", "pig": "🐷", "queen": "👑", "rabbit": "🐰", "rainbow": "🌈", "robot": "🤖",
+         "rocket": "🚀", "sun": "☀️", "star": "⭐", "tiger": "🐯", "train": "🚂", "tree": "🌳", "umbrella": "☂️", "violin": "🎻",
+         "watermelon": "🍉", "whale": "🐳", "xylophone": "🎵", "yoyo": "🪀", "zebra": "🦓", "banana": "🍌", "butterfly": "🦋",
+         "carrot": "🥕", "dinosaur": "🦕", "giraffe": "🦒", "kangaroo": "🦘", "mango": "🥭", "penguin": "🐧", "strawberry": "🍓",
+         "turtle": "🐢", "unicorn": "🦄", "van": "🚐", "bee": "🐝", "cake": "🎂", "drum": "🥁", "flower": "🌸", "balloon": "🎈"}
+GENERIC_EMOJI = ["🌈", "⭐", "🎵", "🎈", "✨", "🎶", "🌟", "🎨"]
+EXTRA_HISTORY: list[tuple[str, str, str]] = []     # titles already used on the OTHER channel (set by engine.publish.daily)
 
 THUMB_TEXTS = ["ABC SONG", "LEARN ABC", "{L1} is for {W1}!", "{L1}{l1} {L2}{l2} {L3}{l3}", "SING ABC!", "{W1}!",
                "ABC + {W1}", "PHONICS!", "LET'S SING ABC"]
@@ -64,6 +78,14 @@ CLOSINGS = [
     "Can your child find something at home that starts with the same letter?",
     "Sing it again and try clapping on every letter!",
     "Which word was your favourite? Try making up a new word for each letter together.",
+]
+ABOUT = [
+    "About this video:",
+    "- 100% original animation made with our own animation software. The 3D letters, characters, colours, camera moves and "
+    "the music arrangement are generated new for this video, so every video on this channel is different.",
+    "- No re-uploaded, compiled or third-party footage is used.",
+    "- Made for kids: an educational alphabet and phonics song for toddlers and preschoolers (ages 1-5). Watch together!",
+    "- Music: our own ABC song with a backing track arranged fresh for this video.",
 ]
 BASE_TAGS = ["abc song", "alphabet song", "phonics song", "abc for kids", "learn abc", "kids songs", "toddler learning",
              "preschool learning", "letter sounds", "abc phonics", "alphabet for toddlers", "kindergarten songs",
@@ -99,7 +121,10 @@ def _featurable(w: str) -> bool:
 def _fill(tpl: str, feat: list[tuple[str, str, float]]) -> str:
     d = {}
     for i, (L, w, _) in enumerate(feat, 1):
-        d[f"L{i}"], d[f"l{i}"], d[f"W{i}"] = L, L.lower(), w.capitalize()
+        d[f"L{i}"], d[f"l{i}"], d[f"W{i}"] = L, L.lower(), " ".join(x.capitalize() for x in w.split())
+        d[f"E{i}"] = EMOJI.get(w.lower().split()[-1]) or GENERIC_EMOJI[stable_int(f"emoji/{w}/{i}", 31) % len(GENERIC_EMOJI)]
+    for i in (1, 2, 3):
+        d.setdefault(f"E{i}", GENERIC_EMOJI[i])
     return tpl.format(**d)
 
 
@@ -112,27 +137,39 @@ def _similarity(a: str, b: str) -> float:
     return len(ta & tb) / max(1, len(ta | tb))
 
 
+def _compose(rng, feat) -> tuple[str, str]:
+    lead = LEADS[int(rng.integers(0, len(LEADS)))]
+    rest = [k for k in PHRASES if k != lead and not (k.startswith("is_for") and lead.startswith("is_for"))]
+    n = int(rng.integers(2, 4))
+    keys = [lead] + [rest[i] for i in rng.choice(len(rest), size=n, replace=False)]
+    if sum(k.startswith("is_for") for k in keys) > 1:
+        keys = [k for i, k in enumerate(keys) if i == 0 or not k.startswith("is_for")]
+    title = " | ".join(_fill(PHRASES[k], feat) for k in keys)
+    title = re.sub(r"\s+\|", " |", re.sub(r" {2,}", " ", title)).strip()
+    return title, "+".join(keys)
+
+
 def _pick_title(rng, words, history) -> tuple[str, str, list]:
-    feat_pool = [x for x in words if _featurable(x[1])] or words
-    full = len(words) >= FULL_ALPHABET
-    names = [k for k in TEMPLATES if full or k not in FULL_ONLY]
-    recent_tpl = [h[1] for h in history[:max(1, len(TEMPLATES) // 2)]]
-    best, best_score = None, -1.0
-    for _ in range(CANDIDATES):
-        k = names[int(rng.integers(0, len(names)))]
+    feat_pool = [x for x in words if _featurable(x[1])] or words or [("A", "apple", 0.0)]
+    history = list(history) + list(EXTRA_HISTORY)
+    used = {h[0].lower() for h in history}
+    recent_tpl = [h[1] for h in history[:6]]
+    best, best_score = None, -1e9
+    for _ in range(CANDIDATES * 3):
         idx = sorted(rng.choice(len(feat_pool), size=min(3, len(feat_pool)), replace=False))
         feat = [feat_pool[i] for i in idx]
         while len(feat) < 3:
             feat.append(feat[-1])
-        title = _fill(TEMPLATES[k], feat)
-        if len(title) > TITLE_MAX:
+        title, k = _compose(rng, feat)
+        if len(title) > TITLE_MAX or title.lower() in used:
             continue
-        sim = max((_similarity(title, h[0]) for h in history), default=0.0)
-        score = (1.0 - sim) - (0.5 if k in recent_tpl else 0.0) - (0.2 if len(title) > TITLE_SOFT else 0.0)
-        if title in {h[0] for h in history}:
-            score -= 2.0
+        sim = max((_similarity(title, h[0]) for h in history[:HISTORY]), default=0.0)
+        score = (1.0 - sim) - (0.4 if k in recent_tpl else 0.0) - (0.15 if len(title) > 90 else 0.0)
         if score > best_score:
             best, best_score = (title, k, feat), score
+    if best is None:                              # every candidate was taken (never in practice): add the run's letters
+        title, k = _compose(rng, feat)
+        best = (f"{title[:80]} | {''.join(L for L, _, _ in feat_pool[:5])}", k, feat)
     return best
 
 
@@ -153,7 +190,7 @@ def _description(rng, words, duration, feat) -> str:
     if ch:
         parts += ["", *ch]
     tags = list(rng.choice(HASHTAGS, size=3, replace=False))
-    parts += ["", CLOSINGS[int(rng.integers(0, len(CLOSINGS)))], "", " ".join(tags)]
+    parts += ["", CLOSINGS[int(rng.integers(0, len(CLOSINGS)))], "", *ABOUT, "", " ".join(tags)]
     return "\n".join(parts)
 
 

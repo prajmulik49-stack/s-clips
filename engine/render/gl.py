@@ -18,6 +18,10 @@ class GLUnavailableError(RuntimeError):
 
 def make_context() -> moderngl.Context:
     try:
+        import os
+        backend = os.environ.get("ABC_GL_BACKEND")          # "egl" on a headless Linux server (Mesa llvmpipe)
+        if backend:
+            return moderngl.create_standalone_context(require=330, backend=backend)
         return moderngl.create_standalone_context(require=330)
     except Exception as e:  # noqa: BLE001
         raise GLUnavailableError(f"cannot create a headless OpenGL 3.3 core context: {e}") from e

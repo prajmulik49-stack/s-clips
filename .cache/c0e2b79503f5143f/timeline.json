@@ -1,0 +1,458 @@
+{
+ "blocks": [
+  {
+   "letter": "A",
+   "word": "apple",
+   "pass_index": 0,
+   "start_s": 7.02,
+   "end_s": 14.12,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 7.02,
+    "end_s": 11.9
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "B",
+   "word": "bee",
+   "pass_index": 0,
+   "start_s": 14.12,
+   "end_s": 17.8,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 14.12,
+    "end_s": 15.54
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.75,
+   "source": "whisper"
+  },
+  {
+   "letter": "U",
+   "word": "unicorn",
+   "pass_index": 0,
+   "start_s": 17.8,
+   "end_s": 23.19,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 17.8,
+    "end_s": 19.28
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.569,
+   "source": "whisper"
+  },
+  {
+   "letter": "F",
+   "word": "fire truck",
+   "pass_index": 1,
+   "start_s": 28.98,
+   "end_s": 32.98,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 28.98,
+    "end_s": 30.9
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.667,
+   "source": "whisper"
+  },
+  {
+   "letter": "E",
+   "word": "ear",
+   "pass_index": 2,
+   "start_s": 32.6,
+   "end_s": 40.46,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 32.6,
+    "end_s": 34.16
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.587,
+   "source": "whisper"
+  },
+  {
+   "letter": "I",
+   "word": "ink",
+   "pass_index": 2,
+   "start_s": 40.46,
+   "end_s": 43.96,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 40.46,
+    "end_s": 41.48
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "J",
+   "word": "jaguar",
+   "pass_index": 2,
+   "start_s": 43.96,
+   "end_s": 47.46,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 43.96,
+    "end_s": 45.34
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "K",
+   "word": "kitten",
+   "pass_index": 2,
+   "start_s": 47.46,
+   "end_s": 51.12,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 47.46,
+    "end_s": 49.04
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "L",
+   "word": "lion",
+   "pass_index": 2,
+   "start_s": 51.12,
+   "end_s": 61.9,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 51.12,
+    "end_s": 52.58
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.75,
+   "source": "whisper"
+  },
+  {
+   "letter": "M",
+   "word": "muffin",
+   "pass_index": 2,
+   "start_s": 61.9,
+   "end_s": 65.84,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 61.9,
+    "end_s": 63.58
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.6,
+   "source": "whisper"
+  },
+  {
+   "letter": "N",
+   "word": "nut",
+   "pass_index": 2,
+   "start_s": 65.84,
+   "end_s": 72.8,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 65.84,
+    "end_s": 67.54
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.667,
+   "source": "whisper"
+  },
+  {
+   "letter": "P",
+   "word": "panda",
+   "pass_index": 2,
+   "start_s": 72.8,
+   "end_s": 76.48,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 72.8,
+    "end_s": 74.4
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.75,
+   "source": "whisper"
+  },
+  {
+   "letter": "Q",
+   "word": "quarter",
+   "pass_index": 2,
+   "start_s": 76.48,
+   "end_s": 80.06,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 76.48,
+    "end_s": 78.34
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.778,
+   "source": "whisper"
+  },
+  {
+   "letter": "R",
+   "word": "rooster",
+   "pass_index": 2,
+   "start_s": 80.06,
+   "end_s": 83.54,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 80.06,
+    "end_s": 81.54
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.615,
+   "source": "whisper"
+  },
+  {
+   "letter": "S",
+   "word": "ship",
+   "pass_index": 2,
+   "start_s": 83.54,
+   "end_s": 87.1,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 83.54,
+    "end_s": 85.96
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.6,
+   "source": "whisper"
+  },
+  {
+   "letter": "T",
+   "word": "train",
+   "pass_index": 2,
+   "start_s": 87.1,
+   "end_s": 90.92,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 87.1,
+    "end_s": 88.82
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "Y",
+   "word": "yo-yo",
+   "pass_index": 2,
+   "start_s": 90.92,
+   "end_s": 94.59,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 90.92,
+    "end_s": 92.4
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.521,
+   "source": "whisper"
+  },
+  {
+   "letter": "V",
+   "word": "vest",
+   "pass_index": 3,
+   "start_s": 94.62,
+   "end_s": 98.1,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 94.62,
+    "end_s": 95.94
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.6,
+   "source": "whisper"
+  },
+  {
+   "letter": "W",
+   "word": "window",
+   "pass_index": 3,
+   "start_s": 98.1,
+   "end_s": 101.74,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 98.1,
+    "end_s": 99.44
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.8,
+   "source": "whisper"
+  },
+  {
+   "letter": "X",
+   "word": "taxi",
+   "pass_index": 3,
+   "start_s": 101.74,
+   "end_s": 104.94,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 101.74,
+    "end_s": 103.0
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "Y",
+   "word": "yarn",
+   "pass_index": 3,
+   "start_s": 104.94,
+   "end_s": 108.42,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 104.94,
+    "end_s": 106.62
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "B",
+   "word": "bird",
+   "pass_index": 4,
+   "start_s": 108.74,
+   "end_s": 112.74,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 108.74,
+    "end_s": 110.08
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.569,
+   "source": "whisper"
+  }
+ ],
+ "sections": [
+  {
+   "kind": "intro",
+   "start": 0.2026,
+   "end": 7.02
+  },
+  {
+   "kind": "low",
+   "start": 7.02,
+   "end": 20.8572
+  },
+  {
+   "kind": "mid",
+   "start": 20.8572,
+   "end": 56.03
+  },
+  {
+   "kind": "low",
+   "start": 56.03,
+   "end": 59.6902
+  },
+  {
+   "kind": "mid",
+   "start": 59.6902,
+   "end": 63.3536
+  },
+  {
+   "kind": "low",
+   "start": 63.3536,
+   "end": 74.1237
+  },
+  {
+   "kind": "mid",
+   "start": 74.1237,
+   "end": 81.3714
+  },
+  {
+   "kind": "high",
+   "start": 81.3714,
+   "end": 92.1033
+  },
+  {
+   "kind": "low",
+   "start": 92.1033,
+   "end": 104.5011
+  },
+  {
+   "kind": "high",
+   "start": 104.5011,
+   "end": 112.74
+  },
+  {
+   "kind": "outro",
+   "start": 112.74,
+   "end": 132.9707029478458
+  }
+ ],
+ "recital": null
+}

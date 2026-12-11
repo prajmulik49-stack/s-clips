@@ -1,0 +1,31 @@
+{
+ "blocks": [],
+ "sections": [
+  {
+   "kind": "intro",
+   "start": 0.0,
+   "end": 8.344000000000001
+  },
+  {
+   "kind": "high",
+   "start": 8.344000000000001,
+   "end": 13.148
+  },
+  {
+   "kind": "low",
+   "start": 13.148,
+   "end": 23.6502
+  },
+  {
+   "kind": "mid",
+   "start": 23.6502,
+   "end": 32.0175999999999
+  },
+  {
+   "kind": "outro",
+   "start": 32.0175999999999,
+   "end": 40.0
+  }
+ ],
+ "recital": null
+}

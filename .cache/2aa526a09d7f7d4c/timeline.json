@@ -1,0 +1,419 @@
+{
+ "blocks": [
+  {
+   "letter": "A",
+   "word": "apple",
+   "pass_index": 0,
+   "start_s": 3.14,
+   "end_s": 7.77,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 3.14,
+    "end_s": 4.92
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "B",
+   "word": "butterfly",
+   "pass_index": 0,
+   "start_s": 7.77,
+   "end_s": 12.0,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 7.77,
+    "end_s": 9.72
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "C",
+   "word": "cow",
+   "pass_index": 0,
+   "start_s": 12.0,
+   "end_s": 22.0,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 12.0,
+    "end_s": 14.38
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.857,
+   "source": "whisper"
+  },
+  {
+   "letter": "E",
+   "word": "eel",
+   "pass_index": 0,
+   "start_s": 22.0,
+   "end_s": 26.7,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 22.0,
+    "end_s": 24.14
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.75,
+   "source": "whisper"
+  },
+  {
+   "letter": "F",
+   "word": "frog",
+   "pass_index": 0,
+   "start_s": 26.7,
+   "end_s": 31.67,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 26.7,
+    "end_s": 28.78
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.6,
+   "source": "whisper"
+  },
+  {
+   "letter": "G",
+   "word": "goose",
+   "pass_index": 0,
+   "start_s": 31.67,
+   "end_s": 36.51,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 31.67,
+    "end_s": 33.62
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "H",
+   "word": "heart",
+   "pass_index": 0,
+   "start_s": 36.51,
+   "end_s": 41.45,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 36.51,
+    "end_s": 38.6
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "T",
+   "word": "tent",
+   "pass_index": 0,
+   "start_s": 41.45,
+   "end_s": 46.29,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 41.45,
+    "end_s": 43.22
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.521,
+   "source": "whisper"
+  },
+  {
+   "letter": "J",
+   "word": "jam",
+   "pass_index": 1,
+   "start_s": 45.7,
+   "end_s": 55.7,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 45.7,
+    "end_s": 48.14
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.6,
+   "source": "whisper"
+  },
+  {
+   "letter": "L",
+   "word": "lollipop",
+   "pass_index": 1,
+   "start_s": 55.7,
+   "end_s": 60.4,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 55.7,
+    "end_s": 57.64
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "M",
+   "word": "muffin",
+   "pass_index": 1,
+   "start_s": 60.4,
+   "end_s": 69.7,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 60.4,
+    "end_s": 62.42
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "O",
+   "word": "otter",
+   "pass_index": 1,
+   "start_s": 69.7,
+   "end_s": 74.64,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 69.7,
+    "end_s": 71.92
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.727,
+   "source": "whisper"
+  },
+  {
+   "letter": "P",
+   "word": "pineapple",
+   "pass_index": 1,
+   "start_s": 74.64,
+   "end_s": 79.4,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 74.64,
+    "end_s": 76.6
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 1.0,
+   "source": "whisper"
+  },
+  {
+   "letter": "Q",
+   "word": "quail",
+   "pass_index": 1,
+   "start_s": 79.4,
+   "end_s": 102.96,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 79.4,
+    "end_s": 80.98
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.667,
+   "source": "whisper"
+  },
+  {
+   "letter": "V",
+   "word": "vulture",
+   "pass_index": 1,
+   "start_s": 102.96,
+   "end_s": 110.08,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 102.96,
+    "end_s": 104.72
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.667,
+   "source": "whisper"
+  },
+  {
+   "letter": "F",
+   "word": "fish",
+   "pass_index": 2,
+   "start_s": 106.58,
+   "end_s": 111.6,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 106.58,
+    "end_s": 109.42
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.587,
+   "source": "whisper"
+  },
+  {
+   "letter": "X",
+   "word": "box",
+   "pass_index": 2,
+   "start_s": 111.6,
+   "end_s": 116.12,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 111.6,
+    "end_s": 114.18
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.75,
+   "source": "whisper"
+  },
+  {
+   "letter": "Y",
+   "word": "yolk",
+   "pass_index": 2,
+   "start_s": 116.12,
+   "end_s": 121.53,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 116.12,
+    "end_s": 118.88
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.75,
+   "source": "whisper"
+  },
+  {
+   "letter": "Z",
+   "word": "zigzag",
+   "pass_index": 2,
+   "start_s": 121.53,
+   "end_s": 126.55,
+   "bar_start": 0,
+   "bars": 4,
+   "local_bpm": 120.0,
+   "l1_span": {
+    "start_s": 121.53,
+    "end_s": 124.76
+   },
+   "l2_span": null,
+   "sfx_words": [],
+   "confidence": 0.714,
+   "source": "whisper"
+  }
+ ],
+ "sections": [
+  {
+   "kind": "intro",
+   "start": 0.2581,
+   "end": 3.14
+  },
+  {
+   "kind": "low",
+   "start": 3.14,
+   "end": 19.4581
+  },
+  {
+   "kind": "mid",
+   "start": 19.4581,
+   "end": 24.2569
+  },
+  {
+   "kind": "low",
+   "start": 24.2569,
+   "end": 29.0608
+  },
+  {
+   "kind": "mid",
+   "start": 29.0608,
+   "end": 33.8552
+  },
+  {
+   "kind": "low",
+   "start": 33.8552,
+   "end": 41.0342
+  },
+  {
+   "kind": "mid",
+   "start": 41.0342,
+   "end": 69.6058
+  },
+  {
+   "kind": "low",
+   "start": 69.6058,
+   "end": 76.689
+  },
+  {
+   "kind": "high",
+   "start": 76.689,
+   "end": 100.3169
+  },
+  {
+   "kind": "low",
+   "start": 100.3169,
+   "end": 109.6964
+  },
+  {
+   "kind": "high",
+   "start": 109.6964,
+   "end": 119.0643
+  },
+  {
+   "kind": "low",
+   "start": 119.0643,
+   "end": 126.0579
+  },
+  {
+   "kind": "high",
+   "start": 126.0579,
+   "end": 126.55
+  },
+  {
+   "kind": "outro",
+   "start": 126.55,
+   "end": 138.9653514739229
+  }
+ ],
+ "recital": null
+}

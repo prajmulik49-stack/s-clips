@@ -1,0 +1,167 @@
+"""Daily run for one channel: render N brand-new videos, upload each to that channel, record it.
+
+    python -m engine.publish.daily --channel A --count 2            # render + upload (first public now, next scheduled)
+    python -m engine.publish.daily --channel B --count 1 --no-upload
+
+Uniqueness across BOTH channels:
+* every video gets its own seed = sha256(date | channel | index | attempt), and the novelty gate of ``abc make`` keeps it away from
+  every earlier video in ``registry.sqlite`` (committed back to the repo after each run);
+* titles never repeat and are chosen farthest from the titles of this channel AND the other channel
+  (``history/channel_<X>.jsonl`` of this repo + the other repo's file, read from ``OTHER_HISTORY_URL``);
+* the song is the least recently used one that the other channel did not use in its last few videos.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import sys
+import traceback
+import urllib.request
+from pathlib import Path
+
+from engine.config import ROOT
+
+HIST_DIR = ROOT / "history"
+MUSIC_DIR = ROOT / "music"
+OTHER_SONGS_AVOID = 4
+
+
+def _read_jsonl(text: str) -> list[dict]:
+    out = []
+    for line in text.splitlines():
+        line = line.strip()
+        if line:
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+    return out
+
+
+def history(channel: str) -> list[dict]:
+    p = HIST_DIR / f"channel_{channel}.jsonl"
+    return _read_jsonl(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def other_history(channel: str, log=print) -> list[dict]:
+    other = "B" if channel == "A" else "A"
+    rows = history(other)                                  # a local copy, when this checkout has one
+    url = os.environ.get("OTHER_HISTORY_URL")
+    if url:
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                rows = _read_jsonl(r.read().decode("utf-8")) or rows
+        except Exception as e:  # noqa: BLE001
+            log(f"[daily] other channel's history not readable ({e}); using the local copy ({len(rows)} rows)")
+    return rows
+
+
+def _seed(date: str, channel: str, i: int, attempt: int) -> int:
+    return int(hashlib.sha256(f"abc-daily|{date}|{channel}|{i}|{attempt}".encode()).hexdigest()[:15], 16)
+
+
+def pick_song(store, avoid: set[str]) -> str | None:
+    from engine.music.analysis import file_sha
+    files = sorted(p for p in MUSIC_DIR.iterdir() if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".flac"))
+    if not files:
+        return None
+    order = sorted(files, key=lambda f: (store.music_last_used(file_sha(f)), f.name))
+    for f in order:
+        if f.name not in avoid:
+            return str(f)
+    return str(order[0])
+
+
+def run(channel: str, count: int, privacy: str, spread_h: float, upload: bool, draft: bool, limit_s: float | None,
+        date: str | None, log=print) -> int:
+    from engine.make3.run import make
+    from engine.publish import meta
+    from engine.unique.store import GenomeStore
+
+    channel = channel.upper()
+    date = date or dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+    mine, theirs = history(channel), other_history(channel, log)
+    meta.EXTRA_HISTORY[:] = [(r["title"], r.get("template", ""), "") for r in reversed(theirs) if r.get("title")]
+    log(f"[daily] channel {channel}  date {date}  count {count}  history: own {len(mine)}, other channel {len(theirs)}")
+
+    svc = None
+    if upload:
+        from engine.publish import youtube as Y
+        Y.load_env()
+        svc = Y.service(channel)
+        log(f"[daily] uploading to: {Y.channel_title(svc)}")
+
+    store = GenomeStore()
+    out_dir = ROOT / "out" / "daily"
+    HIST_DIR.mkdir(exist_ok=True)
+    done_today = sum(1 for r in mine if r.get("date") == date and r.get("video_id"))
+    failures = 0
+    for i in range(done_today, done_today + count):
+        res = None
+        for attempt in range(3):
+            avoid = {r.get("music") for r in theirs[-OTHER_SONGS_AVOID:]} | {r.get("music") for r in mine[-1:]}
+            song = pick_song(store, avoid)
+            seed = _seed(date, channel, i, attempt)
+            log(f"[daily] video {i + 1}: seed {seed}  song {Path(song).name if song else '?'}  (attempt {attempt + 1})")
+            try:
+                res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
+            except Exception:  # noqa: BLE001
+                log(traceback.format_exc())
+                res = None
+            if res is not None and res.ok and res.kit:
+                break
+            log(f"[daily] attempt {attempt + 1} failed: {res.notes if res else 'exception'}")
+        if res is None or not res.ok or not res.kit:
+            failures += 1
+            continue
+        kit = res.kit
+        row = {"date": date, "channel": channel, "index": i, "seed": res.seed, "music": res.music, "title": kit["title"],
+               "template": kit["template"], "file": Path(res.path).name, "seconds": round(res.seconds_video, 1),
+               "render_s": res.total_s, "arrangement": res.arrangement.get("groove") if res.arrangement else None}
+        if svc is not None:
+            from engine.publish import youtube as Y
+            k = i - done_today
+            publish_at = None
+            if k > 0 and spread_h > 0:
+                publish_at = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=spread_h * k)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            try:
+                vid = Y.upload(svc, Path(res.path), kit["title"], kit["description"], kit["tags"], privacy=privacy,
+                               publish_at=publish_at, thumbnail=Path(kit["thumbnail"]), log=log)
+            except Exception:  # noqa: BLE001
+                log(traceback.format_exc())
+                failures += 1
+                continue
+            row.update(video_id=vid, url=f"https://youtu.be/{vid}", privacy="scheduled" if publish_at else privacy,
+                       publish_at=publish_at)
+            log(f"[daily] uploaded: https://youtu.be/{vid}  {'scheduled ' + publish_at if publish_at else privacy}  {kit['title']}")
+            for side in (Path(res.path), Path(kit["thumbnail"]), Path(res.path).with_suffix(".txt")):
+                side.unlink(missing_ok=True)
+        mine.append(row)
+        with open(HIST_DIR / f"channel_{channel}.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    store.close()
+    log(f"[daily] finished: {count - failures}/{count} ok")
+    return 1 if failures else 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--channel", required=True, choices=["A", "B", "a", "b"])
+    ap.add_argument("--count", type=int, default=2)
+    ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
+    ap.add_argument("--spread-hours", type=float, default=8.0, help="the 2nd video is scheduled this many hours after the 1st")
+    ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--limit-s", type=float, default=None)
+    ap.add_argument("--date", default=None)
+    a = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+    return run(a.channel, a.count, a.privacy, a.spread_hours, not a.no_upload, a.draft, a.limit_s, a.date)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

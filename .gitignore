@@ -8,7 +8,11 @@ __pycache__/
 assets/letters/_raw/
 assets/emoji/noto/
 assets/stock/
-.cache/
+.cache/*
+!.cache/[0-9a-f]*/
+!.cache/legibility.json
+!.cache/legibility_ops.json
+.cache/*/whisper_raw*.json
 .work/
 registry.sqlite
 # v3: retired pre-rendered libraries and other large / personal / generated data
@@ -19,13 +23,16 @@ assets/kids/
 assets/models/
 assets/stock/
 assets/emoji/
-/music/
 reference/
 manifests/
 *.mp4
 *.sqlite
+!registry.sqlite
 .history/
 
 footage/
 reports/
 music_stems/
+
+# the per-run log is committed by the server; local runs leave theirs out
+.work/
