@@ -1,281 +1,35 @@
+commit 1e08781  emoji svgs: 3751
 [daily] other channel's history not readable (HTTP Error 404: Not Found); using the local copy (0 rows)
 [daily] channel A  date 2026-12-11  count 2  history: own 0, other channel 0
 [daily] uploading to: Sourav Joshi gang
 [daily] video 1: seed 501259018115398963  song 1.mp3  (attempt 1)
-[make] run 20261211-082153_501259018115398963  song 1.mp3  1920x1080
+[make] run 20261211-093301_501259018115398963  song 1.mp3  1920x1080
 [make] arrangement clapalong / uke/arp:arp_dotted/up / octave_bounce/square / bed warm_pad  novelty 1.00  QA PASS
 MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-clips/s-clips/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
-
-[daily] attempt 1 failed: exception
-[daily] video 1: seed 823611206323297493  song 1.mp3  (attempt 2)
-[make] run 20261211-082435_823611206323297493  song 1.mp3  1920x1080
-[make] arrangement march / epiano/arp:arp16/down / root_eighths/round / bed organ_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-clips/s-clips/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
-
-[daily] attempt 2 failed: exception
-[daily] video 1: seed 860398765949990445  song 1.mp3  (attempt 3)
-[make] run 20261211-082700_860398765949990445  song 1.mp3  1920x1080
-[make] arrangement train / marimba/rhythm:charleston / octave_bounce/round / bed organ_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-clips/s-clips/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
-
-[daily] attempt 3 failed: exception
-[daily] video 2: seed 1040567570284509038  song 1.mp3  (attempt 1)
-[make] run 20261211-082926_1040567570284509038  song 1.mp3  1920x1080
+rungs: 1=0, 2=0, 3=0, 4=0, 5=28
+macro share 0.46; reasons: {'no pool': 28}
+[make] block  0 A apple        8%  798 MB
+[make] block  8 I ironing board  24%  834 MB
+[make] block 16 Q queen       44%  853 MB
+[make] block 24 Y yellow bus  69%  856 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: ABC Learning for Kids ✨ | B is For Bottle | Preschool Learning Songs 🎨 | Learning Alphabet
+[make] done: ABC_20261211-0950_501259018115398963.mp4  176s video in 1053s  (6.8 fps render)  peak 865 MB  29889 params
+[daily] uploaded: https://youtu.be/PRX8SUkNS5Y  public  ABC Learning for Kids ✨ | B is For Bottle | Preschool Learning Songs 🎨 | Learning Alphabet
+[daily] video 2: seed 1040567570284509038  song 10.mp3  (attempt 1)
+[make] run 20261211-095038_1040567570284509038  song 10.mp3  1920x1080
+  demucs htdemucs_ft: 10.mp3 ...
+  harmony: 322 beats, bar phase 0 (drum parity 0 (conf 2.13), chord-change votes {0: 69, 2: 38})
+  harmony: key F maj, chord fit 1.04, 5 distinct chords
 [make] arrangement four_floor / epiano/rhythm:quarters / syncopated/square / bed organ_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-clips/s-clips/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
-
-[daily] attempt 1 failed: exception
-[daily] video 2: seed 970724323427298370  song 1.mp3  (attempt 2)
-[make] run 20261211-083153_970724323427298370  song 1.mp3  1920x1080
-[make] arrangement train / clav/rhythm:push / walk/saw / bed choir  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-clips/s-clips/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
-
-[daily] attempt 2 failed: exception
-[daily] video 2: seed 741678941132946303  song 1.mp3  (attempt 3)
-[make] run 20261211-083420_741678941132946303  song 1.mp3  1920x1080
-[make] arrangement train / uke/arp:arp_dotted/updown / root_eighths/saw / bed warm_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 178, in make
-    fp = _fingerprint(show, show.preview(ptr, pga, pgb, PREVIEW_FRAMES), plans)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 216, in preview
-    cur = (seg, self.renderer(seg, tr, ga, gb))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 203, in renderer
-    plan = self.block_plan(seg, tr, ga)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 194, in block_plan
-    plan = plan_block(self.tree, s.k, s.lyric.letter, ent.word, ent.grammar, self.stage_genome(seg.stage_idx), self.store, self.log, s.bpm,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/director.py", line 235, in plan_block
-    ohash = fp_fn(og)
-            ^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/creative/show.py", line 193, in fp
-    return fingerprint_object(ga, tr, gr, genome, ent.build_as or ent.word)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/render/objects3d.py", line 57, in fingerprint_object
-    parts = object_parts(tr, grammar.build(genome, word))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/geom/grammar.py", line 70, in build
-    built = self._build(g, word)
-            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/catalog/grammars/emoji_extrude.py", line 53, in _build
-    lay = layers(cp)
-          ^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/emoji.py", line 142, in layers
-    text, _meta = flatten(Path(noto_path(codepoint)).read_text("utf-8"))
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-clips/s-clips/assets/emoji/noto/2D/svg/emoji_u1f382.svg'
-
-[daily] attempt 3 failed: exception
-[daily] finished: 0/2 ok
+rungs: 1=0, 2=0, 3=0, 4=0, 5=26
+macro share 0.43; reasons: {'no pool': 26}
+[make] block  0 A apple        3%  1150 MB
+[make] block  8 I ice cream truck  29%  1224 MB
+[make] block 16 Q cool to check it's  54%  1226 MB
+[make] block 24 Y yard        83%  1237 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: The ABC Alphabet Song | Learn ABCD Video With Cartoon Vol | ABC Nursery Rhymes Video
+[make] done: ABC_20261211-1011_1040567570284509038.mp4  149s video in 1225s  (7.2 fps render)  peak 1237 MB  28198 params
+[daily] uploaded: https://youtu.be/CAOmiOFU2W0  scheduled 2026-12-11T18:11:04.000Z  The ABC Alphabet Song | Learn ABCD Video With Cartoon Vol | ABC Nursery Rhymes Video
+[daily] finished: 2/2 ok
