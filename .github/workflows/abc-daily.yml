@@ -1,7 +1,7 @@
 # Render brand-new ABC videos on this repo's server and upload them to this repo's channel.
 #   prajmulik49-stack/s-clips   -> channel A (secrets YT_A_*)
 #   sorav9744-oss/sorav-hood    -> channel B (secrets YT_B_*)
-# Daily: 2 videos (the 1st public at once, the 2nd scheduled 8 h later). A push that changes .github/run-now renders 1 test video.
+# Daily: 2 videos (the 1st public at once, the 2nd scheduled 8 h later). A push that changes .github/run-now starts a run of 2 videos now.
 name: ABC daily videos
 
 on:
@@ -33,7 +33,7 @@ jobs:
     env:
       CHANNEL: ${{ github.repository == 'sorav9744-oss/sorav-hood' && 'B' || 'A' }}
       OTHER_HISTORY_URL: ${{ github.repository == 'sorav9744-oss/sorav-hood' && 'https://raw.githubusercontent.com/prajmulik49-stack/s-clips/main/history/channel_A.jsonl' || 'https://raw.githubusercontent.com/sorav9744-oss/sorav-hood/main/history/channel_B.jsonl' }}
-      COUNT: ${{ github.event_name == 'push' && '1' || github.event.inputs.count || '2' }}
+      COUNT: ${{ github.event_name == 'push' && '2' || github.event.inputs.count || '2' }}
       PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
       ABC_GL_BACKEND: egl
       LIBGL_ALWAYS_SOFTWARE: "1"
