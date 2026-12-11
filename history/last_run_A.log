@@ -2,10 +2,7 @@
 [daily] channel A  date 2026-12-11  count 2  history: own 0, other channel 0
 [daily] uploading to: Sourav Joshi gang
 [daily] video 1: seed 501259018115398963  song 1.mp3  (attempt 1)
-[make] run 20261211-072438_501259018115398963  song 1.mp3  1920x1080
-  demucs htdemucs_ft: 1.mp3 ...
-  harmony: 388 beats, bar phase 3 (drum parity 1 (conf 1.52), chord-change votes {1: 23, 3: 26})
-  harmony: key G maj, chord fit 1.00, 6 distinct chords
+[make] run 20261211-082153_501259018115398963  song 1.mp3  1920x1080
 [make] arrangement clapalong / uke/arp:arp_dotted/up / octave_bounce/square / bed warm_pad  novelty 1.00  QA PASS
 MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
 Traceback (most recent call last):
@@ -52,7 +49,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-cli
 
 [daily] attempt 1 failed: exception
 [daily] video 1: seed 823611206323297493  song 1.mp3  (attempt 2)
-[make] run 20261211-073357_823611206323297493  song 1.mp3  1920x1080
+[make] run 20261211-082435_823611206323297493  song 1.mp3  1920x1080
 [make] arrangement march / epiano/arp:arp16/down / root_eighths/round / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
@@ -98,7 +95,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-cli
 
 [daily] attempt 2 failed: exception
 [daily] video 1: seed 860398765949990445  song 1.mp3  (attempt 3)
-[make] run 20261211-073632_860398765949990445  song 1.mp3  1920x1080
+[make] run 20261211-082700_860398765949990445  song 1.mp3  1920x1080
 [make] arrangement train / marimba/rhythm:charleston / octave_bounce/round / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
@@ -144,7 +141,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-cli
 
 [daily] attempt 3 failed: exception
 [daily] video 2: seed 1040567570284509038  song 1.mp3  (attempt 1)
-[make] run 20261211-073907_1040567570284509038  song 1.mp3  1920x1080
+[make] run 20261211-082926_1040567570284509038  song 1.mp3  1920x1080
 [make] arrangement four_floor / epiano/rhythm:quarters / syncopated/square / bed organ_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
@@ -190,7 +187,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-cli
 
 [daily] attempt 1 failed: exception
 [daily] video 2: seed 970724323427298370  song 1.mp3  (attempt 2)
-[make] run 20261211-074143_970724323427298370  song 1.mp3  1920x1080
+[make] run 20261211-083153_970724323427298370  song 1.mp3  1920x1080
 [make] arrangement train / clav/rhythm:push / walk/saw / bed choir  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
@@ -236,7 +233,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/s-cli
 
 [daily] attempt 2 failed: exception
 [daily] video 2: seed 741678941132946303  song 1.mp3  (attempt 3)
-[make] run 20261211-074418_741678941132946303  song 1.mp3  1920x1080
+[make] run 20261211-083420_741678941132946303  song 1.mp3  1920x1080
 [make] arrangement train / uke/arp:arp_dotted/updown / root_eighths/saw / bed warm_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 110, in run
