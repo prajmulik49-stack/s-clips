@@ -1,22 +1,52 @@
-commit d997d6b  emoji svgs: 3751
-[daily] channel A  date 2026-12-11  count 1  history: own 2, other channel 2
+commit f676317  emoji svgs: 3751
+[daily] channel A  date 2026-12-12  count 2  history: own 3, other channel 5
 [daily] uploading to: Sourav Joshi gang
-[daily] video 3: seed 1014099481861734848  song 11.mp3  (attempt 1)
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 787149851322812059  song 1.mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261211-103314_1014099481861734848  song 11.mp3  1920x1080
-  demucs htdemucs_ft: 11.mp3 ...
-  harmony: 308 beats, bar phase 0 (drum parity None (conf 0.13), chord-change votes {0: 21, 1: 13, 2: 6, 3: 19})
-  harmony: key D maj, chord fit 1.02, 7 distinct chords
-[make] arrangement bounce / epiano/arp:arp8/down / root_quarters/saw / bed warm_pad  novelty 1.00  QA PASS
+[make] run 20261212-145947_787149851322812059  song 1.mp3  1920x1080
+  demucs htdemucs_ft: 1.mp3 ...
+  harmony: 388 beats, bar phase 1 (drum parity 1 (conf 1.51), chord-change votes {1: 25, 3: 24})
+  harmony: key G maj, chord fit 1.00, 6 distinct chords
+[make] arrangement pop / organ/arp:arp_dotted/down / walk/sub / bed organ_pad  novelty 1.00  QA PASS
 MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.38; reasons: {'no footage in the pool': 10, 'no stock for this kind of word (people / objects)': 16}
-[make] block  0 A apple       11%  802 MB
-[make] block  8 I icicle      32%  871 MB
-[make] block 16 Q quilt       52%  879 MB
-[make] block 24 Y yippie      73%  882 MB
+rungs: 1=0, 2=0, 3=0, 4=0, 5=28
+macro share 0.50; reasons: {'no footage in the pool': 11, 'no stock for this kind of word (people / objects)': 15, 'second occurrence of the word': 2}
+[make] block  0 A apple        8%  806 MB
+[make] block  8 I ironing board  24%  844 MB
+[make] block 16 Q queen       45%  862 MB
+[make] block 24 Y yellow bus  69%  895 MB
+[make] QA FAIL: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=FAIL, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[daily] attempt 1 failed: ['QA failed; work folder kept: /home/runner/work/s-clips/s-clips/.work/20261212-145947_787149851322812059']
+[daily] video 1: seed 383719996880509945  song 1.mp3  (attempt 2)
+[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
+[make] run 20261212-151903_383719996880509945  song 1.mp3  1920x1080
+[make] arrangement funk / marimba/rhythm:charleston / octave_bounce/round / bed choir  novelty 1.00  QA PASS
+rungs: 1=0, 2=0, 3=0, 4=0, 5=28
+macro share 0.47; reasons: {'no footage in the pool': 11, 'no stock for this kind of word (people / objects)': 15, 'second occurrence of the word': 2}
+[make] block  0 A apple        8%  1159 MB
+[make] block  8 I ironing board  24%  1190 MB
+[make] block 16 Q queen       44%  1206 MB
+[make] block 24 Y yellow bus  69%  1220 MB
 [make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: M is For Mushroom, W is For Wool | ABC Nursery Rhymes Video | Preschool Learning Songs 🎈
-[make] done: ABC_20261211-1052_1014099481861734848.mp4  147s video in 1161s  (7.7 fps render)  peak 884 MB  23763 params
-[daily] uploaded: https://youtu.be/Dab7E8EF7ec  private  M is For Mushroom, W is For Wool | ABC Nursery Rhymes Video | Preschool Learning Songs 🎈
-[daily] finished: 1/1 ok
+[make] title: H is For Hen, O is For Octopus | Preschool Learning Songs 🐙 | Learning Alphabet
+[make] done: ABC_20261212-1531_383719996880509945.mp4  176s video in 762s  (9.6 fps render)  peak 1222 MB  24910 params
+[daily] uploaded: https://youtu.be/GsWwBy6UjeI  public  H is For Hen, O is For Octopus | Preschool Learning Songs 🐙 | Learning Alphabet
+[daily] video 2: seed 931296424507823919  song 14.mp3  (attempt 1)
+[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
+[make] run 20261212-153157_931296424507823919  song 14.mp3  1920x1080
+  demucs htdemucs_ft: 14.mp3 ...
+  harmony: 318 beats, bar phase 3 (drum parity None (conf 0.06), chord-change votes {0: 18, 1: 6, 2: 9, 3: 42})
+  harmony: key G maj, chord fit 0.98, 4 distinct chords
+[make] arrangement march / vibes/arp:arp16/down / octave_bounce/square / bed organ_pad  novelty 1.00  QA PASS
+rungs: 1=0, 2=0, 3=0, 4=0, 5=26
+macro share 0.45; reasons: {'no footage in the pool': 8, 'no stock for this kind of word (people / objects)': 18}
+[make] block  0 A apple        5%  1462 MB
+[make] block  8 I indigo      25%  1508 MB
+[make] block 16 Q quokka      45%  1512 MB
+[make] block 24 Y yam         65%  1537 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: F is For Funnel, I is For Indigo | ABC Learning for Kids 🎵 | Learning Alphabet
+[make] done: ABC_20261212-1546_931296424507823919.mp4  145s video in 900s  (10.2 fps render)  peak 1537 MB  23705 params
+[daily] uploaded: https://youtu.be/JvZie7OX3Q0  scheduled 2026-12-12T23:46:57.000Z  F is For Funnel, I is For Indigo | ABC Learning for Kids 🎵 | Learning Alphabet
+[daily] finished: 2/2 ok
