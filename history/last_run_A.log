@@ -1,40 +1,40 @@
-commit 9a0be03  emoji svgs: 3751
-[daily] channel A  date 2026-12-15  count 2  history: own 9, other channel 11
+commit 41f48aa  emoji svgs: 3751
+[daily] channel A  date 2026-12-16  count 2  history: own 11, other channel 11
 [daily] uploading to: Sourav Joshi gang
 [daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 502204568052819973  song 10.mp3  (attempt 1)
+[daily] video 1: seed 248197016808766995  song 7.mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261215-035818_502204568052819973  song 10.mp3  1920x1080
-  demucs htdemucs_ft: 10.mp3 ...
-  harmony: 322 beats, bar phase 0 (drum parity 0 (conf 2.14), chord-change votes {0: 70, 2: 38})
-  harmony: key F maj, chord fit 1.04, 6 distinct chords
-[make] arrangement afro / clav/rhythm:tresillo / root_eighths/saw / bed organ_pad  novelty 1.00  QA PASS
+[make] run 20261215-194622_248197016808766995  song 7.mp3  1920x1080
+  demucs htdemucs_ft: 7.mp3 ...
+  harmony: 291 beats, bar phase 1 (drum parity 1 (conf 0.99), chord-change votes {1: 60, 3: 13})
+  harmony: key G maj, chord fit 1.05, 12 distinct chords
+[make] arrangement pop / epiano/arp:arp_dotted/up / follow_kick/saw / bed organ_pad  novelty 1.00  QA PASS
 MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
 rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.33; reasons: {'no footage in the pool': 9, 'no stock for this kind of word (people / objects)': 17}
-[make] block  0 A apple        4%  771 MB
-[make] block  8 I ice cream truck  29%  846 MB
-[make] block 16 Q quail       54%  854 MB
-[make] block 24 Y yard        83%  868 MB
+macro share 0.32; reasons: {'no footage in the pool': 7, 'no stock for this kind of word (people / objects)': 19}
+[make] block  0 A apple        5%  807 MB
+[make] block  8 I ink         30%  847 MB
+[make] block 16 Q quarterback  57%  874 MB
+[make] block 24 Y yarn        79%  887 MB
 [make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: G is For Gorilla, S is For Star | Learn ABCD Song For Toddlers | Learning Alphabet
-[make] done: ABC_20261215-0414_502204568052819973.mp4  149s video in 944s  (10.1 fps render)  peak 868 MB  25235 params
-[daily] uploaded: https://youtu.be/UxYWujeS5NA  public  G is For Gorilla, S is For Star | Learn ABCD Song For Toddlers | Learning Alphabet
-[daily] video 2: seed 744482938305457850  song 13.mp3  (attempt 1)
+[make] title: T is For Train, U is For Ufo | The ABC Alphabet Song | Preschool Learning Songs 🎈
+[make] done: ABC_20261215-2004_248197016808766995.mp4  133s video in 1118s  (7.3 fps render)  peak 887 MB  24716 params
+[daily] uploaded: https://youtu.be/j8WLyn2dvss  public  T is For Train, U is For Ufo | The ABC Alphabet Song | Preschool Learning Songs 🎈
+[daily] video 2: seed 139598200588229330  song 2.mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261215-041408_744482938305457850  song 13.mp3  1920x1080
-  demucs htdemucs_ft: 13.mp3 ...
-  harmony: 194 beats, bar phase 2 (drum parity 0 (conf 1.11), chord-change votes {0: 23, 2: 38})
-  harmony: key D maj, chord fit 0.98, 13 distinct chords
-[make] arrangement four_floor / harp/arp:arp16/pinky / root_fifth/round / bed choir  novelty 1.00  QA PASS
+[make] run 20261215-200505_139598200588229330  song 2.mp3  1920x1080
+  demucs htdemucs_ft: 2.mp3 ...
+  harmony: 350 beats, bar phase 0 (drum parity 0 (conf 0.94), chord-change votes {0: 40, 2: 4})
+  harmony: key G maj, chord fit 0.97, 7 distinct chords
+[make] arrangement funk / harp/rhythm:eighths / syncopated/round / bed choir  novelty 0.95  QA PASS
 rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.42; reasons: {'no footage in the pool': 5, 'no stock for this kind of word (people / objects)': 21}
-[make] block  0 A apple        2%  1135 MB
-[make] block  8 I idly steam seam  35%  1193 MB
-[make] block 16 Q quake       55%  1204 MB
-[make] block 24 Y yell        79%  1221 MB
+macro share 0.34; reasons: {'no footage in the pool': 4, 'no stock for this kind of word (people / objects)': 22}
+[make] block  0 A apple        6%  1171 MB
+[make] block  8 I inkwell     29%  1215 MB
+[make] block 16 Q quad bike   51%  1223 MB
+[make] block 24 Y yellow flower  79%  1224 MB
 [make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: R is For Rug, V is For Vowel | ABC Learning for Kids ⭐ | Preschool Learning Songs 🎈
-[make] done: ABC_20261215-0426_744482938305457850.mp4  124s video in 766s  (10.3 fps render)  peak 1221 MB  22439 params
-[daily] uploaded: https://youtu.be/HFiFWXefvoo  scheduled 2026-12-15T12:26:53.000Z  R is For Rug, V is For Vowel | ABC Learning for Kids ⭐ | Preschool Learning Songs 🎈
+[make] title: K is For Karate | Preschool Learning Songs 🎨 | Learn ABCD Video With Cartoon Windmill
+[make] done: ABC_20261215-2025_139598200588229330.mp4  152s video in 1204s  (7.9 fps render)  peak 1232 MB  23794 params
+[daily] uploaded: https://youtu.be/7lujrxtRW94  scheduled 2026-12-16T04:25:10.000Z  K is For Karate | Preschool Learning Songs 🎨 | Learn ABCD Video With Cartoon Windmill
 [daily] finished: 2/2 ok
