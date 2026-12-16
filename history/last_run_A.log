@@ -1,40 +1,5 @@
-commit 41f48aa  emoji svgs: 3751
-[daily] channel A  date 2026-12-16  count 2  history: own 11, other channel 11
+commit 9ba5401  emoji svgs: 3751
+[daily] channel A  date 2026-12-16  count 2  history: own 13, other channel 13
 [daily] uploading to: Sourav Joshi gang
-[daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 248197016808766995  song 7.mp3  (attempt 1)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261215-194622_248197016808766995  song 7.mp3  1920x1080
-  demucs htdemucs_ft: 7.mp3 ...
-  harmony: 291 beats, bar phase 1 (drum parity 1 (conf 0.99), chord-change votes {1: 60, 3: 13})
-  harmony: key G maj, chord fit 1.05, 12 distinct chords
-[make] arrangement pop / epiano/arp:arp_dotted/up / follow_kick/saw / bed organ_pad  novelty 1.00  QA PASS
-MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.32; reasons: {'no footage in the pool': 7, 'no stock for this kind of word (people / objects)': 19}
-[make] block  0 A apple        5%  807 MB
-[make] block  8 I ink         30%  847 MB
-[make] block 16 Q quarterback  57%  874 MB
-[make] block 24 Y yarn        79%  887 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: T is For Train, U is For Ufo | The ABC Alphabet Song | Preschool Learning Songs 🎈
-[make] done: ABC_20261215-2004_248197016808766995.mp4  133s video in 1118s  (7.3 fps render)  peak 887 MB  24716 params
-[daily] uploaded: https://youtu.be/j8WLyn2dvss  public  T is For Train, U is For Ufo | The ABC Alphabet Song | Preschool Learning Songs 🎈
-[daily] video 2: seed 139598200588229330  song 2.mp3  (attempt 1)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261215-200505_139598200588229330  song 2.mp3  1920x1080
-  demucs htdemucs_ft: 2.mp3 ...
-  harmony: 350 beats, bar phase 0 (drum parity 0 (conf 0.94), chord-change votes {0: 40, 2: 4})
-  harmony: key G maj, chord fit 0.97, 7 distinct chords
-[make] arrangement funk / harp/rhythm:eighths / syncopated/round / bed choir  novelty 0.95  QA PASS
-rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.34; reasons: {'no footage in the pool': 4, 'no stock for this kind of word (people / objects)': 22}
-[make] block  0 A apple        6%  1171 MB
-[make] block  8 I inkwell     29%  1215 MB
-[make] block 16 Q quad bike   51%  1223 MB
-[make] block 24 Y yellow flower  79%  1224 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: K is For Karate | Preschool Learning Songs 🎨 | Learn ABCD Video With Cartoon Windmill
-[make] done: ABC_20261215-2025_139598200588229330.mp4  152s video in 1204s  (7.9 fps render)  peak 1232 MB  23794 params
-[daily] uploaded: https://youtu.be/7lujrxtRW94  scheduled 2026-12-16T04:25:10.000Z  K is For Karate | Preschool Learning Songs 🎨 | Learn ABCD Video With Cartoon Windmill
-[daily] finished: 2/2 ok
+[daily] fill: 2 posted today, 0 to make
+[daily] finished: 0/0 ok
