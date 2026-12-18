@@ -1,10 +1,10 @@
-commit 1df98f5  emoji svgs: 3751
+commit e053860  emoji svgs: 3751
 [daily] channel A  date 2026-12-18  count 2  history: own 13, other channel 17
 [daily] uploading to: Sourav Joshi gang
 [daily] fill: 0 posted today, 2 to make
 [daily] video 1: seed 363997885782307984  song 9.mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261218-054505_363997885782307984  song 9.mp3  1920x1080
+[make] run 20261218-141454_363997885782307984  song 9.mp3  1920x1080
 [make] arrangement halftime / uke/rhythm:hold / syncopated/fm / bed strings  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
@@ -23,7 +23,7 @@ ValueError: beats must be >= 2 strictly increasing times
 [daily] attempt 1 failed: exception
 [daily] video 1: seed 782493366496536183  song 9.mp3  (attempt 2)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261218-054757_782493366496536183  song 9.mp3  1920x1080
+[make] run 20261218-141728_782493366496536183  song 9.mp3  1920x1080
 [make] arrangement march / steel/rhythm:strum / syncopated/pluck / bed strings  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
@@ -42,7 +42,7 @@ ValueError: beats must be >= 2 strictly increasing times
 [daily] attempt 2 failed: exception
 [daily] video 1: seed 672097643031427441  song 9.mp3  (attempt 3)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261218-055033_672097643031427441  song 9.mp3  1920x1080
+[make] run 20261218-141950_672097643031427441  song 9.mp3  1920x1080
 [make] arrangement afro / vibes/arp:arp_dotted/alberti / syncopated/square / bed strings  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
@@ -61,7 +61,7 @@ ValueError: beats must be >= 2 strictly increasing times
 [daily] attempt 3 failed: exception
 [daily] video 2: seed 944478336382235164  song 9.mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261218-055307_944478336382235164  song 9.mp3  1920x1080
+[make] run 20261218-142211_944478336382235164  song 9.mp3  1920x1080
 [make] arrangement train / kalimba/arp:arp16/up / syncopated/sub / bed none  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
@@ -80,7 +80,7 @@ ValueError: beats must be >= 2 strictly increasing times
 [daily] attempt 1 failed: exception
 [daily] video 2: seed 207587156064453937  song 9.mp3  (attempt 2)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261218-055539_207587156064453937  song 9.mp3  1920x1080
+[make] run 20261218-142432_207587156064453937  song 9.mp3  1920x1080
 [make] arrangement pop / marimba/rhythm:quarters / root_quarters/round / bed warm_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
@@ -99,7 +99,7 @@ ValueError: beats must be >= 2 strictly increasing times
 [daily] attempt 2 failed: exception
 [daily] video 2: seed 1075936898946043409  song 9.mp3  (attempt 3)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261218-055813_1075936898946043409  song 9.mp3  1920x1080
+[make] run 20261218-142653_1075936898946043409  song 9.mp3  1920x1080
 [make] arrangement pop / marimba/arp:arp16/alberti / root_quarters/sub / bed warm_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
