@@ -1,12 +1,11 @@
-commit 76bee92  emoji svgs: 3751
-[daily] channel A  date 2026-12-17  count 2  history: own 13, other channel 15
+commit 1df98f5  emoji svgs: 3751
+[daily] channel A  date 2026-12-18  count 2  history: own 13, other channel 17
 [daily] uploading to: Sourav Joshi gang
 [daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 51524984530346557  song 9.mp3  (attempt 1)
+[daily] video 1: seed 363997885782307984  song 9.mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261217-143333_51524984530346557  song 9.mp3  1920x1080
-[make] arrangement dembow / marimba/arp:arp8/up / root_quarters/fm / bed none  novelty 1.00  QA FAIL vocal_fit
-[make] arrangement march / organ/rhythm:strum / whole/saw / bed warm_pad  novelty 1.00  QA PASS
+[make] run 20261218-054505_363997885782307984  song 9.mp3  1920x1080
+[make] arrangement halftime / uke/rhythm:hold / syncopated/fm / bed strings  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
     res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
@@ -22,10 +21,10 @@ Traceback (most recent call last):
 ValueError: beats must be >= 2 strictly increasing times
 
 [daily] attempt 1 failed: exception
-[daily] video 1: seed 571072730112327704  song 9.mp3  (attempt 2)
+[daily] video 1: seed 782493366496536183  song 9.mp3  (attempt 2)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261217-143826_571072730112327704  song 9.mp3  1920x1080
-[make] arrangement march / marimba/rhythm:offbeat / follow_kick/sub / bed warm_pad  novelty 1.00  QA PASS
+[make] run 20261218-054757_782493366496536183  song 9.mp3  1920x1080
+[make] arrangement march / steel/rhythm:strum / syncopated/pluck / bed strings  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
     res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
@@ -41,10 +40,10 @@ Traceback (most recent call last):
 ValueError: beats must be >= 2 strictly increasing times
 
 [daily] attempt 2 failed: exception
-[daily] video 1: seed 623478876272308673  song 9.mp3  (attempt 3)
+[daily] video 1: seed 672097643031427441  song 9.mp3  (attempt 3)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261217-144048_623478876272308673  song 9.mp3  1920x1080
-[make] arrangement train / marimba/rhythm:half / whole/fm / bed strings  novelty 1.00  QA PASS
+[make] run 20261218-055033_672097643031427441  song 9.mp3  1920x1080
+[make] arrangement afro / vibes/arp:arp_dotted/alberti / syncopated/square / bed strings  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
     res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
@@ -60,10 +59,10 @@ Traceback (most recent call last):
 ValueError: beats must be >= 2 strictly increasing times
 
 [daily] attempt 3 failed: exception
-[daily] video 2: seed 198703403570120004  song 9.mp3  (attempt 1)
+[daily] video 2: seed 944478336382235164  song 9.mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261217-144310_198703403570120004  song 9.mp3  1920x1080
-[make] arrangement clapalong / vibes/arp:arp16/up / root_fifth/sub / bed warm_pad  novelty 1.00  QA PASS
+[make] run 20261218-055307_944478336382235164  song 9.mp3  1920x1080
+[make] arrangement train / kalimba/arp:arp16/up / syncopated/sub / bed none  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
     res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
@@ -79,10 +78,10 @@ Traceback (most recent call last):
 ValueError: beats must be >= 2 strictly increasing times
 
 [daily] attempt 1 failed: exception
-[daily] video 2: seed 1060264002848962550  song 9.mp3  (attempt 2)
+[daily] video 2: seed 207587156064453937  song 9.mp3  (attempt 2)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261217-144533_1060264002848962550  song 9.mp3  1920x1080
-[make] arrangement dembow / kalimba/rhythm:offbeat / root_quarters/square / bed strings  novelty 1.00  QA PASS
+[make] run 20261218-055539_207587156064453937  song 9.mp3  1920x1080
+[make] arrangement pop / marimba/rhythm:quarters / root_quarters/round / bed warm_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
     res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
@@ -98,10 +97,10 @@ Traceback (most recent call last):
 ValueError: beats must be >= 2 strictly increasing times
 
 [daily] attempt 2 failed: exception
-[daily] video 2: seed 265601910699318879  song 9.mp3  (attempt 3)
+[daily] video 2: seed 1075936898946043409  song 9.mp3  (attempt 3)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261217-144754_265601910699318879  song 9.mp3  1920x1080
-[make] arrangement dembow / organ/arp:arp8/alberti / root_fifth/sub / bed warm_pad  novelty 1.00  QA PASS
+[make] run 20261218-055813_1075936898946043409  song 9.mp3  1920x1080
+[make] arrangement pop / marimba/arp:arp16/alberti / root_quarters/sub / bed warm_pad  novelty 1.00  QA PASS
 Traceback (most recent call last):
   File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
     res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
