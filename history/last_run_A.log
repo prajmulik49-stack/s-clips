@@ -1,5 +1,34 @@
-commit 68a6436  emoji svgs: 3751
-[daily] channel A  date 2026-12-19  count 2  history: own 15, other channel 19
+commit 87fb3c7  emoji svgs: 3751
+[daily] channel A  date 2026-12-20  count 2  history: own 15, other channel 21
 [daily] uploading to: Sourav Joshi gang
-[daily] fill: 2 posted today, 0 to make
-[daily] finished: 0/0 ok
+[daily] fill: 0 posted today, 2 to make
+[daily] video 1: seed 284059204254091930  song 1.mp3  (attempt 1)
+[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
+[make] run 20261220-052929_284059204254091930  song 1.mp3  1920x1080
+[make] arrangement march / kalimba/arp:arp8/up / syncopated/saw / bed none  novelty 1.00  QA PASS
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=0, 2=0, 3=0, 4=0, 5=28
+macro share 0.33; reasons: {'no footage in the pool': 11, 'no stock for this kind of word (people / objects)': 15, 'second occurrence of the word': 2}
+[make] block  0 A apple        8%  808 MB
+[make] block  8 I ironing board  24%  840 MB
+[make] block 16 Q queen       44%  862 MB
+[make] block 24 Y yellow bus  69%  877 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: F is For Fudge, H is For Hen | Learning Alphabet | The ABC Alphabet Song
+[make] done: ABC_20261220-0546_284059204254091930.mp4  176s video in 1018s  (7.2 fps render)  peak 880 MB  29086 params
+[daily] uploaded: https://youtu.be/cL6wA7vKDB8  public  F is For Fudge, H is For Hen | Learning Alphabet | The ABC Alphabet Song
+[daily] video 2: seed 790852005704474331  song 15.mp3  (attempt 1)
+[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
+[make] run 20261220-054631_790852005704474331  song 15.mp3  1920x1080
+[make] arrangement halftime / clav/arp:arp_dotted/up / walk/sub / bed organ_pad  novelty 1.00  QA PASS
+rungs: 1=0, 2=0, 3=0, 4=0, 5=26
+macro share 0.41; reasons: {'no footage in the pool': 8, 'no stock for this kind of word (people / objects)': 18}
+[make] block  0 A apple        2%  1144 MB
+[make] block  8 I iron        26%  1200 MB
+[make] block 16 Q quiver      50%  1233 MB
+[make] block 24 Y yeah        74%  1234 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: E is For Emu, N is For Nut | The ABC Alphabet Song | Learning Alphabet
+[make] done: ABC_20261220-0556_790852005704474331.mp4  107s video in 605s  (7.2 fps render)  peak 1234 MB  23203 params
+[daily] uploaded: https://youtu.be/kSzkvbeqfBw  scheduled 2026-12-20T13:56:37.000Z  E is For Emu, N is For Nut | The ABC Alphabet Song | Learning Alphabet
+[daily] finished: 2/2 ok
