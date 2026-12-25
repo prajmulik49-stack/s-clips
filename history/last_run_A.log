@@ -1,34 +1,5 @@
-commit a328657  emoji svgs: 3751
-[daily] channel A  date 2026-12-25  count 2  history: own 21, other channel 29
+commit a6692f7  emoji svgs: 3751
+[daily] channel A  date 2026-12-25  count 2  history: own 23, other channel 31
 [daily] uploading to: Sourav Joshi gang
-[daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 542885043723397606  song 4.mp3  (attempt 1)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261225-064259_542885043723397606  song 4.mp3  1920x1080
-[make] arrangement clapalong / uke/rhythm:hold / octave_bounce/square / bed choir  novelty 1.00  QA PASS
-MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.44; reasons: {'no footage in the pool': 8, 'no stock for this kind of word (people / objects)': 18}
-[make] block  0 A apple        5%  806 MB
-[make] block  8 I insect      29%  844 MB
-[make] block 16 Q quicksand   53%  864 MB
-[make] block 24 Y yacht       75%  871 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: ABC Learning for Kids 🎵 | D is For Dumpling, E is For Eyeball | Preschool Learning Songs 🎈
-[make] done: ABC_20261225-0651_542885043723397606.mp4  151s video in 522s  (12.7 fps render)  peak 871 MB  24438 params
-[daily] uploaded: https://youtu.be/DjImGmKvD18  public  ABC Learning for Kids 🎵 | D is For Dumpling, E is For Eyeball | Preschool Learning Songs 🎈
-[daily] video 2: seed 1077597310945667202  song 8.mp3  (attempt 1)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20261225-065147_1077597310945667202  song 8.mp3  1920x1080
-[make] arrangement bossa / clav/rhythm:hold / root_eighths/square / bed choir  novelty 1.00  QA PASS
-rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.47; reasons: {'no footage in the pool': 9, 'no stock for this kind of word (people / objects)': 17}
-[make] block  0 A apple        7%  1172 MB
-[make] block  8 I ink         30%  1216 MB
-[make] block 16 Q quarter     57%  1231 MB
-[make] block 24 Y yak         75%  1233 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: I is For Ink, L is For Laptop | ABC Nursery Rhymes Video | ABC Learning for Kids 🎨
-[make] done: ABC_20261225-0700_1077597310945667202.mp4  150s video in 513s  (12.4 fps render)  peak 1233 MB  25297 params
-[daily] uploaded: https://youtu.be/aNRdiDVIZEk  scheduled 2026-12-25T15:00:21.000Z  I is For Ink, L is For Laptop | ABC Nursery Rhymes Video | ABC Learning for Kids 🎨
-[daily] finished: 2/2 ok
+[daily] fill: 2 posted today, 0 to make
+[daily] finished: 0/0 ok
