@@ -1,119 +1,37 @@
-commit 9973bf0  emoji svgs: 3751
-[daily] channel A  date 2027-01-01  count 2  history: own 29, other channel 43
+commit 9207f64  emoji svgs: 3751
+[daily] channel A  date 2027-01-01  count 2  history: own 29, other channel 45
 [daily] uploading to: Sourav Joshi gang
 [daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 659175264366375545  song 9.mp3  (attempt 1)
+[daily] video 1: seed 659175264366375545  song WhatsApp Audio 2026-11-25 at 1.50.30 PM (2).mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20270101-072719_659175264366375545  song 9.mp3  1920x1080
+[make] run 20270101-155918_659175264366375545  song WhatsApp Audio 2026-11-25 at 1.50.30 PM (2).mp3  1920x1080
 [make] arrangement clapalong / organ/rhythm:strum / syncopated/fm / bed none  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 152, in make
-    RA.resync_music_map(mm, arr)
-  File "/home/runner/work/s-clips/s-clips/engine/music/rearrange.py", line 137, in resync_music_map
-    mm.beatmap = BeatMap(beats=np.asarray(r.beats, float), downbeat_phase=r.bar_phase, duration=mm.duration)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 7, in __init__
-  File "/home/runner/work/s-clips/s-clips/engine/music/beatmap.py", line 24, in __post_init__
-    raise ValueError("beats must be >= 2 strictly increasing times")
-ValueError: beats must be >= 2 strictly increasing times
-
-[daily] attempt 1 failed: exception
-[daily] video 1: seed 846925029871479677  song 9.mp3  (attempt 2)
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+rungs: 1=0, 2=0, 3=0, 4=0, 5=52
+macro share 0.47; reasons: {'no footage in the pool': 22, 'no stock for this kind of word (people / objects)': 4, 'second occurrence of the word': 26}
+[make] block  0 A apple        3%  784 MB
+[make] block  8 I igloo       15%  845 MB
+[make] block 16 Q quilt       26%  874 MB
+[make] block 24 Y yak         37%  879 MB
+[make] block 32 G guitar      62%  883 MB
+[make] block 40 O octopus     73%  898 MB
+[make] block 48 W waterfall   84%  918 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: B is For Butterfly, D is For Dinosaur | Learning Alphabet | Learn ABCD Song For Toddlers
+[make] done: ABC_20270101-1617_659175264366375545.mp4  303s video in 1070s  (11.8 fps render)  peak 920 MB  62665 params
+[daily] uploaded: https://youtu.be/e17FEAqjzaM  public  B is For Butterfly, D is For Dinosaur | Learning Alphabet | Learn ABCD Song For Toddlers
+[daily] video 2: seed 205501556295109138  song 13.mp3  (attempt 1)
 [daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20270101-072915_846925029871479677  song 9.mp3  1920x1080
-[make] arrangement dembow / organ/rhythm:half / octave_bounce/fm / bed choir  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 152, in make
-    RA.resync_music_map(mm, arr)
-  File "/home/runner/work/s-clips/s-clips/engine/music/rearrange.py", line 137, in resync_music_map
-    mm.beatmap = BeatMap(beats=np.asarray(r.beats, float), downbeat_phase=r.bar_phase, duration=mm.duration)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 7, in __init__
-  File "/home/runner/work/s-clips/s-clips/engine/music/beatmap.py", line 24, in __post_init__
-    raise ValueError("beats must be >= 2 strictly increasing times")
-ValueError: beats must be >= 2 strictly increasing times
-
-[daily] attempt 2 failed: exception
-[daily] video 1: seed 999241306727294489  song 9.mp3  (attempt 3)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20270101-073102_999241306727294489  song 9.mp3  1920x1080
-[make] arrangement funk / organ/rhythm:offbeat / whole/square / bed none  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 152, in make
-    RA.resync_music_map(mm, arr)
-  File "/home/runner/work/s-clips/s-clips/engine/music/rearrange.py", line 137, in resync_music_map
-    mm.beatmap = BeatMap(beats=np.asarray(r.beats, float), downbeat_phase=r.bar_phase, duration=mm.duration)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 7, in __init__
-  File "/home/runner/work/s-clips/s-clips/engine/music/beatmap.py", line 24, in __post_init__
-    raise ValueError("beats must be >= 2 strictly increasing times")
-ValueError: beats must be >= 2 strictly increasing times
-
-[daily] attempt 3 failed: exception
-[daily] video 2: seed 205501556295109138  song 9.mp3  (attempt 1)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20270101-073248_205501556295109138  song 9.mp3  1920x1080
-[make] arrangement afro / organ/rhythm:strum / root_fifth/sub / bed none  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 152, in make
-    RA.resync_music_map(mm, arr)
-  File "/home/runner/work/s-clips/s-clips/engine/music/rearrange.py", line 137, in resync_music_map
-    mm.beatmap = BeatMap(beats=np.asarray(r.beats, float), downbeat_phase=r.bar_phase, duration=mm.duration)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 7, in __init__
-  File "/home/runner/work/s-clips/s-clips/engine/music/beatmap.py", line 24, in __post_init__
-    raise ValueError("beats must be >= 2 strictly increasing times")
-ValueError: beats must be >= 2 strictly increasing times
-
-[daily] attempt 1 failed: exception
-[daily] video 2: seed 505333443252362896  song 9.mp3  (attempt 2)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20270101-073434_505333443252362896  song 9.mp3  1920x1080
-[make] arrangement bounce / vibes/arp:arp_dotted/updown / root_quarters/fm / bed none  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 152, in make
-    RA.resync_music_map(mm, arr)
-  File "/home/runner/work/s-clips/s-clips/engine/music/rearrange.py", line 137, in resync_music_map
-    mm.beatmap = BeatMap(beats=np.asarray(r.beats, float), downbeat_phase=r.bar_phase, duration=mm.duration)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 7, in __init__
-  File "/home/runner/work/s-clips/s-clips/engine/music/beatmap.py", line 24, in __post_init__
-    raise ValueError("beats must be >= 2 strictly increasing times")
-ValueError: beats must be >= 2 strictly increasing times
-
-[daily] attempt 2 failed: exception
-[daily] video 2: seed 834722910378689297  song 9.mp3  (attempt 3)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20270101-073620_834722910378689297  song 9.mp3  1920x1080
-[make] arrangement bossa / vibes/rhythm:half / octave_bounce/round / bed warm_pad  novelty 1.00  QA PASS
-Traceback (most recent call last):
-  File "/home/runner/work/s-clips/s-clips/engine/publish/daily.py", line 193, in run
-    res = make(seed=seed, music=song, draft=draft, limit_s=limit_s, out_dir=out_dir, store=store, log=log)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/s-clips/s-clips/engine/make3/run.py", line 152, in make
-    RA.resync_music_map(mm, arr)
-  File "/home/runner/work/s-clips/s-clips/engine/music/rearrange.py", line 137, in resync_music_map
-    mm.beatmap = BeatMap(beats=np.asarray(r.beats, float), downbeat_phase=r.bar_phase, duration=mm.duration)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 7, in __init__
-  File "/home/runner/work/s-clips/s-clips/engine/music/beatmap.py", line 24, in __post_init__
-    raise ValueError("beats must be >= 2 strictly increasing times")
-ValueError: beats must be >= 2 strictly increasing times
-
-[daily] attempt 3 failed: exception
-[daily] finished: 0/2 ok
+[make] run 20270101-161718_205501556295109138  song 13.mp3  1920x1080
+[make] arrangement funk / uke/arp:arp16/down / octave_bounce/pluck / bed organ_pad  novelty 0.97  QA PASS
+rungs: 1=0, 2=0, 3=0, 4=0, 5=26
+macro share 0.50; reasons: {'no footage in the pool': 5, 'no stock for this kind of word (people / objects)': 21}
+[make] block  0 A apple        3%  1192 MB
+[make] block  8 I idly steam seam  35%  1242 MB
+[make] block 16 Q quake       55%  1256 MB
+[make] block 24 Y yell        79%  1269 MB
+[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
+[make] title: The ABC Alphabet Song | ABC Nursery Rhymes Video | C is For Cap, P is For Puddle
+[make] done: ABC_20270101-1624_205501556295109138.mp4  124s video in 426s  (12.1 fps render)  peak 1269 MB  21949 params
+[daily] uploaded: https://youtu.be/c_MOJhETbLc  scheduled 2027-01-02T00:24:24.000Z  The ABC Alphabet Song | ABC Nursery Rhymes Video | C is For Cap, P is For Puddle
+[daily] finished: 2/2 ok
