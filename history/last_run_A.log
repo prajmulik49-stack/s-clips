@@ -1,34 +1,5 @@
-commit 2ccc41c  emoji svgs: 3751
-[daily] channel A  date 2027-01-02  count 2  history: own 31, other channel 45
+commit cca29a6  emoji svgs: 3751
+[daily] channel A  date 2027-01-02  count 2  history: own 33, other channel 47
 [daily] uploading to: Sourav Joshi gang
-[daily] fill: 0 posted today, 2 to make
-[daily] video 1: seed 77538693850695057  song 7.mp3  (attempt 1)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20270102-070956_77538693850695057  song 7.mp3  1920x1080
-[make] arrangement funk / organ/rhythm:eighths / octave_bounce/pluck / bed none  novelty 0.95  QA PASS
-MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
-rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.36; reasons: {'no footage in the pool': 7, 'no stock for this kind of word (people / objects)': 19}
-[make] block  0 A apple        5%  807 MB
-[make] block  8 I ink         30%  855 MB
-[make] block 16 Q quarterback  57%  869 MB
-[make] block 24 Y yarn        79%  878 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: ABC Learning for Kids 🎈 | ABC Nursery Rhymes Video | M is For Map, N is For Nutmeg
-[make] done: ABC_20270102-0720_77538693850695057.mp4  133s video in 608s  (9.2 fps render)  peak 879 MB  24737 params
-[daily] uploaded: https://youtu.be/GVlDT9GMdds  public  ABC Learning for Kids 🎈 | ABC Nursery Rhymes Video | M is For Map, N is For Nutmeg
-[daily] video 2: seed 319246545875380097  song 4.mp3  (attempt 1)
-[daily] stock footage: no PEXELS_API_KEY / PIXABAY_API_KEY - blocks use the 3D shot only
-[make] run 20270102-072010_319246545875380097  song 4.mp3  1920x1080
-[make] arrangement four_floor / clav/rhythm:strum / root_eighths/saw / bed strings  novelty 0.94  QA PASS
-rungs: 1=0, 2=0, 3=0, 4=0, 5=26
-macro share 0.31; reasons: {'no footage in the pool': 8, 'no stock for this kind of word (people / objects)': 18}
-[make] block  0 A apple        5%  1173 MB
-[make] block  8 I insect      29%  1203 MB
-[make] block 16 Q quicksand   53%  1231 MB
-[make] block 24 Y yacht       75%  1232 MB
-[make] QA PASS: fps_30=ok, av_length_within_1_frame=ok, frame_count=ok, no_black_frames=ok, no_frozen_run=ok, hits_on_beat=ok, ram_under_3gb=ok, has_audio=ok
-[make] title: I is For Insect, Q is For Quicksand | Learn ABCD Song For Toddlers | The ABC Alphabet Song
-[make] done: ABC_20270102-0731_319246545875380097.mp4  151s video in 658s  (9.6 fps render)  peak 1232 MB  24116 params
-[daily] uploaded: https://youtu.be/6XsrasGhVqQ  scheduled 2027-01-02T15:31:09.000Z  I is For Insect, Q is For Quicksand | Learn ABCD Song For Toddlers | The ABC Alphabet Song
-[daily] finished: 2/2 ok
+[daily] fill: 2 posted today, 0 to make
+[daily] finished: 0/0 ok
